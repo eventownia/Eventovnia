@@ -6,7 +6,6 @@ const jezyk = document.documentElement.lang === 'en' ? 'en' : 'pl';
 const lokalnie = !/(^|\.)eventovnia\.com$/.test(location.hostname);
 
 /* ---------- filmy w tle ---------- */
-const mniejRuchu = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const oszczedzanie = Boolean((navigator as { connection?: { saveData?: boolean } }).connection?.saveData);
 const pionowy = matchMedia('(max-width: 700px) and (orientation: portrait)').matches;
 // AV1 jest mniejszy, ale bez wsparcia układu graficznego potrafi się ciąć. Wtedy bierzemy H.264.
@@ -23,7 +22,9 @@ const zapis = (k: string, v?: string) => {
   } catch { /* tryb prywatny */ }
   return null;
 };
-let stop = zapis('filmy') ? zapis('filmy') === 'stop' : mniejRuchu || oszczedzanie;
+// Filmy ruszają same u każdego, także przy wyłączonych animacjach w Windows (decyzja właściciela strony).
+// Wyjątki: włączone oszczędzanie danych albo wcześniejsze kliknięcie przycisku pauzy.
+let stop = zapis('filmy') ? zapis('filmy') === 'stop' : oszczedzanie;
 
 const adresFilmu = (f: HTMLElement) => `/video/${f.dataset.film}${pionowy ? '.m' : av1 ? '.av1' : ''}.mp4`;
 const wideo = (f: HTMLElement) => $<HTMLVideoElement>('video', f)!;
@@ -40,7 +41,20 @@ async function przygotuj(film: HTMLElement) {
 }
 async function graj(film: HTMLElement) {
   await przygotuj(film);
-  if (!stop && widoczne.has(film)) wideo(film).play().catch(() => {});
+  if (!stop && widoczne.has(film)) wideo(film).play().catch(ponowStart);
+}
+/** Gdy przeglądarka zablokuje start (np. oszczędzanie baterii w iPhonie), film rusza przy pierwszym dotknięciu. */
+let czekaNaRuch = false;
+function ponowStart(blad: DOMException) {
+  if (blad.name !== 'NotAllowedError' || czekaNaRuch) return;
+  czekaNaRuch = true;
+  const gesty = ['pointerup', 'touchend', 'keydown'];
+  const start = () => {
+    gesty.forEach((g) => removeEventListener(g, start));
+    czekaNaRuch = false;
+    widoczne.forEach(graj);
+  };
+  gesty.forEach((g) => addEventListener(g, start, { passive: true }));
 }
 const pauza = (film: HTMLElement) => wideo(film).pause();
 

@@ -460,4 +460,8 @@ header.czolo { background: var(--noc); color: #fff; box-shadow: 0 0 0 100vmax va
     .watek-foto { overflow: hidden; border-radius: var(--r); }
   }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+/* bez animacji zostaje samo łagodne przenikanie filmów, bo nic się w nim nie przesuwa */
+@media (prefers-reduced-motion: reduce) {
+  *:not(.klatka, .film, .film video, .ekipa-krok > *), *::before, *::after { transition: none !important; animation: none !important; }
+  * { scroll-behavior: auto !important; }
+}
