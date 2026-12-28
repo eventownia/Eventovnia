@@ -2,7 +2,8 @@
 export const filmy = {
   taniec: 'Pierwszy taniec pary w ciężkim dymie, z fontannami iskier',
   muzyka: 'Skrzypek i saksofonistka grają na żywo obok stanowiska DJ-a',
-  prowadzenie: 'Konferansjer z mikrofonem i muzycy Eventovni',
+  ekipa: 'Skrzypek, konferansjer i saksofonistka idą w stronę kamery',
+  prowadzenie: 'Konferansjer mówi do mikrofonu przy stanowisku DJ-a',
   parkiet: 'Goście tańczą na pełnym parkiecie',
   dym: 'Tort wjeżdża na salę w kłębach ciężkiego dymu',
   napisy: 'Podświetlany napis LOVE na sali weselnej',

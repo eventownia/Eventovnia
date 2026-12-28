@@ -1,0 +1,9 @@
+---
+import Foto from './Foto.astro';
+import { galeria } from '../data/galeria';
+interface Props { jezyk?: 'pl' | 'en' }
+const pl = (Astro.props.jezyk ?? 'pl') === 'pl';
+---
+<div class="kafle">
+  {galeria.slice(0, 10).map((g, i) => <a href={pl ? '/realizacje/' : '/en/gallery/'}><Foto nazwa={g.foto} alt={pl ? g.alt : g.en} sizes={i === 0 || i === 5 ? '(min-width: 700px) 50vw, 100vw' : '(min-width: 700px) 25vw, 50vw'} szerokosci={[480, 800, 1200]} /></a>)}
+</div>

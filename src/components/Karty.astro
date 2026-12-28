@@ -6,12 +6,14 @@ interface Props { bez?: string; poziom?: 'h2' | 'h3' }
 const { bez, poziom: N = 'h3' } = Astro.props;
 const lista = atrakcje.filter((a) => a.slug !== bez);
 ---
-<div class="karty">
+<div class:list={['karty', { 'w-bok': N === 'h3' }]}>
   {lista.map((a) => (
     <a class="karta" href={`/atrakcje/${a.slug}/`} data-karta>
-      <Foto nazwa={a.foto} alt="" sizes="(min-width: 900px) 45vw, 100vw" />
-      {a.film && <Film film={a.film} tryb="karta" />}
-      <div class="karta-tresc"><N>{a.nazwa}</N><p>{a.skrot}</p></div>
+      <div class="kadr">
+        <Foto nazwa={a.foto} alt="" sizes="(min-width: 900px) 25vw, 80vw" szerokosci={[480, 800, 1200]} />
+        {a.film && <Film film={a.film} tryb="karta" />}
+      </div>
+      <N>{a.nazwa}</N><p>{a.skrot}</p>
     </a>
   ))}
 </div>

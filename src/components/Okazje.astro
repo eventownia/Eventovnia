@@ -1,0 +1,14 @@
+---
+import Foto from './Foto.astro';
+import Film from './Film.astro';
+import { okazje } from '../data/oferta';
+---
+<div class="okazje">
+  {okazje.map((o, i) => (
+    <a class="okazja" href={`/oferta/${o.slug}/`} data-karta>
+      <Foto nazwa={o.foto} alt="" sizes={i ? '(min-width: 900px) 25vw, 100vw' : '(min-width: 900px) 50vw, 100vw'} />
+      <Film film={o.film} tryb="karta" />
+      <div class="okazja-tresc"><h3>{o.h1}</h3><p>{o.skrot}</p><span class="dalej">Zobacz ofertę</span></div>
+    </a>
+  ))}
+</div>

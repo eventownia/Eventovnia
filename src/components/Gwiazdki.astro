@@ -1,0 +1,6 @@
+---
+// Gwiazdki wypełnione dokładnie do średniej, np. 4,9 z 5.
+interface Props { ocena: string }
+const ile = `${(Number(Astro.props.ocena.replace(',', '.')) / 5) * 100}%`;
+---
+<span class="gwiazdki" style={`--ile:${ile}`} aria-hidden="true"></span>

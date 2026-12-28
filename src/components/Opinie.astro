@@ -1,20 +1,27 @@
 ---
+import Gwiazdki from './Gwiazdki.astro';
 import { opinie, reviewsEn } from '../data/opinie';
 import { firma } from '../config/firma';
 interface Props { jezyk?: 'pl' | 'en' }
 const { jezyk = 'pl' } = Astro.props;
 const pl = jezyk === 'pl';
 const lista = pl ? opinie : reviewsEn;
+const { google, weselezklasa, stan } = firma.opinie;
+const liczba = (o: string) => (pl ? o : o.replace(',', '.'));
 ---
-<section class="sekcja piasek" data-rzad aria-labelledby="opinie-h">
-  <div class="szer">
-    <div class="naglowek-sekcji">
+<section class="sekcja piasek" data-rzad aria-labelledby="opinie-h" style="overflow-x:clip">
+  <div class="szer opinie">
+    <div>
       <h2 id="opinie-h">{pl ? 'Co mówią klienci' : 'What clients say'}</h2>
+      <div class="oceny">
+        <a href={google.url} target="_blank" rel="noopener"><b>{liczba(google.ocena)}</b><Gwiazdki ocena={google.ocena} /><span>{pl ? `z ${google.liczba} opinii w Google` : `from ${google.liczba} Google reviews`}</span></a>
+        <a href={weselezklasa.url} target="_blank" rel="noopener"><b>{liczba(weselezklasa.ocena)}</b><Gwiazdki ocena={weselezklasa.ocena} /><span>{pl ? `ze ${weselezklasa.liczba} opinii w Wesele z klasą` : `from ${weselezklasa.liczba} on Wesele z klasą`}</span></a>
+      </div>
+      <p class="meta" style="margin-top:1rem">{pl ? `Stan na ${stan}.` : 'As of December 2026.'}</p>
       <div class="sterowanie"><button type="button" data-wstecz aria-label={pl ? 'Poprzednia opinia' : 'Previous review'}>←</button><button type="button" data-dalej aria-label={pl ? 'Następna opinia' : 'Next review'}>→</button></div>
     </div>
     <ul class="tor" data-tor tabindex="0" aria-label={pl ? 'Opinie, przewijaj w bok' : 'Reviews, scroll sideways'}>
       {lista.map((o) => <li class="opinia"><blockquote>{o.tekst}</blockquote><p><strong>{o.imie}</strong>, {o.miejsce}</p></li>)}
     </ul>
-    <p style="margin-top:1.5rem"><a class="strzalka" href={firma.opinie.google.url} target="_blank" rel="noopener">{pl ? 'Wszystkie opinie w Google' : 'All Google reviews'}</a></p>
   </div>
 </section>

@@ -9,7 +9,13 @@ const lokalnie = !/(^|\.)eventovnia\.com$/.test(location.hostname);
 const mniejRuchu = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const oszczedzanie = Boolean((navigator as { connection?: { saveData?: boolean } }).connection?.saveData);
 const pionowy = matchMedia('(max-width: 700px) and (orientation: portrait)').matches;
-const av1 = document.createElement('video').canPlayType('video/mp4; codecs="av01.0.08M.10"') === 'probably';
+// AV1 jest mniejszy, ale bez wsparcia układu graficznego potrafi się ciąć. Wtedy bierzemy H.264.
+let av1 = false;
+const wyborFormatu = Promise.race([
+  navigator.mediaCapabilities?.decodingInfo({ type: 'file', video: { contentType: 'video/mp4; codecs="av01.0.08M.10"', width: 1600, height: 900, bitrate: 1_200_000, framerate: 30 } })
+    .then((w) => { av1 = w.supported && w.smooth && w.powerEfficient; }).catch(() => {}),
+  new Promise((r) => setTimeout(r, 400)),
+]);
 const zapis = (k: string, v?: string) => {
   try {
     if (v === undefined) return sessionStorage.getItem(k);
@@ -19,19 +25,45 @@ const zapis = (k: string, v?: string) => {
 };
 let stop = zapis('filmy') ? zapis('filmy') === 'stop' : mniejRuchu || oszczedzanie;
 
-const adresFilmu = (f: HTMLElement) => `/video/${f.dataset.film}${pionowy && f.dataset.tryb !== 'zestaw' ? '.m' : av1 ? '.av1' : ''}.mp4`;
+const adresFilmu = (f: HTMLElement) => `/video/${f.dataset.film}${pionowy ? '.m' : av1 ? '.av1' : ''}.mp4`;
+const wideo = (f: HTMLElement) => $<HTMLVideoElement>('video', f)!;
 const widoczne = new Set<HTMLElement>();
 
-function graj(film: HTMLElement) {
-  const v = $<HTMLVideoElement>('video', film)!;
-  if (stop) return;
-  if (!v.src) {
-    v.src = adresFilmu(film);
-    v.addEventListener('playing', () => film.classList.add('gra'), { once: true });
-  }
-  v.play().catch(() => {});
+/** Pobiera film z wyprzedzeniem, żeby przejście nie czekało na sieć. */
+async function przygotuj(film: HTMLElement) {
+  await wyborFormatu;
+  const v = wideo(film);
+  if (stop || v.src) return;
+  v.preload = 'auto';
+  v.addEventListener('playing', () => film.classList.add('gra'), { once: true });
+  v.src = adresFilmu(film);
 }
-const pauza = (film: HTMLElement) => $<HTMLVideoElement>('video', film)!.pause();
+async function graj(film: HTMLElement) {
+  await przygotuj(film);
+  if (!stop && widoczne.has(film)) wideo(film).play().catch(() => {});
+}
+const pauza = (film: HTMLElement) => wideo(film).pause();
+
+/** Przenikanie dwóch filmów: stary gra dalej pod spodem, aż nowy całkiem go zasłoni. */
+const PRZEJSCIE = 950;
+function przenikanie(klatki: HTMLElement[]) {
+  let teraz = 0;
+  let zegar = 0;
+  return (i: number) => {
+    if (i === teraz) return;
+    const stara = klatki[teraz];
+    const nowa = klatki[i];
+    teraz = i;
+    klatki.forEach((k) => k.classList.remove('pod-spodem', 'na-wierzchu'));
+    stara.classList.add('pod-spodem');
+    nowa.classList.add('na-wierzchu');
+    clearTimeout(zegar);
+    zegar = window.setTimeout(() => klatki.forEach((k) => {
+      k.classList.remove('pod-spodem');
+      if (k !== klatki[teraz]) { widoczne.delete(k); pauza(k); }
+    }), PRZEJSCIE);
+  };
+}
 
 const obserwator = new IntersectionObserver((wpisy) => {
   for (const w of wpisy) {
@@ -49,7 +81,7 @@ const srodek = new IntersectionObserver((wpisy) => {
     f.closest('[data-karta]')?.classList.toggle('aktywna', w.isIntersecting);
     if (w.isIntersecting) { widoczne.add(f); graj(f); } else { widoczne.delete(f); pauza(f); }
   }
-}, { rootMargin: '-35% 0px -35% 0px' });
+}, { rootMargin: '-30% -18% -30% -18%' });
 $$('.film[data-tryb="karta"]').forEach((f) => {
   if (bezMyszy) return srodek.observe(f);
   const karta = f.closest<HTMLElement>('[data-karta]') ?? f;
@@ -81,53 +113,83 @@ pokazStan();
 /* ---------- sceny na stronie głównej ---------- */
 const sceny = $('[data-sceny]');
 if (sceny) {
-  const filmy = $$('.scena', sceny);
+  const klatki = $$('.scena', sceny);
   const przyciski = $$<HTMLButtonElement>('[data-scena]', sceny);
-  const v = (i: number) => $<HTMLVideoElement>('video', filmy[i])!;
+  const paski = przyciski.map((b) => $('i', b)!);
+  const pokaz = przenikanie(klatki);
   let teraz = 0;
   let naEkranie = true;
-  const podepnij = (i: number) => {
-    const w = v(i);
-    w.loop = false;
-    w.addEventListener('playing', () => filmy[i].classList.add('gra'), { once: true });
-    w.addEventListener('ended', () => { if (i === teraz) wybierz((i + 1) % filmy.length); });
-    w.addEventListener('timeupdate', () => {
-      if (i !== teraz || !w.duration) return;
-      przyciski[i].style.setProperty('--postep', String(w.currentTime / w.duration));
-      const n = (i + 1) % filmy.length;
-      if (w.duration - w.currentTime < 3) przygotuj(n);
-    });
+  let ramka = 0;
+  // Pasek postępu liczony co klatkę ekranu, żeby przesuwał się bez skoków.
+  const postep = () => {
+    const v = wideo(klatki[teraz]);
+    if (v.duration) {
+      paski[teraz].style.transform = `scaleX(${v.currentTime / v.duration})`;
+      if (v.duration - v.currentTime < 4) przygotuj(klatki[(teraz + 1) % klatki.length]);
+    }
+    ramka = naEkranie && !stop ? requestAnimationFrame(postep) : 0;
   };
-  const przygotuj = (i: number) => {
-    if (v(i).src) return;
-    podepnij(i);
-    v(i).preload = 'auto';
-    v(i).src = adresFilmu(filmy[i]);
+  const rusz = () => {
+    widoczne.add(klatki[teraz]);
+    graj(klatki[teraz]);
+    if (!ramka) ramka = requestAnimationFrame(postep);
   };
-  function wybierz(i: number) {
-    if (i !== teraz) v(teraz).pause();
+  const wybierz = async (i: number) => {
     teraz = i;
-    filmy.forEach((f, k) => f.classList.toggle('na-wierzchu', k === i));
-    przyciski.forEach((b, k) => {
-      b.setAttribute('aria-pressed', String(k === i));
-      b.style.setProperty('--postep', '0');
-    });
-    if (stop) return;
-    przygotuj(i);
-    v(i).currentTime = 0;
-    if (naEkranie) v(i).play().catch(() => {});
-  }
-  przyciski.forEach((b, i) => b.addEventListener('click', () => wybierz(i)));
+    przyciski.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    paski.forEach((p) => { p.style.transform = 'scaleX(0)'; });
+    if (!stop) {
+      await przygotuj(klatki[i]);
+      wideo(klatki[i]).currentTime = 0;
+    }
+    if (teraz !== i) return;
+    pokaz(i);
+    if (naEkranie) rusz();
+  };
+  klatki.forEach((k, i) => {
+    const v = wideo(k);
+    v.loop = false;
+    const nastepna = () => { if (i === teraz) wybierz((i + 1) % klatki.length); };
+    // Następna scena wchodzi tuż przed końcem, więc film nigdy nie zatrzymuje się na ostatniej klatce.
+    v.addEventListener('timeupdate', () => { if (v.duration && v.duration - v.currentTime < 1.1) nastepna(); });
+    v.addEventListener('ended', nastepna);
+  });
+  przyciski.forEach((b, i) => b.addEventListener('click', () => { if (i !== teraz) wybierz(i); }));
   new IntersectionObserver(([w]) => {
     naEkranie = w.isIntersecting;
-    if (stop) return;
-    if (naEkranie) { przygotuj(teraz); v(teraz).play().catch(() => {}); } else v(teraz).pause();
-  }, { threshold: 0.1 }).observe(sceny);
-  document.addEventListener('filmy', () => {
-    if (stop) v(teraz).pause();
-    else { przygotuj(teraz); v(teraz).play().catch(() => {}); }
-  });
+    if (naEkranie) rusz();
+    else klatki.forEach((k) => { widoczne.delete(k); pauza(k); });
+  }, { threshold: 0.05 }).observe(sceny);
+  document.addEventListener('filmy', () => { if (!stop && naEkranie) rusz(); });
 }
+
+/* ---------- ekipa: opis na środku ekranu włącza swój film ---------- */
+$$('[data-ekipa]').forEach((e) => {
+  const klatki = $$('.klatka', e);
+  const opisy = $$('[data-pozycja]', e);
+  const pokaz = przenikanie(klatki);
+  let nr = 0;
+  let widac = false;
+  const wlacz = () => {
+    pokaz(nr);
+    widoczne.add(klatki[nr]);
+    graj(klatki[nr]);
+    if (klatki[nr + 1]) przygotuj(klatki[nr + 1]);
+  };
+  const naSrodku = new IntersectionObserver((wpisy) => {
+    const w = wpisy.find((x) => x.isIntersecting);
+    if (!w) return;
+    nr = opisy.indexOf(w.target as HTMLElement);
+    if (widac) wlacz();
+    else pokaz(nr);
+  }, { rootMargin: pionowy ? '-70% 0px -30% 0px' : '-50% 0px -50% 0px' });
+  opisy.forEach((o) => naSrodku.observe(o));
+  new IntersectionObserver(([w]) => {
+    widac = w.isIntersecting;
+    if (widac) wlacz();
+    else klatki.forEach((k) => { widoczne.delete(k); pauza(k); });
+  }, { rootMargin: '15% 0px' }).observe(e);
+});
 
 /* ---------- menu ---------- */
 const naglowek = $('[data-naglowek]')!;
@@ -140,35 +202,17 @@ menuBtn.addEventListener('click', () => {
 });
 naglowek.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) zamknij(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') zamknij(); });
-const przewin = () => naglowek.classList.toggle('przewiniete', scrollY > 40);
+// Pasek z menu chowa się przy przewijaniu w dół i wraca, gdy tylko ktoś przewinie w górę.
+let ostatnio = scrollY;
+const przewin = () => {
+  naglowek.classList.toggle('przewiniete', scrollY > 40);
+  if (Math.abs(scrollY - ostatnio) < 8) return;
+  naglowek.classList.toggle('schowany', scrollY > ostatnio && scrollY > 500 && !naglowek.classList.contains('otwarte'));
+  ostatnio = scrollY;
+};
 addEventListener('scroll', przewin, { passive: true });
+naglowek.addEventListener('focusin', () => naglowek.classList.remove('schowany'));
 przewin();
-
-/* ---------- jedna ekipa: przełączanie filmów ---------- */
-$$('[data-zestaw]').forEach((z) => {
-  const pozycje = $$('[data-pozycja]', z);
-  const klatki = $$('.film', z);
-  let nr = 0;
-  let widac = false;
-  const pokaz = (i: number) => {
-    nr = i;
-    pozycje.forEach((p, k) => {
-      p.classList.toggle('wybrana', k === i);
-      $('button', p)!.setAttribute('aria-expanded', String(k === i));
-    });
-    klatki.forEach((f, k) => {
-      f.classList.toggle('na-wierzchu', k === i);
-      if (k === i && widac) { widoczne.add(f); graj(f); } else { widoczne.delete(f); pauza(f); }
-    });
-  };
-  pozycje.forEach((p, i) => {
-    p.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pokaz(i); });
-    p.addEventListener('focusin', () => pokaz(i));
-    p.addEventListener('click', () => pokaz(i));
-  });
-  new IntersectionObserver(([w]) => { widac = w.isIntersecting; pokaz(nr); }, { threshold: 0.1 }).observe(z);
-  pokaz(0);
-});
 
 /* ---------- formularz ---------- */
 const form = $<HTMLFormElement>('[data-formularz]');
@@ -190,7 +234,7 @@ if (form) {
     data.disabled = bezDaty;
     const g = miejsce.value.trim();
     if (!o && !el.length && !kiedy && !g) {
-      return jezyk === 'pl' ? 'Zaznacz okazję i atrakcje, a tutaj ułoży się treść zapytania.' : 'Pick an occasion and extras, and your enquiry will appear here.';
+      return jezyk === 'pl' ? 'Zaznacz okazję, a tutaj ułoży się treść zapytania.' : 'Pick an occasion and your enquiry will appear here.';
     }
     if (jezyk === 'en') {
       let t = `We are planning ${o?.dataset.biernik ?? 'an event'}`;
@@ -212,13 +256,44 @@ if (form) {
   form.addEventListener('input', odswiez);
   odswiez();
 
+  // Trzy krótkie kroki zamiast jednego długiego formularza. Bez JavaScriptu widać wszystkie pola naraz.
+  const kroki = $$('[data-krok]', form);
+  const etapy = $$<HTMLButtonElement>('[data-etap]', form);
+  const wroc = $<HTMLButtonElement>('[data-wroc]', form)!;
+  const dalej = $<HTMLButtonElement>('[data-dalej-krok]', form)!;
+  const wyslij = $<HTMLButtonElement>('button[type="submit"]', form)!;
+  const komunikat = $('[data-komunikat]', form)!;
+  let krok = 0;
+  const idz = (i: number, fokus = true) => {
+    krok = Math.max(0, Math.min(kroki.length - 1, i));
+    kroki.forEach((k, n) => { k.hidden = n !== krok; });
+    etapy.forEach((e, n) => {
+      e.parentElement!.classList.toggle('zrobiony', n <= krok);
+      if (n === krok) e.setAttribute('aria-current', 'step');
+      else e.removeAttribute('aria-current');
+    });
+    wroc.hidden = krok === 0;
+    dalej.hidden = krok === kroki.length - 1;
+    wyslij.hidden = !dalej.hidden;
+    komunikat.hidden = true;
+    if (!fokus) return;
+    $<HTMLElement>('input, textarea', kroki[krok])?.focus({ preventScroll: true });
+    if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ block: 'start' });
+  };
+  form.classList.add('w-krokach');
+  idz(0, false);
+  dalej.addEventListener('click', () => idz(krok + 1));
+  wroc.addEventListener('click', () => idz(krok - 1));
+  etapy.forEach((e, n) => e.addEventListener('click', () => idz(n)));
+
   // Szybki termin z góry strony oraz przyciski z mapy.
   const doFormularza = (pola: { data?: string; miejsce?: string }) => {
     if (pola.data) data.value = pola.data;
     if (pola.miejsce) miejsce.value = pola.miejsce;
     odswiez();
-    $('#zapytanie')!.scrollIntoView({ behavior: mniejRuchu ? 'auto' : 'smooth' });
-    setTimeout(() => $<HTMLInputElement>('input[name="okazja"]', form)?.focus({ preventScroll: true }), 700);
+    idz(0, false);
+    $('#zapytanie')!.scrollIntoView();
+    setTimeout(() => $<HTMLInputElement>('input[name="okazja"]', form)?.focus({ preventScroll: true }), 900);
   };
   const szybki = $<HTMLFormElement>('[data-szybki]');
   szybki?.addEventListener('submit', (e) => {
@@ -232,10 +307,11 @@ if (form) {
     if (b) { e.preventDefault(); doFormularza({ miejsce: b.dataset.pytajMiejsce }); }
   });
 
-  const komunikat = $('[data-komunikat]', form)!;
   const powiedz = (t: string, ok = false) => { komunikat.textContent = t; komunikat.hidden = false; komunikat.classList.toggle('ok', ok); };
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    // Enter w pierwszych krokach prowadzi dalej, zamiast wysyłać niepełne zapytanie.
+    if (krok < kroki.length - 1) return idz(krok + 1);
     const imie = pole('imie'); const tel = pole('telefon'); const mail = pole('email');
     [imie, tel, mail].forEach((p) => p.removeAttribute('aria-invalid'));
     if (!imie.value.trim()) {
@@ -250,8 +326,7 @@ if (form) {
       mail.setAttribute('aria-invalid', 'true'); mail.focus();
       return powiedz(jezyk === 'pl' ? 'Adres e-mail wygląda na niepełny. Sprawdź go.' : 'The e-mail address looks incomplete.');
     }
-    const btn = $<HTMLButtonElement>('button[type="submit"]', form)!;
-    btn.disabled = true;
+    wyslij.disabled = true;
     try {
       if (lokalnie) {
         await new Promise((r) => setTimeout(r, 400));
@@ -267,7 +342,7 @@ if (form) {
     } catch {
       powiedz(jezyk === 'pl' ? 'Nie udało się wysłać zapytania. Zadzwoń: 732 951 995 albo napisz: eventovnia@op.pl.' : 'Sending failed. Call +48 732 951 995 or write to eventovnia@op.pl.');
     } finally {
-      btn.disabled = false;
+      wyslij.disabled = false;
     }
   });
 }
@@ -296,7 +371,7 @@ if (obszar) {
 /* ---------- przewijane rzędy ---------- */
 $$('[data-rzad]').forEach((r) => {
   const tor = $('[data-tor]', r)!;
-  const krok = () => (tor.firstElementChild as HTMLElement).getBoundingClientRect().width + 24;
+  const krok = () => (tor.firstElementChild as HTMLElement).getBoundingClientRect().width + 18;
   $('[data-wstecz]', r)?.addEventListener('click', () => tor.scrollBy({ left: -krok(), behavior: 'smooth' }));
   $('[data-dalej]', r)?.addEventListener('click', () => tor.scrollBy({ left: krok(), behavior: 'smooth' }));
 });

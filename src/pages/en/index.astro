@@ -1,27 +1,25 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ScenaGlowna from '../../components/ScenaGlowna.astro';
-import Foto from '../../components/Foto.astro';
+import Ekipa from '../../components/Ekipa.astro';
+import Kafle from '../../components/Kafle.astro';
 import Opinie from '../../components/Opinie.astro';
-import { firma } from '../../config/firma';
-import { galeria } from '../../data/galeria';
 ---
 <Base jezyk="en" tytul="Eventovnia: bilingual wedding DJ and host in Poland" opis="DJ, host, live violin and saxophone for international weddings and company events in Poland. We host in English, Polish, German and Spanish." odpowiednik="/" naFilmie>
   <ScenaGlowna jezyk="en" h1="DJ, host and live music in Poland" wstep="International weddings, company events and birthdays. Hosted in English, Polish, German and Spanish."
     sceny={[{ film: 'taniec', nazwa: 'Dancing in the clouds' }, { film: 'muzyka', nazwa: 'Live music' }, { film: 'prowadzenie', nazwa: 'Hosting' }, { film: 'parkiet', nazwa: 'Full dance floor' }]} />
-  <section class="sekcja szer kim" aria-label="About">
-    <div><p class="duze">Eventovnia is a group of professional DJs, hosts and instrumentalists trusted by hundreds of clients from Poland and around the world.</p>
-      <p class="wstep" style="margin-top:1.5rem">Games and animations stay within the limits of good taste. Elegant dress, a tidy booth and a repertoire that gets every generation dancing. We are based near Częstochowa, work mostly within 100 km and travel further on request.</p></div>
-    <div class="oceny">
-      <a href={firma.opinie.google.url} target="_blank" rel="noopener"><b>4.9</b><span>average of {firma.opinie.google.liczba} Google reviews</span></a>
-      <a href={firma.opinie.weselezklasa.url} target="_blank" rel="noopener"><b>4.96</b><span>average of {firma.opinie.weselezklasa.liczba} reviews on Wesele z klasą</span></a>
-      <p class="meta">As of December 2026.</p>
-    </div>
-  </section>
+  <Ekipa jezyk="en" h="One team for the whole event" wstep="Eventovnia is a group of professional DJs, hosts and instrumentalists trusted by hundreds of clients from Poland and around the world. We are based near Częstochowa, work mostly within 100 km and travel further on request."
+    link={{ url: '/en/attractions/', tekst: 'See the extras' }}
+    kroki={[
+      { film: 'swiatlo', n: 'DJ', o: 'A repertoire that gets every generation dancing, chosen live for the people on the floor.' },
+      { film: 'prowadzenie', n: 'Host', o: 'Announces, invites and keeps the evening on schedule in English, Polish, German and Spanish. Games stay within the limits of good taste.' },
+      { film: 'muzyka', n: 'Live musicians', o: 'Violin, saxophone or both at once, on stage and among the guests.' },
+      { film: 'dym', n: 'Light and effects', o: 'Dance floor lighting, low fog, sparks, illuminated letters and photo booths.' },
+    ]} />
   <Opinie jezyk="en" />
-  <section class="sekcja"><div class="szer naglowek-sekcji"><h2>From our events</h2><a class="strzalka" href="/en/gallery/">Full gallery</a></div>
-    <div class="pas" tabindex="0" aria-label="Event photos, scroll sideways">{galeria.slice(0, 8).map((g) => <a href="/en/gallery/"><Foto nazwa={g.foto} alt={g.en} sizes="45rem" szerokosci={[480, 800, 1200]} /></a>)}</div></section>
-  <section class="sekcja szer" style="padding-top:0"><h2>Five steps to a great party</h2>
+  <section class="sekcja" style="padding-bottom:0"><div class="szer naglowek-sekcji"><h2>From our events</h2><a class="strzalka" href="/en/gallery/">Full gallery</a></div>
+    <Kafle jezyk="en" /></section>
+  <section class="sekcja szer"><h2>Five steps to a great party</h2>
     <ol class="kroki">
       <li><h3>Contact</h3><p>Call, write or message us on social media. We answer every question.</p></li>
       <li><h3>Contract</h3><p>Signed online or in person. The deposit is 1000 PLN.</p></li>

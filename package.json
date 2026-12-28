@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "version": "2.0.0",
-  "engines": { "node": ">=22.23.4" },
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
     "panel": "node scripts/panel.mjs",
     "dev": "npm run panel && astro dev",
@@ -13,8 +15,6 @@
   "dependencies": {
     "@astrojs/rss": "4.0.20",
     "@astrojs/sitemap": "3.7.8",
-    "@fontsource-variable/fraunces": "6.0.1",
-    "@fontsource-variable/instrument-sans": "6.0.0",
     "astro": "7.5.2",
     "sharp": "0.35.6"
   },

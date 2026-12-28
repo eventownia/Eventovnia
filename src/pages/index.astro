@@ -1,15 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import ScenaGlowna from '../components/ScenaGlowna.astro';
-import Film from '../components/Film.astro';
-import Foto from '../components/Foto.astro';
+import Ekipa from '../components/Ekipa.astro';
+import Okazje from '../components/Okazje.astro';
+import Kafle from '../components/Kafle.astro';
 import Karty from '../components/Karty.astro';
 import Opinie from '../components/Opinie.astro';
 import Obszar from '../components/Obszar.astro';
 import Wpis from '../components/Wpis.astro';
-import { firma } from '../config/firma';
-import { okazje } from '../data/oferta';
-import { galeria } from '../data/galeria';
 import { wpisy } from '../lib/blog';
 import type { Film as F } from '../data/filmy';
 
@@ -20,57 +18,32 @@ const ekipa: { film: F; n: string; o: string }[] = [
   { film: 'dym', n: 'Światło i efekty', o: 'Światło na parkiecie, ciężki dym, iskry, podświetlane napisy i fotobudki.' },
 ];
 const najnowsze = (await wpisy()).slice(0, 3);
-const wybrane = galeria.slice(0, 9);
 ---
 <Base tytul="Eventovnia: DJ i muzyka na żywo na wesele, Częstochowa" opis="DJ, konferansjer, skrzypce i saksofon na wesele, urodziny i imprezę firmową. Częstochowa, Kłobuck, Lubliniec, Myszków, Radomsko i do 100 km wokół." odpowiednik="/en/" naFilmie>
   <ScenaGlowna jezyk="pl" h1="DJ, konferansjer i muzyka na żywo"
     wstep="Przede wszystkim wesela, a do tego osiemnastki, jubileusze i imprezy firmowe. Częstochowa i 100 km wokół."
     sceny={[{ film: 'taniec', nazwa: 'Taniec w chmurach' }, { film: 'muzyka', nazwa: 'Muzyka na żywo' }, { film: 'prowadzenie', nazwa: 'Prowadzenie' }, { film: 'parkiet', nazwa: 'Pełny parkiet' }]} />
 
-  <section class="sekcja szer kim" aria-label="O Eventovni">
-    <div>
-      <p class="duze">Eventovnia to grupa zawodowych DJ-ów, konferansjerów i instrumentalistów. Zaufały nam setki klientów z Polski i całego świata.</p>
-      <p style="margin-top:1.5rem"><a class="strzalka" href="/o-nas/">Poznaj nas</a></p>
-    </div>
-    <div class="oceny">
-      <a href={firma.opinie.google.url} target="_blank" rel="noopener"><b>{firma.opinie.google.ocena}</b><span>średnia z {firma.opinie.google.liczba} opinii w Google</span></a>
-      <a href={firma.opinie.weselezklasa.url} target="_blank" rel="noopener"><b>{firma.opinie.weselezklasa.ocena}</b><span>średnia ze {firma.opinie.weselezklasa.liczba} opinii w serwisie Wesele z klasą</span></a>
-      <p class="meta">Stan na {firma.opinie.stan}.</p>
-    </div>
+  <Ekipa h="Jedna ekipa na całą imprezę" wstep="Eventovnia to grupa zawodowych DJ-ów, konferansjerów i instrumentalistów. Zaufały nam setki klientów z Polski i całego świata." link={{ url: '/o-nas/', tekst: 'Poznaj nas' }} kroki={ekipa} />
+
+  <section class="sekcja szer" aria-labelledby="okazje-h">
+    <div class="naglowek-sekcji"><h2 id="okazje-h">Na jaką okazję?</h2><a class="strzalka" href="/oferta/">Cała oferta</a></div>
+    <Okazje />
   </section>
 
-  <section class="sekcja ciemne" aria-labelledby="ekipa-h">
-    <div class="szer">
-      <h2 id="ekipa-h">Jedna ekipa na całą imprezę</h2>
-      <div class="ekipa" data-zestaw>
-        <ul>
-          {ekipa.map((e, i) => (
-            <li class:list={[{ wybrana: i === 0 }]} data-pozycja><button type="button"><strong>{e.n}</strong><span class="opis"><span><span>{e.o}</span></span></span></button></li>
-          ))}
-        </ul>
-        <div class="ekran">{ekipa.map((e) => <Film film={e.film} tryb="zestaw" />)}</div>
-      </div>
-      <div class="okazje-linki">
-        {okazje.map((o) => <a href={`/oferta/${o.slug}/`}><strong>{o.h1}</strong><span class="cichy">{o.skrot}</span></a>)}
-      </div>
-    </div>
-  </section>
+  <Opinie />
 
   <section class="sekcja szer" aria-labelledby="atrakcje-h">
     <div class="naglowek-sekcji"><h2 id="atrakcje-h">A może coś więcej?</h2><a class="strzalka" href="/atrakcje/">Wszystkie atrakcje</a></div>
     <Karty />
   </section>
 
-  <Opinie />
-
-  <section class="sekcja" aria-labelledby="realizacje-h">
+  <section aria-labelledby="realizacje-h">
     <div class="szer naglowek-sekcji"><h2 id="realizacje-h">Z naszych imprez</h2><a class="strzalka" href="/realizacje/">Cała galeria</a></div>
-    <div class="pas" tabindex="0" aria-label="Zdjęcia z imprez, przewijaj w bok">
-      {wybrane.map((g) => <a href="/realizacje/"><Foto nazwa={g.foto} alt={g.alt} sizes="45rem" szerokosci={[480, 800, 1200]} /></a>)}
-    </div>
+    <Kafle />
   </section>
 
-  <section class="sekcja szer" style="padding-top:0" aria-labelledby="kroki-h">
+  <section class="sekcja szer" aria-labelledby="kroki-h">
     <h2 id="kroki-h">Pięć kroków do udanej imprezy</h2>
     <ol class="kroki">
       <li><h3>Kontakt</h3><p>Zadzwoń, napisz albo odezwij się w mediach społecznościowych. Odpowiemy na każde pytanie.</p></li>
@@ -86,7 +59,7 @@ const wybrane = galeria.slice(0, 9);
   {najnowsze.length > 0 && (
     <section class="sekcja szer" aria-labelledby="blog-h">
       <div class="naglowek-sekcji"><h2 id="blog-h">Porady z parkietu</h2><a class="strzalka" href="/blog/">Cały blog</a></div>
-      <div class="wpisy">{najnowsze.map((w) => <Wpis wpis={w} />)}</div>
+      <div class="wpisy w-bok">{najnowsze.map((w) => <Wpis wpis={w} />)}</div>
     </section>
   )}
 </Base>

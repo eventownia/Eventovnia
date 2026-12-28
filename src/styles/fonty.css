@@ -1,18 +1,18 @@
-/* Własne deklaracje zamiast opsz.css z pakietu: tam zakresy znaków nachodzą na siebie
-   i przeglądarka przesuwa kreski nad ś, ć, ń. Tutaj każdy znak ma dokładnie jeden plik. */
+/* Archivo (licencja OFL), przycięte do potrzebnych znaków, grubości 400–700 i szerokości 100–118.
+   Jeden krój na całą stronę: nagłówki są po prostu szersze i grubsze od tekstu. */
 @font-face {
-  font-family: 'Fraunces Variable';
-  font-style: normal;
+  font-family: 'Archivo Ev';
   font-display: swap;
-  font-weight: 100 900;
-  src: url('@fontsource-variable/fraunces/files/fraunces-latin-ext-opsz-normal.woff2') format('woff2');
-  unicode-range: U+100-130, U+132-151, U+154-24F;
+  font-weight: 400 700;
+  font-stretch: 100% 118%;
+  src: url('../assets/kroje/archivo-latin.woff2') format('woff2');
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC, U+2190, U+2192, U+2212;
 }
 @font-face {
-  font-family: 'Fraunces Variable';
-  font-style: normal;
+  font-family: 'Archivo Ev';
   font-display: swap;
-  font-weight: 100 900;
-  src: url('@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2') format('woff2');
-  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2013-2014, U+2018-201E, U+2022, U+2026, U+20AC;
+  font-weight: 400 700;
+  font-stretch: 100% 118%;
+  src: url('../assets/kroje/archivo-latin-ext.woff2') format('woff2');
+  unicode-range: U+100-130, U+132-151, U+154-17F, U+218-21B, U+1E9E;
 }

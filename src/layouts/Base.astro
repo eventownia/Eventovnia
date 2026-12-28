@@ -1,6 +1,6 @@
 ---
 import '../styles/fonty.css';
-import '@fontsource-variable/instrument-sans/index.css';
+import kroj from '../assets/kroje/archivo-latin.woff2?url';
 import '../styles/global.css';
 import { firma } from '../config/firma';
 import { miejscowosci } from '../data/miejscowosci';
@@ -88,7 +88,8 @@ const en = jezyk === 'en' ? kanoniczny : odpowiednik && abs(odpowiednik);
     <meta property="og:image" content={abs(obraz)} />
     <meta property="og:locale" content={jezyk === 'pl' ? 'pl_PL' : 'en_GB'} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#16110F" />
+    <meta name="theme-color" content="#1C0A20" />
+    <link rel="preload" href={kroj} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title="Blog Eventovni" href="/rss.xml" />

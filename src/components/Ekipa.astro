@@ -1,0 +1,23 @@
+---
+// Film stoi w miejscu, a opisy przesuwają się nad nim. Każdy opis włącza swój film.
+import Film from './Film.astro';
+import FilmStop from './FilmStop.astro';
+import type { Film as F } from '../data/filmy';
+interface Props { jezyk?: 'pl' | 'en'; h: string; wstep: string; link?: { url: string; tekst: string }; kroki: { film: F; n: string; o: string }[] }
+const { jezyk = 'pl', h, wstep, link, kroki } = Astro.props;
+---
+<section class="ekipa ciemne" data-ekipa aria-labelledby="ekipa-h">
+  <div class="ekipa-tlo">
+    <Film film="ekipa" tryb="zestaw" pierwszy />
+    {kroki.map((k) => <Film film={k.film} tryb="zestaw" />)}
+    <FilmStop jezyk={jezyk} />
+  </div>
+  <div class="szer ekipa-kroki">
+    <div class="ekipa-krok" data-pozycja>
+      <h2 id="ekipa-h">{h}</h2>
+      <p>{wstep}</p>
+      {link && <a class="strzalka" href={link.url}>{link.tekst}</a>}
+    </div>
+    {kroki.map((k) => <div class="ekipa-krok" data-pozycja><h3>{k.n}</h3><p>{k.o}</p></div>)}
+  </div>
+</section>

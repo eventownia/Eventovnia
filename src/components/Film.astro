@@ -1,12 +1,12 @@
 ---
 // Film w tle: plakat widać od razu, film dogrywa się dopiero, gdy sekcja jest na ekranie.
 import { filmy, type Film } from '../data/filmy';
-interface Props { film: Film; tryb?: 'tlo' | 'karta' | 'zestaw'; pilne?: boolean }
-const { film, tryb = 'tlo', pilne = false } = Astro.props;
+interface Props { film: Film; tryb?: 'tlo' | 'karta' | 'zestaw'; pilne?: boolean; pierwszy?: boolean }
+const { film, tryb = 'tlo', pilne = false, pierwszy = false } = Astro.props;
 ---
-<div class="film" data-film={film} data-tryb={tryb} role="img" aria-label={filmy[film]}>
+<div class:list={['film', { klatka: tryb === 'zestaw', 'na-wierzchu': pierwszy }]} data-film={film} data-tryb={tryb} role="img" aria-label={filmy[film]}>
   <picture>
-    {tryb !== 'zestaw' && <source media="(max-width: 700px) and (orientation: portrait)" srcset={`/video/${film}.m.webp`} />}
+    <source media="(max-width: 700px) and (orientation: portrait)" srcset={`/video/${film}.m.webp`} />
     <img src={`/video/${film}.webp`} alt="" width="1600" height="900" loading={pilne ? 'eager' : 'lazy'} fetchpriority={pilne ? 'high' : 'auto'} decoding="async" />
   </picture>
   <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
