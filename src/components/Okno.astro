@@ -1,0 +1,12 @@
+---
+interface Props { jezyk?: 'pl' | 'en' }
+const pl = (Astro.props.jezyk ?? 'pl') === 'pl';
+---
+<dialog class="okno" data-okno aria-label={pl ? 'Podgląd zdjęcia' : 'Photo viewer'}>
+  <img src="data:," alt="" />
+  <div class="okno-dol"><p data-podpis></p><div>
+    <button type="button" class="btn" data-poprz>{pl ? 'Poprzednie' : 'Previous'}</button>
+    <button type="button" class="btn" data-nast>{pl ? 'Następne' : 'Next'}</button>
+    <form method="dialog"><button class="btn">{pl ? 'Zamknij' : 'Close'}</button></form>
+  </div></div>
+</dialog>

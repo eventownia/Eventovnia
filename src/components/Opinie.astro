@@ -1,0 +1,20 @@
+---
+import { opinie, reviewsEn } from '../data/opinie';
+import { firma } from '../config/firma';
+interface Props { jezyk?: 'pl' | 'en' }
+const { jezyk = 'pl' } = Astro.props;
+const pl = jezyk === 'pl';
+const lista = pl ? opinie : reviewsEn;
+---
+<section class="sekcja piasek" data-rzad aria-labelledby="opinie-h">
+  <div class="szer">
+    <div class="naglowek-sekcji">
+      <h2 id="opinie-h">{pl ? 'Co mówią klienci' : 'What clients say'}</h2>
+      <div class="sterowanie"><button type="button" data-wstecz aria-label={pl ? 'Poprzednia opinia' : 'Previous review'}>←</button><button type="button" data-dalej aria-label={pl ? 'Następna opinia' : 'Next review'}>→</button></div>
+    </div>
+    <ul class="tor" data-tor tabindex="0" aria-label={pl ? 'Opinie, przewijaj w bok' : 'Reviews, scroll sideways'}>
+      {lista.map((o) => <li class="opinia"><blockquote>{o.tekst}</blockquote><p><strong>{o.imie}</strong>, {o.miejsce}</p></li>)}
+    </ul>
+    <p style="margin-top:1.5rem"><a class="strzalka" href={firma.opinie.google.url} target="_blank" rel="noopener">{pl ? 'Wszystkie opinie w Google' : 'All Google reviews'}</a></p>
+  </div>
+</section>

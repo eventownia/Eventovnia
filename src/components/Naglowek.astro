@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { firma } from '../config/firma';
+interface Props { jezyk: 'pl' | 'en'; odpowiednik?: string; naFilmie: boolean; zapytanie?: boolean }
+const { jezyk, odpowiednik, naFilmie, zapytanie = true } = Astro.props;
+const menu = jezyk === 'pl'
+  ? [['Oferta', '/oferta/'], ['Atrakcje', '/atrakcje/'], ['Realizacje', '/realizacje/'], ['Blog', '/blog/'], ['O nas', '/o-nas/'], ['Kontakt', '/kontakt/']]
+  : [['Attractions', '/en/attractions/'], ['Gallery', '/en/gallery/'], ['Contact', '/en/contact/']];
+const tu = Astro.url.pathname;
+const drugi = odpowiednik ?? (jezyk === 'pl' ? '/en/' : '/');
+---
+<header class:list={['naglowek', { 'na-filmie': naFilmie }]} data-naglowek>
+  <div class="szer naglowek-rzad">
+    <a class="logo" href={jezyk === 'pl' ? '/' : '/en/'}><Image src={logo} alt="Eventovnia" width={150} height={40} densities={[1, 2]} loading="eager" /></a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" data-menu>
+      <span class="menu-kreski" aria-hidden="true"></span>
+      <span class="menu-txt">Menu</span>
+    </button>
+    <nav id="menu" class="menu" aria-label={jezyk === 'pl' ? 'Główne menu' : 'Main menu'}>
+      <ul>
+        {menu.map(([n, u]) => <li><a href={u} aria-current={tu.startsWith(u) ? 'page' : undefined}>{n}</a></li>)}
+        <li class="jezyk"><a href={drugi} hreflang={jezyk === 'pl' ? 'en' : 'pl'} lang={jezyk === 'pl' ? 'en' : 'pl'}>{jezyk === 'pl' ? 'English' : 'Polski'}</a></li>
+      </ul>
+      <a class="tel" href={`tel:${firma.telefony[0].numer}`} data-tel>{firma.telefony[0].opis}</a>
+      <a class="btn" href={zapytanie ? '#zapytanie' : '/kontakt/#zapytanie'}>{jezyk === 'pl' ? 'Zapytaj o termin' : 'Check your date'}</a>
+    </nav>
+  </div>
+</header>

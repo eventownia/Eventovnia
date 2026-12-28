@@ -1,0 +1,9 @@
+---
+interface Props { jezyk?: 'pl' | 'en' }
+const { jezyk = 'pl' } = Astro.props;
+const t = jezyk === 'pl' ? ['Zatrzymaj filmy', 'Włącz filmy'] : ['Pause videos', 'Play videos'];
+---
+<button type="button" class="film-stop" data-film-stop data-stop={t[0]} data-graj={t[1]} aria-label={t[0]} title={t[0]}>
+  <svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z" /></svg>
+  <svg class="i-graj" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+</button>

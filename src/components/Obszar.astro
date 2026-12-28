@@ -1,0 +1,36 @@
+---
+import { miejscowosci } from '../data/miejscowosci';
+interface Props { h?: string; linkDalej?: boolean }
+const { h = 'Częstochowa i 50 kilometrów wokół', linkDalej = true } = Astro.props;
+const male = ['Herby', 'Panki', 'Mstów', 'Kłomnice', 'Koziegłowy', 'Działoszyn', 'Poraj'];
+/** Położenie podpisu względem kropki, dobrane ręcznie, żeby nazwy nie nachodziły na siebie. */
+const podpis: Record<string, [number, number, 'start' | 'end' | 'middle']> = {
+  Częstochowa: [4, -3.8, 'end'], Krzepice: [-2.6, 1.2, 'end'], Lubliniec: [-2.6, 1.2, 'end'], Blachownia: [-2.6, 1.2, 'end'],
+  Działoszyn: [-2.6, 1.2, 'end'], Koziegłowy: [-2.6, 1.2, 'end'], 'Tarnowskie Góry': [-2.6, 1.2, 'end'], Herby: [0, 5, 'middle'],
+};
+const start = miejscowosci[0];
+---
+<div class="obszar" data-obszar>
+  <svg viewBox="-54 -56 114 110" role="group" aria-label="Schemat miejscowości wokół Częstochowy, odległości w linii prostej">
+    <circle class="okrag-tlo" r="50" /><circle class="okrag" r="50" stroke-width="0.4" /><circle class="okrag" r="25" stroke-width="0.3" stroke-dasharray="1.2 1.2" />
+    <text class="skala" x="0" y="-51.5" text-anchor="middle">50 km</text><text class="skala" x="0" y="-26" text-anchor="middle">25 km</text>
+    {miejscowosci.map((m) => (
+      <g data-miasto={m.nazwa} data-gdzie={m.gdzie} data-km={m.km} class:list={[{ wybrana: m.km === 0, maly: male.includes(m.nazwa) }]}>
+        <line class="promien" x1="0" y1="0" x2={m.x.toFixed(1)} y2={m.y.toFixed(1)} />
+        <circle class="traf" cx={m.x.toFixed(1)} cy={m.y.toFixed(1)} r="4" />
+        <circle class="kropka" cx={m.x.toFixed(1)} cy={m.y.toFixed(1)} r={m.km === 0 ? 2.2 : 1.2} />
+        <text x={(m.x + (podpis[m.nazwa]?.[0] ?? 2.6)).toFixed(1)} y={(m.y + (podpis[m.nazwa]?.[1] ?? 1.2)).toFixed(1)} text-anchor={podpis[m.nazwa]?.[2] ?? 'start'}>{m.nazwa}</text>
+      </g>
+    ))}
+  </svg>
+  <div class="obszar-panel">
+    <h2>{h}</h2>
+    <p class="wstep" style="margin-top:1.25rem">Tu gramy najczęściej. Dojeżdżamy też dalej, w każde miejsce na mapie. Wybierz miejscowość i zapytaj o termin.</p>
+    <div aria-live="polite">
+      <h3 data-obszar-nazwa>{start.nazwa}</h3>
+      <p data-obszar-opis>Środek naszego regionu.</p>
+    </div>
+    <a class="btn" href="#zapytanie" data-pytaj-miejsce={start.nazwa}>Zapytaj o termin {start.gdzie}</a>
+    {linkDalej && <p style="margin-top:1.5rem"><a class="strzalka" href="/obszar-dzialania/">Wszystkie miejscowości</a></p>}
+  </div>
+</div>

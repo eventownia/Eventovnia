@@ -1,0 +1,32 @@
+---
+import FilmStop from './FilmStop.astro';
+import { filmy, type Film } from '../data/filmy';
+import { miejscowosci } from '../data/miejscowosci';
+interface Props { jezyk: 'pl' | 'en'; h1: string; wstep: string; sceny: { film: Film; nazwa: string }[] }
+const { jezyk, h1, wstep, sceny } = Astro.props;
+const pl = jezyk === 'pl';
+---
+<section class="scena-glowna ciemne" data-sceny>
+  {sceny.map((s, i) => (
+    <div class:list={['film', 'scena', { 'na-wierzchu': i === 0 }]} data-film={s.film} role="img" aria-label={filmy[s.film]}>
+      <picture>
+        <source media="(max-width: 700px) and (orientation: portrait)" srcset={`/video/${s.film}.m.webp`} />
+        <img src={`/video/${s.film}.webp`} alt="" width="1600" height="900" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'low' : 'high'} decoding="async" />
+      </picture>
+      <video muted playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+    </div>
+  ))}
+  <div class="szer scena-tresc">
+    <h1>{h1}</h1>
+    <p class="wstep">{wstep}</p>
+    <form class="szybki" data-szybki action="#zapytanie">
+      <div><label for="s-data">{pl ? 'Data imprezy' : 'Event date'}</label><input id="s-data" type="date" name="data" /></div>
+      <div><label for="s-miejsce">{pl ? 'Miejscowość' : 'Town'}</label><input id="s-miejsce" type="text" name="miejsce" list="s-lista" autocomplete="off" /><datalist id="s-lista">{miejscowosci.map((m) => <option value={m.nazwa} />)}</datalist></div>
+      <button class="btn" type="submit">{pl ? 'Zapytaj o termin' : 'Check your date'}</button>
+    </form>
+    <div class="sceny" role="group" aria-label={pl ? 'Sceny w tle' : 'Background scenes'}>
+      {sceny.map((s, i) => <button type="button" data-scena aria-pressed={i === 0 ? 'true' : 'false'}>{s.nazwa}</button>)}
+      <FilmStop jezyk={jezyk} />
+    </div>
+  </div>
+</section>

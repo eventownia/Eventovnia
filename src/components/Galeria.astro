@@ -1,0 +1,21 @@
+---
+import { getImage } from 'astro:assets';
+import Foto from './Foto.astro';
+import Okno from './Okno.astro';
+import { galeria, filmyZewnetrzne } from '../data/galeria';
+import { foto } from '../lib/foto';
+interface Props { jezyk?: 'pl' | 'en' }
+const pl = (Astro.props.jezyk ?? 'pl') === 'pl';
+const zdjecia = await Promise.all(galeria.map(async (g) => ({ ...g, t: pl ? g.alt : g.en, duze: (await getImage({ src: foto(g.foto), width: Math.min(1800, foto(g.foto).width), format: 'webp', quality: 72 })).src })));
+---
+<section class="szer" style="padding-bottom:var(--odstep)" aria-labelledby="film-h">
+  <h2 id="film-h" style="margin-bottom:2rem">{pl ? 'Filmy' : 'Films'}</h2>
+  <div class="filmy-siatka">
+    {filmyZewnetrzne.map((f) => (
+      <div><button type="button" data-odtworz={f.src} data-tytul={pl ? f.tytul : f.en} aria-label={`${pl ? 'Odtwórz' : 'Play'}: ${pl ? f.tytul : f.en}`}><Foto nazwa={f.foto} alt="" sizes="(min-width: 900px) 33vw, 100vw" szerokosci={[480, 800]} /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l14-8z" /></svg></button><p>{pl ? f.tytul : f.en}</p></div>
+    ))}
+  </div>
+  <h2 style="margin:4rem 0 2rem">{pl ? 'Zdjęcia' : 'Photos'}</h2>
+  <div class="mozaika">{zdjecia.map((z) => <a href={z.duze} data-zdjecie={z.t}><Foto nazwa={z.foto} alt={z.t} sizes="(min-width: 900px) 30vw, 100vw" szerokosci={[480, 800]} /></a>)}</div>
+</section>
+<Okno jezyk={pl ? 'pl' : 'en'} />

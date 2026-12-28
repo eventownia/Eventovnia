@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base tytul="Nie ma takiej strony" opis="Ta strona nie istnieje lub zmieniła adres." noindex zapytanie={false}>
+  <div class="szer czolo" style="min-height:60vh">
+    <h1>Tej strony nie ma na playliście</h1>
+    <p class="wstep">Adres się zmienił albo zawiera literówkę.</p>
+    <p style="margin-top:2rem;display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center"><a class="btn" href="/">Strona główna</a><a class="strzalka" href="/oferta/">Oferta</a><a class="strzalka" href="/kontakt/">Kontakt</a><a class="strzalka" href="/en/" lang="en">English</a></p>
+  </div>
+</Base>

@@ -1,0 +1,10 @@
+---
+import { Picture } from 'astro:assets';
+import { foto } from '../lib/foto';
+interface Props { nazwa: string; alt: string; sizes?: string; szerokosci?: number[]; pilne?: boolean; class?: string }
+const { nazwa, alt, sizes = '(min-width: 900px) 50vw, 100vw', szerokosci = [480, 800, 1200, 1600], pilne = false, class: klasa } = Astro.props;
+const src = foto(nazwa);
+const widths = szerokosci.filter((s) => s <= src.width);
+---
+<Picture src={src} alt={alt} widths={widths} sizes={sizes} formats={['avif', 'webp']} quality={60}
+  loading={pilne ? 'eager' : 'lazy'} fetchpriority={pilne ? 'high' : 'auto'} decoding="async" class={klasa} />

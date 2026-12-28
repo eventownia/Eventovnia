@@ -1,0 +1,118 @@
+---
+import '../styles/fonty.css';
+import '@fontsource-variable/instrument-sans/index.css';
+import '../styles/global.css';
+import { firma } from '../config/firma';
+import { miejscowosci } from '../data/miejscowosci';
+import Naglowek from '../components/Naglowek.astro';
+import Stopka from '../components/Stopka.astro';
+import Zapytanie from '../components/Zapytanie.astro';
+import Zgoda from '../components/Zgoda.astro';
+
+interface Props {
+  tytul: string;
+  opis: string;
+  jezyk?: 'pl' | 'en';
+  /** Adres tej samej strony w drugim języku */
+  odpowiednik?: string;
+  obraz?: string;
+  typ?: 'website' | 'article';
+  okruszki?: { nazwa: string; url: string }[];
+  jsonld?: object[];
+  noindex?: boolean;
+  /** Nagłówek nakłada się na film lub zdjęcie u góry strony */
+  naFilmie?: boolean;
+  zapytanie?: boolean;
+  okazja?: string;
+  element?: string;
+}
+const { tytul, opis, jezyk = 'pl', odpowiednik, obraz = '/og.jpg', typ = 'website', okruszki = [], jsonld = [], noindex = false, naFilmie = false, zapytanie = true, okazja, element } = Astro.props;
+// Google ucina tytuły dłuższe niż ok. 60 znaków, więc nazwę dopisujemy tylko wtedy, gdy się mieści.
+const pelnyTytul = tytul.includes('Eventovnia') || tytul.length > 48 ? tytul : `${tytul} | Eventovnia`;
+const kanoniczny = new URL(Astro.url.pathname, Astro.site).href;
+const abs = (u: string) => new URL(u, Astro.site).href;
+
+const adres = firma.adres.miejscowosc
+  ? { streetAddress: firma.adres.ulica, postalCode: firma.adres.kod, addressLocality: firma.adres.miejscowosc }
+  : {};
+const dane: object[] = [
+  {
+    '@type': 'EntertainmentBusiness',
+    '@id': `${firma.url}/#firma`,
+    name: firma.nazwa,
+    url: `${firma.url}/`,
+    image: abs('/og.jpg'),
+    logo: abs('/logo.png'),
+    telephone: firma.telefony[0].numer,
+    email: firma.email,
+    description: 'DJ, konferansjer i muzyka na żywo na wesela, imprezy firmowe i urodziny. Częstochowa i okolice.',
+    address: { '@type': 'PostalAddress', ...adres, addressRegion: 'śląskie', addressCountry: 'PL' },
+    areaServed: [
+      { '@type': 'GeoCircle', geoMidpoint: { '@type': 'GeoCoordinates', latitude: firma.srodekRegionu.lat, longitude: firma.srodekRegionu.lon }, geoRadius: firma.promienKm * 1000 },
+      ...miejscowosci.map((m) => ({ '@type': 'City', name: m.nazwa })),
+    ],
+    knowsLanguage: ['pl', 'en', 'de', 'es'],
+    sameAs: [...Object.values(firma.social), firma.opinie.weselezklasa.url],
+  },
+  { '@type': 'WebSite', '@id': `${firma.url}/#strona`, url: `${firma.url}/`, name: firma.nazwa, inLanguage: ['pl', 'en'], publisher: { '@id': `${firma.url}/#firma` } },
+  ...jsonld,
+];
+if (okruszki.length) {
+  dane.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ nazwa: jezyk === 'pl' ? 'Strona główna' : 'Home', url: jezyk === 'pl' ? '/' : '/en/' }, ...okruszki].map((o, i) => ({ '@type': 'ListItem', position: i + 1, name: o.nazwa, item: abs(o.url) })),
+  });
+}
+const graf = JSON.stringify({ '@context': 'https://schema.org', '@graph': dane }).replace(/</g, '\\u003c');
+const pl = jezyk === 'pl' ? kanoniczny : odpowiednik && abs(odpowiednik);
+const en = jezyk === 'en' ? kanoniczny : odpowiednik && abs(odpowiednik);
+---
+<!doctype html>
+<html lang={jezyk}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pelnyTytul}</title>
+    <meta name="description" content={opis} />
+    <link rel="canonical" href={kanoniczny} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {odpowiednik && (
+      <>
+        <link rel="alternate" hreflang="pl" href={pl} />
+        <link rel="alternate" hreflang="en" href={en} />
+        <link rel="alternate" hreflang="x-default" href={pl} />
+      </>
+    )}
+    <meta property="og:type" content={typ} />
+    <meta property="og:site_name" content={firma.nazwa} />
+    <meta property="og:title" content={pelnyTytul} />
+    <meta property="og:description" content={opis} />
+    <meta property="og:url" content={kanoniczny} />
+    <meta property="og:image" content={abs(obraz)} />
+    <meta property="og:locale" content={jezyk === 'pl' ? 'pl_PL' : 'en_GB'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#16110F" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Blog Eventovni" href="/rss.xml" />
+    <slot name="head" />
+    <script type="application/ld+json" is:inline set:html={graf} />
+  </head>
+  <body>
+    <a class="pomin" href="#tresc">{jezyk === 'pl' ? 'Przejdź do treści' : 'Skip to content'}</a>
+    <Naglowek jezyk={jezyk} odpowiednik={odpowiednik} naFilmie={naFilmie} zapytanie={zapytanie} />
+    <main id="tresc">
+      {okruszki.length > 0 && !naFilmie && (
+        <nav class="okruszki szer" aria-label={jezyk === 'pl' ? 'Okruszki' : 'Breadcrumbs'}>
+          <a href={jezyk === 'pl' ? '/' : '/en/'}>{jezyk === 'pl' ? 'Strona główna' : 'Home'}</a>
+          {okruszki.map((o, i) => (i === okruszki.length - 1 ? <span aria-current="page">{o.nazwa}</span> : <a href={o.url}>{o.nazwa}</a>))}
+        </nav>
+      )}
+      <slot />
+    </main>
+    {zapytanie && <Zapytanie jezyk={jezyk} okazja={okazja} element={element} />}
+    <Stopka jezyk={jezyk} zapytanie={zapytanie} />
+    <Zgoda jezyk={jezyk} id={firma.analytics} />
+    <script src="../lib/klient.ts"></script>
+  </body>
+</html>

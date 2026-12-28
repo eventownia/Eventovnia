@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import Film from '../../components/Film.astro';
+import FilmStop from '../../components/FilmStop.astro';
+import Watki from '../../components/Watki.astro';
+import Foto from '../../components/Foto.astro';
+import { okazje } from '../../data/oferta';
+const opis = 'Muzyka, prowadzenie, instrumenty na żywo, światło i efekty od jednej ekipy. Wesela, firmy, urodziny. Częstochowa i 50 km wokół.';
+---
+<Base tytul="Oferta: DJ, konferansjer, muzyka na żywo i efekty" opis={opis} okruszki={[{ nazwa: 'Oferta', url: '/oferta/' }]} naFilmie>
+  <section class="czolo-film ciemne">
+    <Film film="prowadzenie" pilne />
+    <div class="szer czolo-tresc">
+      <h1>Jedna oferta na każdą imprezę</h1>
+      <p class="wstep">Ta sama ekipa, ten sam sprzęt i ta sama dbałość o szczegóły. Zmienia się tylko muzyka i scenariusz.</p>
+      <div class="czolo-akcje"><a class="btn" href="#zapytanie">Zapytaj o termin</a><FilmStop /></div>
+    </div>
+  </section>
+  <div class="szer sekcja" style="padding-bottom:0">
+    <Watki sekcje={[
+      { h: 'Muzyka i prowadzenie', p: ['DJ dobiera utwory na bieżąco, a konferansjer dba o przebieg wieczoru. Animacje i zabawy tylko w granicach dobrego smaku: „Jaka to melodia”, Y.M.C.A., tańce integracyjne.', 'Prowadzimy imprezy po polsku i angielsku, a także po niemiecku i hiszpańsku.'], foto: 'prowadzacy-na-scenie', alt: 'Dwóch prowadzących robi serce z rąk na scenie' },
+      { h: 'Skrzypce i saksofon na żywo', p: ['Zawodowi muzycy dogrywają do setu DJ-a, na scenie i między gośćmi. Jeden instrument albo dwa, na kilka utworów albo na dłuższe bloki.'], foto: 'skrzypek-i-iskry', alt: 'Skrzypek gra obok tortu, z tyłu fontanna iskier' },
+      { h: 'Światło, dym i fotobudki', p: ['Do oświetlenia parkietu możecie dodać ciężki dym, iskry, podświetlane napisy oraz fotobudkę z wydrukiem lub fotobudkę 360.'], foto: 'pelny-parkiet-namiot', alt: 'Tłum gości tańczy w namiocie w świetle reflektorów' },
+    ]} />
+  </div>
+  <section class="sekcja szer" aria-labelledby="okazje-h">
+    <h2 id="okazje-h" style="margin-bottom:2.5rem">Zobacz, jak pracujemy</h2>
+    <div class="karty">
+      {okazje.map((o) => (
+        <a class="karta" href={`/oferta/${o.slug}/`} data-karta>
+          <Foto nazwa={o.foto} alt="" sizes="(min-width: 900px) 33vw, 100vw" />
+          <Film film={o.film} tryb="karta" />
+          <div class="karta-tresc"><h3>{o.h1}</h3><p>{o.skrot}</p></div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

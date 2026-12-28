@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { firma } from '../config/firma';
+import { okazje } from '../data/oferta';
+import { atrakcje } from '../data/atrakcje';
+interface Props { jezyk: 'pl' | 'en'; zapytanie?: boolean }
+const { jezyk, zapytanie = true } = Astro.props;
+const pl = jezyk === 'pl';
+const sieci = [['Instagram', firma.social.instagram], ['Facebook', firma.social.facebook], ['YouTube', firma.social.youtube], ['TikTok', firma.social.tiktok], ['Spotify', firma.social.spotify]];
+---
+<footer class="stopka">
+  <div class="szer stopka-siatka">
+    <div>
+      <Image src={logo} alt="Eventovnia" width={180} height={48} densities={[1, 1.5]} />
+      <p>{pl ? 'DJ, konferansjer i muzyka na żywo. Częstochowa, okolice i każde miejsce na mapie.' : 'DJ, host and live music. Częstochowa region, and anywhere on the map.'}</p>
+      <p class="stopka-kontakt">
+        {firma.telefony.map((t) => <a href={`tel:${t.numer}`} data-tel>{t.opis}</a>)}
+        <a href={`mailto:${firma.email}`}>{firma.email}</a>
+      </p>
+    </div>
+    {pl && (
+      <nav aria-label="Oferta"><h2>Oferta</h2><ul>
+        <li><a href="/oferta/">Cała oferta</a></li>
+        {okazje.map((o) => <li><a href={`/oferta/${o.slug}/`}>{o.h1}</a></li>)}
+        <li><a href="/obszar-dzialania/">Obszar działania</a></li>
+      </ul></nav>
+    )}
+    {pl && (
+      <nav aria-label="Atrakcje"><h2>Atrakcje</h2><ul>
+        {atrakcje.map((a) => <li><a href={`/atrakcje/${a.slug}/`}>{a.nazwa}</a></li>)}
+        <li><a href="/blog/">Blog</a></li>
+      </ul></nav>
+    )}
+    <nav aria-label={pl ? 'Media społecznościowe' : 'Social media'}><h2>{pl ? 'Zobacz nas' : 'Follow us'}</h2><ul>
+      {sieci.map(([n, u]) => <li><a href={u} target="_blank" rel="noopener">{n}</a></li>)}
+    </ul></nav>
+  </div>
+  <div class="szer stopka-dol">
+    <p>© {new Date().getFullYear()} {firma.nazwa}{firma.daneRejestrowe && `, ${firma.daneRejestrowe}`}</p>
+    <p><a href="/polityka-prywatnosci/">{pl ? 'Polityka prywatności' : 'Privacy policy (Polish)'}</a> <button type="button" class="link" data-zgoda-otworz>{pl ? 'Ustawienia cookies' : 'Cookie settings'}</button></p>
+  </div>
+</footer>
+<div class="pasek" data-pasek>
+  <a href={`tel:${firma.telefony[0].numer}`} data-tel>{pl ? 'Zadzwoń' : 'Call'}</a>
+  <a class="pasek-cta" href={zapytanie ? '#zapytanie' : '/kontakt/#zapytanie'}>{pl ? 'Zapytaj o termin' : 'Check your date'}</a>
+</div>

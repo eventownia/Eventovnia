@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Watki from '../components/Watki.astro';
+import Opinie from '../components/Opinie.astro';
+import { firma } from '../config/firma';
+const certy = import.meta.glob<{ default: ImageMetadata }>('../assets/cert-*.png', { eager: true });
+const opisy: Record<string, string> = { '1922': 'Mistrz opinii 2019–2022', '2018': 'Certyfikat Firma z klasą 2018', '2019': 'Certyfikat Firma z klasą 2019', '2020': 'Certyfikat Firma z klasą 2020', '2021': 'Certyfikat Firma z klasą 2021', '2022': 'Certyfikat Firma z klasą 2022' };
+---
+<Base tytul="O nas: DJ-e, konferansjerzy i muzycy" opis="Poznaj Eventovnię: zawodowych DJ-ów, konferansjerów i instrumentalistów z regionu Częstochowy. Prowadzimy imprezy w czterech językach." okruszki={[{ nazwa: 'O nas', url: '/o-nas/' }]}>
+  <div class="szer czolo"><h1>Ludzie, którzy rozkręcają parkiet</h1><p class="wstep">Eventovnia to grupa zawodowych DJ-ów, konferansjerów i instrumentalistów. Ponad sześć lat doświadczenia łączymy z klasą i pełnym zaangażowaniem w każde zlecenie.</p></div>
+  <div class="szer">
+    <Watki sekcje={[
+      { h: 'Muzyka, która pasuje do ludzi', p: ['Zagraliśmy na tylu imprezach, że mamy naprawdę bogaty repertuar. Porywa do tańca, a kiedy trzeba, umila przerwę. Nie narzucamy playlisty, tylko patrzymy na parkiet.'], foto: 'goscie-w-namiocie', alt: 'Wspólne zdjęcie gości w oświetlonym namiocie' },
+      { h: 'Klasa i dobry smak', p: ['Charyzmatyczni prowadzący, elegancki strój dopasowany do sytuacji i schludne stanowisko. Animacje i zabawy tylko w granicach dobrego smaku.'], foto: 'dj-metalurgia', alt: 'DJ przy stanowisku z beczek, nad nim napis Metalurgia' },
+      { h: 'Cztery języki', p: ['Prowadzimy głównie po polsku i angielsku, ale także po niemiecku i hiszpańsku. Goście z zagranicy bawią się tak samo dobrze jak wszyscy.'], foto: 'saksofonista-na-parkiecie', alt: 'Saksofonista klęka na parkiecie i gra dla tańczących' },
+    ]} />
+    <div class="certy" style="padding-bottom:var(--odstep)">
+      {Object.entries(certy).map(([k, v]) => { const n = k.match(/cert-(\d+)/)![1]; return <Image src={v.default} alt={opisy[n]} width={131} />; })}
+      <p><a class="strzalka" href={firma.opinie.weselezklasa.url} target="_blank" rel="noopener">Nasz profil w serwisie Wesele z klasą</a></p>
+    </div>
+  </div>
+  <Opinie />
+</Base>

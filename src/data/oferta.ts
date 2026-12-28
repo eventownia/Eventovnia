@@ -1,0 +1,92 @@
+import type { Film } from './filmy';
+
+export interface Okazja {
+  slug: string;
+  nazwa: string;
+  formularz: string;
+  film: Film;
+  foto: string;
+  alt: string;
+  tytul: string;
+  opis: string;
+  h1: string;
+  wstep: string;
+  skrot: string;
+  sekcje: { h: string; p: string[]; lista?: string[]; foto?: string; alt?: string }[];
+  faq: { p: string; o: string }[];
+}
+
+export const okazje: Okazja[] = [
+  {
+    slug: 'dj-na-wesele',
+    nazwa: 'Wesele',
+    formularz: 'Wesele',
+    film: 'taniec',
+    foto: 'zimne-ognie',
+    alt: 'Para młoda i goście z zimnymi ogniami w ogrodzie nocą',
+    tytul: 'DJ i wodzirej na wesele, Częstochowa i okolice',
+    opis: 'DJ, konferansjer, skrzypce i saksofon na wesele. Częstochowa, Kłobuck, Lubliniec, Myszków, Radomsko i okolice. Także po angielsku i niemiecku.',
+    h1: 'DJ i konferansjer na wesele',
+    wstep: 'Prowadzimy wesela od powitania gości do ostatniej piosenki. Bez krępujących zabaw i bez gotowych playlist.',
+    skrot: 'Od powitania chlebem i solą do ostatniego tańca.',
+    sekcje: [
+      { h: 'DJ i wodzirej w jednej ekipie', p: ['Za muzykę odpowiada DJ, a za przebieg wieczoru konferansjer. Dzięki temu nikt nie musi wybierać między miksowaniem a rozmową z gośćmi. Dopasowujemy strój i stanowisko do charakteru przyjęcia.', 'Do zespołu możecie dodać skrzypka lub saksofonistę. Grają na żywo podczas obiadu, pierwszego tańca i w głównych blokach tanecznych.'], foto: 'taniec-w-dymie', alt: 'Pierwszy taniec w dymie, wokół stoją goście' },
+      { h: 'Zabawy w granicach dobrego smaku', p: ['„Jaka to melodia”, Y.M.C.A. i tańce integracyjne potrafią ruszyć z miejsc trzy pokolenia. Nikogo nie wyciągamy na siłę i nie stawiamy w niezręcznej sytuacji. Jeśli wolicie wesele bez zabaw, też je poprowadzimy.'] },
+      { h: 'Wesele polsko-angielskie i międzynarodowe', p: ['Prowadzimy przyjęcia po polsku i angielsku, a także po niemiecku i hiszpańsku. Zapowiedzi i zabawy tłumaczymy na bieżąco, żeby goście z obu stron bawili się razem.'], foto: 'skrzypaczka', alt: 'Skrzypaczka gra wśród gości, za nią stanowisko DJ-a' },
+      { h: 'Jak ustalamy przebieg wesela', p: ['Miesiąc przed weselem omawiamy scenariusz i wszystkie szczegóły.'], lista: ['Godziny: przyjazd, obiad, pierwszy taniec, tort, oczepiny.', 'Muzyka: utwory obowiązkowe i te, których nie chcecie usłyszeć.', 'Goście: kto przyjeżdża z zagranicy i w jakim języku mówi.', 'Efekty: dym, iskry, napisy i fotobudka, w uzgodnieniu z salą.'] },
+    ],
+    faq: [
+      { p: 'Czy przyjeżdżacie poza Częstochowę?', o: 'Tak. Gramy w Kłobucku, Krzepicach, Lublińcu, Myszkowie, Zawierciu, Radomsku i w innych miejscowościach regionu, a po uzgodnieniu w całej Polsce i za granicą.' },
+      { p: 'Jak rezerwuje się termin?', o: 'Podpisujemy umowę online lub osobiście. Zadatek przy podpisaniu wynosi 1000 zł.' },
+      { p: 'Czy możemy ustalić listę piosenek?', o: 'Tak. Podajecie utwory, które muszą się pojawić, oraz te, których nie chcecie. Resztę DJ dobiera do gości na sali.' },
+      { p: 'Czym różni się DJ od wodzireja?', o: 'DJ gra muzykę, a wodzirej lub konferansjer prowadzi wieczór: zapowiada, zaprasza do tańca i pilnuje planu. U nas dostajecie jedno i drugie.' },
+    ],
+  },
+  {
+    slug: 'imprezy-firmowe',
+    nazwa: 'Impreza firmowa',
+    formularz: 'Impreza firmowa',
+    film: 'swiatlo',
+    foto: 'gala-w-hali',
+    alt: 'Gala w dużej hali z niebieskim światłem i czerwonym dywanem',
+    tytul: 'DJ i konferansjer na imprezę firmową, Częstochowa',
+    opis: 'Prowadzenie, muzyka, nagłośnienie i światło na galę, jubileusz firmy i imprezę integracyjną. Częstochowa, Lubliniec, Myszków, Radomsko, okolice.',
+    h1: 'DJ i konferansjer na imprezę firmową',
+    wstep: 'Gala, jubileusz, wigilia firmowa albo integracja po pracy. Prowadzimy część oficjalną, a potem zamieniamy ją w dobrą zabawę.',
+    skrot: 'Gala, jubileusz, wigilia firmowa, integracja.',
+    sekcje: [
+      { h: 'Jedna ekipa na część oficjalną i zabawę', p: ['Konferansjer zapowiada przemówienia, nagrody i gości. DJ dba o podkłady, mikrofony i płynne przejścia. Po części oficjalnej ta sama ekipa otwiera parkiet, więc nie ma przerwy na zmianę zespołu.'], foto: 'scena-w-namiocie', alt: 'Scena w namiocie z reflektorami i stanowiskiem DJ-a' },
+      { h: 'Goście z zagranicy', p: ['Poprowadzimy wydarzenie po polsku i angielsku, a także po niemiecku i hiszpańsku. To wygodne, gdy na sali są partnerzy albo zarząd z innych krajów.'] },
+      { h: 'Co przygotowujemy na wydarzenie firmowe', p: ['Zakres dopasowujemy do sali i programu.'], lista: ['Nagłośnienie i mikrofony do przemówień.', 'Oświetlenie sceny i parkietu.', 'Muzyka na żywo podczas kolacji: skrzypce lub saksofon.', 'Fotobudka lub fotobudka 360.', 'Ciężki dym i iskry na wejście lub wręczenie nagród.'], foto: 'goscie-w-namiocie', alt: 'Kilkudziesięciu gości pozuje do wspólnego zdjęcia w oświetlonym namiocie' },
+      { h: 'Czego potrzebujemy do przygotowania oferty', p: ['Wystarczy termin, miejsce, orientacyjna liczba osób i dwa zdania o tym, co chcecie osiągnąć. Resztę dopytamy przez telefon.'] },
+    ],
+    faq: [
+      { p: 'Czy poprowadzicie część oficjalną?', o: 'Tak. Konferansjer prowadzi galę według scenariusza ustalonego z organizatorem.' },
+      { p: 'Czy gracie w plenerze i w namiotach?', o: 'Tak, jeśli na miejscu jest zasilanie i zadaszenie dla sprzętu.' },
+      { p: 'Czy możemy zamówić samą muzykę bez prowadzenia?', o: 'Napiszcie, czego potrzebujecie. Skład ekipy dopasowujemy do wydarzenia.' },
+    ],
+  },
+  {
+    slug: 'urodziny-i-osiemnastki',
+    nazwa: 'Urodziny lub osiemnastka',
+    formularz: 'Urodziny',
+    film: 'parkiet',
+    foto: 'pelny-parkiet-namiot',
+    alt: 'Tłum gości tańczy w namiocie w świetle reflektorów',
+    tytul: 'DJ na 18, urodziny i jubileusz, Częstochowa i okolice',
+    opis: 'DJ na osiemnastkę, okrągłe urodziny i rocznicę. Światło, fotobudka 360 i muzyka dobrana do gości. Częstochowa, Radomsko, Kłobuck, Lubliniec.',
+    h1: 'DJ na osiemnastkę, urodziny i jubileusz',
+    wstep: 'Osiemnastka i sześćdziesiątka to dwie różne imprezy. Do każdej dobieramy inną muzykę, tempo i atrakcje.',
+    skrot: 'Osiemnastka, czterdziestka, złote gody.',
+    sekcje: [
+      { h: 'DJ na osiemnastkę', p: ['Przed imprezą pytamy, czego słucha jubilat i jego znajomi. Gramy aktualne hity, a dla rodziny zostawiamy blok, przy którym zatańczą też rodzice i dziadkowie.', 'Najczęściej dokładamy fotobudkę 360, bo filmy slow motion od razu trafiają do sieci.'], foto: 'fotobudka-360', alt: 'Goście na podeście fotobudki 360' },
+      { h: 'Okrągłe urodziny i rocznice', p: ['Przy czterdziestce, pięćdziesiątce i złotych godach ważne są wspomnienia. Wplatamy utwory z młodości jubilatów, prowadzimy życzenia i toasty, a jeśli chcecie, dodajemy skrzypce lub saksofon do kolacji.'] },
+      { h: 'W lokalu, w namiocie i w ogrodzie', p: ['Przywozimy nagłośnienie i światło dopasowane do miejsca. W mniejszej sali wystarczy skromniejszy zestaw, więc powiedzcie nam, ile osób zapraszacie.'], foto: 'limbo', alt: 'Gość przechodzi pod liną podczas zabawy limbo' },
+    ],
+    faq: [
+      { p: 'Czy gracie na mniejszych imprezach?', o: 'Tak. Podajcie liczbę gości i miejsce, a dobierzemy odpowiedni skład i sprzęt.' },
+      { p: 'Czy jubilat może sam ułożyć listę piosenek?', o: 'Tak. Najlepiej przesłać link do playlisty przed imprezą.' },
+      { p: 'Czy prowadzicie zabawy na osiemnastkach?', o: 'Tak, jeśli jubilat tego chce. Wszystko ustalamy wcześniej.' },
+    ],
+  },
+];

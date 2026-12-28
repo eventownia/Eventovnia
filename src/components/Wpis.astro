@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { dataPl } from '../lib/blog';
+interface Props { wpis: CollectionEntry<'blog'>; poziom?: 'h2' | 'h3' }
+const { wpis, poziom: N = 'h3' } = Astro.props;
+const d = wpis.data;
+---
+<article class="wpis"><a href={`/blog/${wpis.id}/`}>
+  <Image src={d.zdjecie} alt={d.zdjecieOpis} widths={[400, 700, 1000]} sizes="(min-width: 900px) 30vw, 100vw" quality={60} />
+  <N>{d.tytul}</N>
+  <p class="cichy">{d.zajawka}</p>
+  <p class="meta">{d.kategoria}, <time datetime={d.data.toISOString().slice(0, 10)}>{dataPl(d.data)}</time></p>
+</a></article>

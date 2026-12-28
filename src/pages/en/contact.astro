@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+import { firma } from '../../config/firma';
+---
+<Base jezyk="en" tytul="Contact: check your date" opis="Call +48 732 951 995 or send an enquiry. English-speaking wedding DJ and host in the Częstochowa region, Poland." odpowiednik="/kontakt/" okruszki={[{ nazwa: 'Contact', url: '/en/contact/' }]}>
+  <div class="szer czolo"><h1>Check your date</h1><p class="wstep">Calling is fastest. You can also send an enquiry below and we will get back to you.</p>
+    <div class="kontakt-dane">{firma.telefony.map((t) => <a href={`tel:${t.numer}`} data-tel>+48 {t.opis}</a>)}<a href={`mailto:${firma.email}`}>{firma.email}</a></div></div>
+</Base>

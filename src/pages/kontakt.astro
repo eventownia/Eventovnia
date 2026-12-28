@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { firma } from '../config/firma';
+---
+<Base tytul="Kontakt: zapytaj o wolny termin" opis="Zadzwoń: 732 951 995 lub 668 816 580 albo wyślij zapytanie. DJ, konferansjer i atrakcje na imprezy w Częstochowie i do 50 km wokół." odpowiednik="/en/contact/" okruszki={[{ nazwa: 'Kontakt', url: '/kontakt/' }]}>
+  <div class="szer czolo">
+    <h1>Zapytaj o wolny termin</h1>
+    <p class="wstep">Najszybciej przez telefon. Możesz też wysłać zapytanie poniżej, a my oddzwonimy lub odpiszemy.</p>
+    <div class="kontakt-dane">
+      {firma.telefony.map((t) => <a href={`tel:${t.numer}`} data-tel>{t.opis}</a>)}
+      <a href={`mailto:${firma.email}`}>{firma.email}</a>
+    </div>
+  </div>
+</Base>

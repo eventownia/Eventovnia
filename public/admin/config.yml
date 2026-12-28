@@ -1,0 +1,72 @@
+# Panel do pisania postów (Sveltia CMS). Instrukcja: README.md
+backend:
+  name: github
+  repo: eventownia/Eventovnia
+  branch: main
+  # Adres usługi logowania uzupełniamy przy wdrożeniu:
+  # base_url: https://...
+  commit_messages:
+    create: 'Nowy wpis: {{slug}}'
+    update: 'Zmiana wpisu: {{slug}}'
+    delete: 'Usunięty wpis: {{slug}}'
+    uploadMedia: 'Dodane zdjęcie: {{path}}'
+    deleteMedia: 'Usunięte zdjęcie: {{path}}'
+
+site_url: https://eventovnia.com
+display_url: https://eventovnia.com
+logo:
+  src: /logo.png
+
+media_folder: src/assets/blog
+public_folder: /src/assets/blog
+
+# Duże zdjęcia z telefonu panel sam zmniejsza przed wysłaniem
+media_libraries:
+  default:
+    config:
+      max_file_size: 30000000
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 2000
+          height: 2000
+
+output:
+  omit_empty_optional_fields: true
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: blog
+    label: Blog
+    label_singular: wpisu
+    folder: src/content/blog
+    # Ścieżka zdjęcia względem pliku wpisu: tak potrzebuje jej Astro
+    media_folder: /src/assets/blog
+    public_folder: ../../assets/blog
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    slug: '{{slug}}'
+    identifier_field: tytul
+    summary: '{{tytul}}'
+    sortable_fields:
+      fields: [data, tytul]
+      default: { field: data, direction: descending }
+    preview_path: 'blog/{{slug}}/'
+    fields:
+      - { name: tytul, label: Tytuł, widget: string, hint: 'Pytanie lub konkret, najlepiej do 60 znaków. Z tytułu powstaje adres wpisu.' }
+      - { name: data, label: Data publikacji, widget: datetime, type: date, format: YYYY-MM-DD, default: '{{now}}' }
+      - { name: aktualizacja, label: Data poprawki, widget: datetime, type: date, format: YYYY-MM-DD, required: false, hint: 'Uzupełnij, gdy wracasz do starego wpisu i zmieniasz w nim coś ważnego.' }
+      - { name: kategoria, label: Kategoria, widget: select, options: [Planowanie, Muzyka, Atrakcje, Realizacje], default: Planowanie }
+      - { name: zajawka, label: Zajawka, widget: text, minlength: 20, maxlength: 200, hint: 'Jedno lub dwa zdania. Widać je na liście wpisów i w Google.' }
+      - { name: zdjecie, label: Zdjęcie główne, widget: image, hint: 'Poziome, najlepiej własne zdjęcie z imprezy.' }
+      - { name: zdjecieOpis, label: Co widać na zdjęciu, widget: string, hint: 'Jedno zdanie, na przykład: Para tańczy w ciężkim dymie w sali pod Kłobuckiem.' }
+      - { name: body, label: Treść, widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list, quote], editor_components: [image] }
+      - { name: seoTytul, label: Tytuł w Google, widget: string, required: false, maxlength: 60, hint: 'Zostaw puste, jeśli ma być taki sam jak tytuł wpisu.' }
+      - { name: seoOpis, label: Opis w Google, widget: text, required: false, maxlength: 155, hint: 'Zostaw puste, jeśli wystarczy zajawka.' }
+      - { name: szkic, label: Szkic, widget: boolean, default: false, required: false, hint: 'Włączony szkic nie pojawi się na stronie.' }

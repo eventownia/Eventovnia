@@ -1,0 +1,82 @@
+---
+import Film from './Film.astro';
+import FilmStop from './FilmStop.astro';
+import { firma } from '../config/firma';
+import { miejscowosci } from '../data/miejscowosci';
+interface Props { jezyk: 'pl' | 'en'; okazja?: string; element?: string }
+const { jezyk, okazja, element } = Astro.props;
+const pl = jezyk === 'pl';
+const okazje = pl
+  ? [['Wesele', 'wesele'], ['Impreza firmowa', 'imprezę firmową'], ['Osiemnastka', 'osiemnastkę'], ['Urodziny', 'urodziny'], ['Jubileusz', 'jubileusz'], ['Inna okazja', 'imprezę']]
+  : [['Wedding', 'a wedding'], ['Company event', 'a company event'], ['Birthday', 'a birthday party'], ['Anniversary', 'an anniversary'], ['Other', 'an event']];
+const elementy = pl
+  ? ['DJ', 'Konferansjer', 'Skrzypce', 'Saksofon', 'Ciężki dym', 'Iskry', 'Fotobudka', 'Fotobudka 360', 'Napis LOVE', 'Światło na sali']
+  : ['DJ', 'Host', 'Violin', 'Saxophone', 'Low fog', 'Sparks', 'Photo booth', '360 booth', 'LOVE letters', 'Venue lighting'];
+const t = pl
+  ? { h: 'Powiedz nam, co planujesz', w: 'Zaznacz, co Cię interesuje, a my oddzwonimy lub odpiszemy z propozycją.', o: 'Jaka okazja?', e: 'Co ma się wydarzyć?', d: 'Data', dn: 'Jeszcze nie znam daty', m: 'Miejscowość lub nazwa sali', i: 'Imię', tel: 'Telefon', mail: 'E-mail', wiad: 'Coś jeszcze? (opcjonalnie)', kont: 'Wystarczy telefon albo e-mail.', wyslij: 'Wyślij zapytanie', podglad: 'Twoje zapytanie', albo: 'Wolisz porozmawiać?', rodo: 'Dane wykorzystamy tylko do odpowiedzi na zapytanie.', pol: 'Polityka prywatności' }
+  : { h: 'Tell us what you are planning', w: 'Pick what you are interested in and we will call or write back with a proposal.', o: 'What is the occasion?', e: 'What should happen?', d: 'Date', dn: 'I do not have a date yet', m: 'Town or venue', i: 'Name', tel: 'Phone', mail: 'E-mail', wiad: 'Anything else? (optional)', kont: 'A phone number or an e-mail is enough.', wyslij: 'Send enquiry', podglad: 'Your enquiry', albo: 'Prefer to talk?', rodo: 'We use your details only to answer this enquiry.', pol: 'Privacy policy (Polish)' };
+---
+<section class="zapytanie ciemne" id="zapytanie" aria-labelledby="zapytanie-h">
+  <Film film="parkiet" />
+  <div class="szer zapytanie-siatka">
+    <div class="zapytanie-lewa">
+      <h2 id="zapytanie-h">{t.h}</h2>
+      <p>{t.w}</p>
+      <div class="podglad" aria-live="polite">
+        <h3>{t.podglad}</h3>
+        <p data-podglad></p>
+      </div>
+      <p class="albo">{t.albo}<br /><a href={`tel:${firma.telefony[0].numer}`} data-tel>{firma.telefony[0].opis}</a></p>
+      <FilmStop jezyk={jezyk} />
+    </div>
+    <form action={firma.formularz} method="post" data-formularz data-jezyk={jezyk} novalidate>
+      <input type="hidden" name="_subject" value={pl ? 'Zapytanie ze strony eventovnia.com' : 'Enquiry from eventovnia.com (EN)'} />
+      <input type="hidden" name="podsumowanie" data-podsumowanie />
+      <p class="pulapka" aria-hidden="true"><label>Nie wypełniaj <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label></p>
+      <fieldset>
+        <legend>{t.o}</legend>
+        <div class="wybor">
+          {okazje.map(([n, b]) => <label><input type="radio" name="okazja" value={n} data-biernik={b} checked={okazja === n} /><span>{n}</span></label>)}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>{t.e}</legend>
+        <div class="wybor">
+          {elementy.map((n) => <label><input type="checkbox" name="elementy[]" value={n} checked={element ? element === n : false} /><span>{n}</span></label>)}
+        </div>
+      </fieldset>
+      <div class="pola">
+        <div>
+          <label for="z-data">{t.d}</label>
+          <input id="z-data" type="date" name="data" />
+          <label class="mini"><input type="checkbox" name="bez_daty" value="tak" data-bez-daty /> {t.dn}</label>
+        </div>
+        <div>
+          <label for="z-miejsce">{t.m}</label>
+          <input id="z-miejsce" type="text" name="miejsce" list="z-miejsca" autocomplete="off" />
+          <datalist id="z-miejsca">{miejscowosci.map((m) => <option value={m.nazwa} />)}</datalist>
+        </div>
+        <div>
+          <label for="z-imie">{t.i}</label>
+          <input id="z-imie" type="text" name="imie" autocomplete="name" required />
+        </div>
+        <div>
+          <label for="z-tel">{t.tel}</label>
+          <input id="z-tel" type="tel" name="telefon" autocomplete="tel" inputmode="tel" aria-describedby="z-kont" />
+        </div>
+        <div>
+          <label for="z-mail">{t.mail}</label>
+          <input id="z-mail" type="email" name="email" autocomplete="email" aria-describedby="z-kont" />
+          <p class="podp" id="z-kont">{t.kont}</p>
+        </div>
+        <div class="cale">
+          <label for="z-wiad">{t.wiad}</label>
+          <textarea id="z-wiad" name="wiadomosc" rows="3"></textarea>
+        </div>
+      </div>
+      <p class="komunikat" role="alert" data-komunikat hidden></p>
+      <button class="btn btn-duzy" type="submit">{t.wyslij}</button>
+      <p class="podp">{t.rodo} <a href="/polityka-prywatnosci/">{t.pol}</a></p>
+    </form>
+  </div>
+</section>

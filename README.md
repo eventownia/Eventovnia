@@ -1,0 +1,42 @@
+# Eventovnia: strona
+
+Strona statyczna (Astro) z blogiem i panelem do pisania postów. Docelowo publikuje ją GitHub Pages pod adresem eventovnia.com.
+
+## Uruchomienie na komputerze
+
+Potrzebny jest Node.js 22.23.4 lub nowszy.
+
+- Windows: dwuklik w `URUCHOM.bat`.
+- Terminal: `npm install`, potem `npm run dev`.
+
+Strona otworzy się pod adresem http://localhost:4321. Poza domeną eventovnia.com formularz niczego nie wysyła, a statystyki są wyłączone.
+
+Podgląd na telefonie w tej samej sieci Wi-Fi: `npm run dev -- --host` i adres z linii „Network”.
+
+## Gdzie co zmienić
+
+| Co | Plik |
+| --- | --- |
+| Telefony, e-mail, dane firmy, linki, oceny | `src/config/firma.ts` |
+| Wesela, firmy, urodziny | `src/data/oferta.ts` |
+| Atrakcje | `src/data/atrakcje.ts` |
+| Miejscowości na mapie | `src/data/miejscowosci.ts` |
+| Opinie | `src/data/opinie.ts` |
+| Galeria i filmy z YouTube oraz Vimeo | `src/data/galeria.ts` |
+| Filmy w tle | `public/video/` |
+| Kolory i wygląd | `src/styles/global.css` |
+| Wpisy na blogu | panel `/admin/` albo `src/content/blog/` |
+
+## Panel do pisania postów
+
+Lokalnie: otwórz http://localhost:4321/admin/ w Chrome lub Edge, wybierz „Pracuj z lokalnym repozytorium” i wskaż folder projektu. Panel zapisuje pliki prosto w tym folderze.
+
+Po wdrożeniu: panel zapisuje wpisy w branchu `main`, a strona przebudowuje się sama. Do logowania trzeba uzupełnić `base_url` w `public/admin/config.yml`.
+
+## Wdrożenie na GitHub Pages
+
+1. W ustawieniach repozytorium: Pages, Source: **GitHub Actions**.
+2. Połączyć branch `przebudowa` z `main`. Publikację uruchamia `.github/workflows/deploy.yml`, tylko po zmianie w `main`.
+3. Sprawdzić formularz na żywej stronie i zgłosić `https://eventovnia.com/sitemap-index.xml` w Google Search Console.
+
+Stare adresy (`services-pl.html`, `gallery-pl.html` i wersje angielskie) przekierowują na nowe strony.

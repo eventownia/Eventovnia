@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import Film from '../../components/Film.astro';
+import FilmStop from '../../components/FilmStop.astro';
+import Watki from '../../components/Watki.astro';
+import Faq from '../../components/Faq.astro';
+import Karty from '../../components/Karty.astro';
+import Opinie from '../../components/Opinie.astro';
+import { okazje } from '../../data/oferta';
+import { firma } from '../../config/firma';
+import { miejscowosci } from '../../data/miejscowosci';
+export const getStaticPaths = () => okazje.map((o) => ({ params: { slug: o.slug }, props: { o } }));
+const { o } = Astro.props;
+const url = `/oferta/${o.slug}/`;
+const usluga = { '@type': 'Service', name: o.h1, description: o.opis, serviceType: o.nazwa, url: firma.url + url, provider: { '@id': `${firma.url}/#firma` }, areaServed: miejscowosci.map((m) => ({ '@type': 'City', name: m.nazwa })) };
+---
+<Base tytul={o.tytul} opis={o.opis} okruszki={[{ nazwa: 'Oferta', url: '/oferta/' }, { nazwa: o.h1, url }]} jsonld={[usluga]} naFilmie okazja={o.formularz}>
+  <section class="czolo-film ciemne">
+    <Film film={o.film} pilne />
+    <div class="szer czolo-tresc">
+      <nav class="okruszki" aria-label="Okruszki"><a href="/oferta/">Oferta</a><span aria-current="page">{o.nazwa}</span></nav>
+      <h1>{o.h1}</h1>
+      <p class="wstep">{o.wstep}</p>
+      <div class="czolo-akcje"><a class="btn" href="#zapytanie">Zapytaj o termin</a><FilmStop /></div>
+    </div>
+  </section>
+  <div class="szer sekcja" style="padding-bottom:0"><Watki sekcje={o.sekcje} /></div>
+  <section class="szer watek bez-foto">
+    <h2>Gdzie gramy</h2>
+    <div class="watek-tekst">
+      <p>Najczęściej w Częstochowie i do 50 km wokół: {miejscowosci.filter((m) => m.km > 0).map((m) => m.nazwa).join(', ')}. Dojeżdżamy też dalej.</p>
+      <p><a class="strzalka" href="/obszar-dzialania/">Zobacz obszar działania</a></p>
+    </div>
+  </section>
+  <section class="szer sekcja" aria-labelledby="dod-h"><h2 id="dod-h" style="margin-bottom:2.5rem">Co można dodać</h2><Karty /></section>
+  <Opinie />
+  <Faq pytania={o.faq} />
+</Base>

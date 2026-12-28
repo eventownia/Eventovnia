@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import Wpis from '../../components/Wpis.astro';
+import { wpisy } from '../../lib/blog';
+const lista = await wpisy();
+---
+<Base tytul="Blog: porady na wesele, imprezę firmową i osiemnastkę" opis="Jak wybrać DJ-a, zaplanować muzykę i ustalić atrakcje z salą. Praktyczne porady od ekipy, która gra w regionie Częstochowy." okruszki={[{ nazwa: 'Blog', url: '/blog/' }]}>
+  <div class="szer czolo"><h1>Porady z parkietu</h1><p class="wstep">Piszemy o tym, o co najczęściej pytacie przed imprezą.</p></div>
+  <div class="szer wpisy" style="padding-bottom:var(--odstep)">{lista.map((w) => <Wpis wpis={w} poziom="h2" />)}</div>
+</Base>

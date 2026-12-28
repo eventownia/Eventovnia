@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Obszar from '../components/Obszar.astro';
+import { miejscowosci } from '../data/miejscowosci';
+import { opinie } from '../data/opinie';
+const strony = [
+  { k: 'polnoc', n: 'Północ', o: 'Kłobuck, Krzepice i Radomsko, aż po Pajęczno i Działoszyn nad Wartą.' },
+  { k: 'zachod', n: 'Zachód', o: 'Blachownia i Lubliniec oraz Olesno i Dobrodzień w województwie opolskim.' },
+  { k: 'poludnie', n: 'Południe', o: 'Poraj, Myszków i Zawiercie, a dalej Tarnowskie Góry.' },
+  { k: 'wschod', n: 'Wschód i Jura', o: 'Olsztyn, Mstów, Żarki i Koniecpol, w tym obiekty na Jurze Krakowsko-Częstochowskiej.' },
+];
+const zRegionu = opinie.filter((o) => ['Szarlejka', 'Krzepice', 'Załęcze Małe'].includes(o.miejsce));
+---
+<Base tytul="DJ w okolicach Częstochowy: Kłobuck, Lubliniec, Myszków" opis="Gramy w Częstochowie i do 50 km wokół: Kłobuck, Krzepice, Lubliniec, Olesno, Radomsko, Myszków, Zawiercie, Koniecpol. Sprawdź swoją miejscowość." okruszki={[{ nazwa: 'Obszar działania', url: '/obszar-dzialania/' }]}>
+  <div class="szer czolo"><h1>DJ i oprawa imprez w okolicach Częstochowy</h1><p class="wstep">Częstochowa leży pośrodku naszego regionu. Do większości miejscowości z tej listy dojeżdżamy w mniej niż godzinę, więc możemy wcześniej obejrzeć salę i spokojnie rozstawić sprzęt.</p></div>
+  <section class="sekcja ciemne"><div class="szer"><Obszar h="Wybierz swoją miejscowość" linkDalej={false} /></div></section>
+  <section class="sekcja szer" aria-labelledby="lista-h">
+    <h2 id="lista-h" style="margin-bottom:2.5rem">Gdzie dojeżdżamy</h2>
+    <div class="strony-swiata">
+      {strony.map((s) => (
+        <div><h3>{s.n}</h3><p style="margin-top:.5rem">{s.o}</p>
+          <ul>{miejscowosci.filter((m) => m.strona === s.k).sort((a, b) => a.km - b.km).map((m) => <li><a href="#zapytanie" data-pytaj-miejsce={m.nazwa}>{m.nazwa}</a><span class="cichy">ok. {m.km} km</span></li>)}</ul>
+        </div>
+      ))}
+    </div>
+    <p class="meta" style="margin-top:2rem">Odległości od centrum Częstochowy w linii prostej. Nie ma Twojej miejscowości? Zapytaj, gramy w całej Polsce.</p>
+  </section>
+  <section class="sekcja piasek" aria-labelledby="op-h"><div class="szer">
+    <h2 id="op-h" style="margin-bottom:2.5rem">Opinie z regionu</h2>
+    <div class="wpisy">{zRegionu.map((o) => <div class="opinia"><blockquote>{o.tekst}</blockquote><p><strong>{o.imie}</strong>, {o.miejsce}</p></div>)}</div>
+  </div></section>
+</Base>
