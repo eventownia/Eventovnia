@@ -1,0 +1,28 @@
+---
+// Film firmowy z dźwiękiem i playlista. Spotify wczytuje się dopiero po kliknięciu, więc nie spowalnia strony i nie zostawia wcześniej plików cookie.
+import Film from './Film.astro';
+import { playlista } from '../data/playlista';
+interface Props { jezyk?: 'pl' | 'en' }
+const pl = (Astro.props.jezyk ?? 'pl') === 'pl';
+const t = pl
+  ? { h: 'Zobacz i posłuchaj', w: 'Krótki film z wesela i nasza playlista. Włączcie i sprawdźcie, czy to Wasz klimat.', film: 'Eventovnia w akcji', czas: '1 minuta, z dźwiękiem', wiecej: 'Więcej filmów i zdjęć', url: '/realizacje/', opis: 'Ponad 100 utworów, między innymi:', graj: 'Posłuchaj na Spotify' }
+  : { h: 'Watch and listen', w: 'A short wedding film and our playlist. Press play and see if it is your kind of party.', film: 'Eventovnia in action', czas: '1 minute, with sound', wiecej: 'More films and photos', url: '/en/gallery/', opis: 'More than 100 tracks, including:', graj: 'Listen on Spotify' };
+---
+<section class="sekcja ciemne" id="posluchaj" aria-labelledby="posluchaj-h">
+  <div class="szer">
+    <div class="naglowek-sekcji"><div><h2 id="posluchaj-h">{t.h}</h2><p class="wstep">{t.w}</p></div><a class="strzalka" href={t.url}>{t.wiecej}</a></div>
+    <div class="zobacz">
+      <a class="film-duzy" href="/video/film.mp4" data-kino={t.film}>
+        <Film film="muzyka" />
+        <span class="graj" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>
+        <span class="film-podpis"><b>{t.film}</b> {t.czas}</span>
+      </a>
+      <div class="playlista" data-karta-playlisty>
+        <h3><span class="korektor" aria-hidden="true"><i></i><i></i><i></i><i></i></span>{playlista.nazwa}</h3>
+        <p class="cichy">{t.opis}</p>
+        <ol>{playlista.utwory.map((u) => <li><b>{u.t}</b><span>{u.w}</span></li>)}</ol>
+        <a class="btn" href={`https://open.spotify.com/playlist/${playlista.id}`} target="_blank" rel="noopener" data-playlista={`https://open.spotify.com/embed/playlist/${playlista.id}?theme=0`} data-tytul={playlista.nazwa}>{t.graj}</a>
+      </div>
+    </div>
+  </div>
+</section>

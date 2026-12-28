@@ -10,3 +10,14 @@ export const filmy = {
   swiatlo: 'Stanowisko DJ-a i ruchome głowy LED',
 } as const;
 export type Film = keyof typeof filmy;
+
+/** Dane filmu z dźwiękiem dla wyszukiwarki Google. */
+export const filmFirmowy = {
+  '@type': 'VideoObject',
+  name: 'Eventovnia w akcji: DJ, konferansjer i muzyka na żywo na weselu',
+  description: 'Minuta z wesela prowadzonego przez Eventovnię: pierwszy taniec w dymie, skrzypce, saksofon, tort i pełny parkiet.',
+  thumbnailUrl: 'https://eventovnia.com/og.jpg',
+  contentUrl: 'https://eventovnia.com/video/film.mp4',
+  uploadDate: '2023-04-19T12:00:00+02:00',
+  duration: 'PT58S',
+};

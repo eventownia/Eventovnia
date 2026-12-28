@@ -6,10 +6,12 @@ import Okazje from '../components/Okazje.astro';
 import Kafle from '../components/Kafle.astro';
 import Karty from '../components/Karty.astro';
 import Opinie from '../components/Opinie.astro';
+import Watpliwosci from '../components/Watpliwosci.astro';
+import ZobaczPosluchaj from '../components/ZobaczPosluchaj.astro';
 import Obszar from '../components/Obszar.astro';
 import Wpis from '../components/Wpis.astro';
 import { wpisy } from '../lib/blog';
-import type { Film as F } from '../data/filmy';
+import { filmFirmowy, type Film as F } from '../data/filmy';
 
 const ekipa: { film: F; n: string; o: string }[] = [
   { film: 'swiatlo', n: 'DJ', o: 'Bogaty repertuar i muzyka dobierana na bieżąco do gości. Porywa do tańca, a kiedy trzeba, umila przerwę.' },
@@ -19,7 +21,7 @@ const ekipa: { film: F; n: string; o: string }[] = [
 ];
 const najnowsze = (await wpisy()).slice(0, 3);
 ---
-<Base tytul="Eventovnia: DJ i muzyka na żywo na wesele, Częstochowa" opis="DJ, konferansjer, skrzypce i saksofon na wesele, urodziny i imprezę firmową. Częstochowa, Kłobuck, Lubliniec, Myszków, Radomsko i do 100 km wokół." odpowiednik="/en/" naFilmie>
+<Base tytul="Eventovnia: DJ i muzyka na żywo na wesele, Częstochowa" opis="DJ, konferansjer, skrzypce i saksofon na wesele, urodziny i imprezę firmową. Częstochowa, Kłobuck, Lubliniec, Myszków, Radomsko i do 100 km wokół." odpowiednik="/en/" jsonld={[filmFirmowy]} naFilmie>
   <ScenaGlowna jezyk="pl" h1="DJ, konferansjer i muzyka na żywo"
     wstep="Przede wszystkim wesela, a do tego osiemnastki, jubileusze i imprezy firmowe. Częstochowa i 100 km wokół."
     sceny={[{ film: 'taniec', nazwa: 'Taniec w chmurach' }, { film: 'muzyka', nazwa: 'Muzyka na żywo' }, { film: 'prowadzenie', nazwa: 'Prowadzenie' }, { film: 'parkiet', nazwa: 'Pełny parkiet' }]} />
@@ -30,6 +32,10 @@ const najnowsze = (await wpisy()).slice(0, 3);
     <div class="naglowek-sekcji"><h2 id="okazje-h">Na jaką okazję?</h2><a class="strzalka" href="/oferta/">Cała oferta</a></div>
     <Okazje />
   </section>
+
+  <ZobaczPosluchaj />
+
+  <Watpliwosci />
 
   <Opinie />
 

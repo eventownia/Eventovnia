@@ -23,6 +23,9 @@ Podgląd na telefonie w tej samej sieci Wi-Fi: `npm run dev -- --host` i adres z
 | Miejscowości na mapie | `src/data/miejscowosci.ts` |
 | Opinie | `src/data/opinie.ts` |
 | Galeria i filmy z YouTube oraz Vimeo | `src/data/galeria.ts` |
+| Film z dźwiękiem (przycisk „Zobacz film”) | `public/video/film.mp4` i `film.av1.mp4` |
+| Playlista Spotify | `src/data/playlista.ts` |
+| Pytania „Zanim zadzwonicie” | `src/data/watpliwosci.ts` |
 | Filmy w tle | `public/video/` |
 | Kolory i wygląd | `src/styles/global.css` |
 | Wpisy na blogu | panel `/admin/` albo `src/content/blog/` |

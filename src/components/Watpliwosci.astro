@@ -1,0 +1,21 @@
+---
+// Pytania sprzed pierwszego telefonu. Otwarte pytanie zmienia zdjęcie obok, samym CSS-em.
+import Foto from './Foto.astro';
+import { watpliwosci } from '../data/watpliwosci';
+---
+<section class="sekcja szer watpliwosci" aria-labelledby="watpliwosci-h">
+  <div>
+    <h2 id="watpliwosci-h">Zanim zadzwonicie</h2>
+    {watpliwosci.map((w, i) => (
+      <details name="watpliwosci" open={i === 0}>
+        <summary>{w.p}</summary>
+        <div>
+          <Foto nazwa={w.foto} alt={w.alt} sizes="100vw" szerokosci={[480, 800]} />
+          <p>{w.o}</p>
+          <a class="strzalka" href={w.link.url} data-tel={w.link.url.startsWith('tel:') ? '' : undefined}>{w.link.tekst}</a>
+        </div>
+      </details>
+    ))}
+  </div>
+  <div class="watpliwosci-foto">{watpliwosci.map((w) => <Foto nazwa={w.foto} alt={w.alt} sizes="45vw" szerokosci={[480, 800, 1200]} />)}</div>
+</section>

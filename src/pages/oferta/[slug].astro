@@ -4,6 +4,7 @@ import Film from '../../components/Film.astro';
 import FilmStop from '../../components/FilmStop.astro';
 import Watki from '../../components/Watki.astro';
 import Faq from '../../components/Faq.astro';
+import ZobaczPosluchaj from '../../components/ZobaczPosluchaj.astro';
 import Karty from '../../components/Karty.astro';
 import Opinie from '../../components/Opinie.astro';
 import { okazje } from '../../data/oferta';
@@ -32,6 +33,7 @@ const usluga = { '@type': 'Service', name: o.h1, description: o.opis, serviceTyp
     </div>
   </section>
   <section class="szer sekcja" aria-labelledby="dod-h"><h2 id="dod-h" style="margin-bottom:2.5rem">Co można dodać</h2><Karty /></section>
+  {o.slug === 'dj-na-wesele' && <ZobaczPosluchaj />}
   <Opinie />
   <Faq pytania={o.faq} />
 </Base>

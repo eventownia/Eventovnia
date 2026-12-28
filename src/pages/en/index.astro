@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ScenaGlowna from '../../components/ScenaGlowna.astro';
 import Ekipa from '../../components/Ekipa.astro';
+import ZobaczPosluchaj from '../../components/ZobaczPosluchaj.astro';
 import Kafle from '../../components/Kafle.astro';
 import Opinie from '../../components/Opinie.astro';
 ---
@@ -16,6 +17,7 @@ import Opinie from '../../components/Opinie.astro';
       { film: 'muzyka', n: 'Live musicians', o: 'Violin, saxophone or both at once, on stage and among the guests.' },
       { film: 'dym', n: 'Light and effects', o: 'Dance floor lighting, low fog, sparks, illuminated letters and photo booths.' },
     ]} />
+  <ZobaczPosluchaj jezyk="en" />
   <Opinie jezyk="en" />
   <section class="sekcja" style="padding-bottom:0"><div class="szer naglowek-sekcji"><h2>From our events</h2><a class="strzalka" href="/en/gallery/">Full gallery</a></div>
     <Kafle jezyk="en" /></section>

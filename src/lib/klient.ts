@@ -29,6 +29,8 @@ let stop = zapis('filmy') ? zapis('filmy') === 'stop' : oszczedzanie;
 const adresFilmu = (f: HTMLElement) => `/video/${f.dataset.film}${pionowy ? '.m' : av1 ? '.av1' : ''}.mp4`;
 const wideo = (f: HTMLElement) => $<HTMLVideoElement>('video', f)!;
 const widoczne = new Set<HTMLElement>();
+/** Gdy leci film z dźwiękiem, filmy w tle stoją. */
+let kinoGra = false;
 
 /** Pobiera film z wyprzedzeniem, żeby przejście nie czekało na sieć. */
 async function przygotuj(film: HTMLElement) {
@@ -41,7 +43,7 @@ async function przygotuj(film: HTMLElement) {
 }
 async function graj(film: HTMLElement) {
   await przygotuj(film);
-  if (!stop && widoczne.has(film)) wideo(film).play().catch(ponowStart);
+  if (!stop && !kinoGra && widoczne.has(film)) wideo(film).play().catch(ponowStart);
 }
 /** Gdy przeglądarka zablokuje start (np. oszczędzanie baterii w iPhonie), film rusza przy pierwszym dotknięciu. */
 let czekaNaRuch = false;
@@ -409,14 +411,73 @@ if (okno) {
   okno.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') pokaz(nr - 1); if (e.key === 'ArrowRight') pokaz(nr + 1); });
   okno.addEventListener('click', (e) => { if (e.target === okno) okno.close(); });
 }
-$$<HTMLButtonElement>('[data-odtworz]').forEach((b) => b.addEventListener('click', () => {
+
+/* ---------- filmy z dźwiękiem i playlista ---------- */
+// Strona osadzona w ramce (np. w podglądzie) nie może wczytać YouTube ani Spotify. Tam zwykły link otwiera nową kartę.
+const osadzona = window.self !== window.top;
+const odtwarzacz = (src: string, tytul: string) => {
   const f = document.createElement('iframe');
-  f.src = b.dataset.odtworz!;
-  f.title = b.dataset.tytul!;
-  f.allow = 'autoplay; fullscreen; picture-in-picture';
+  f.src = src;
+  f.title = tytul;
+  f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
   f.allowFullscreen = true;
-  b.replaceWith(f);
+  return f;
+};
+let kino: HTMLDialogElement | undefined;
+function pokazKino(tytul: string, film: HTMLElement) {
+  if (!kino) {
+    kino = document.createElement('dialog');
+    kino.className = 'kino';
+    kino.innerHTML = `<div class="kino-ekran"></div><form method="dialog"><p></p><button class="btn">${jezyk === 'pl' ? 'Zamknij' : 'Close'}</button></form>`;
+    kino.addEventListener('click', (e) => { if (e.target === kino) kino!.close(); });
+    kino.addEventListener('close', () => {
+      $('.kino-ekran', kino)!.replaceChildren();
+      kinoGra = false;
+      widoczne.forEach(graj);
+    });
+    document.body.append(kino);
+  }
+  kino.setAttribute('aria-label', tytul);
+  $('p', kino)!.textContent = tytul;
+  $('.kino-ekran', kino)!.replaceChildren(film);
+  kinoGra = true;
+  widoczne.forEach(pauza);
+  kino.showModal();
+  zdarzenie('film', { tytul });
+}
+$$<HTMLAnchorElement>('[data-kino]').forEach((a) => a.addEventListener('click', (e) => {
+  const zewnetrzny = a.dataset.odtwarzacz;
+  if (e.ctrlKey || e.metaKey || (zewnetrzny && osadzona)) return;
+  e.preventDefault();
+  const tytul = a.dataset.kino!;
+  if (zewnetrzny) return pokazKino(tytul, odtwarzacz(zewnetrzny, tytul));
+  const v = document.createElement('video');
+  v.src = av1 && !pionowy ? a.href.replace(/\.mp4$/, '.av1.mp4') : a.href;
+  v.controls = true;
+  v.playsInline = true;
+  v.volume = 0.8;
+  pokazKino(tytul, v);
+  v.play().catch(() => {});
 }));
+$$<HTMLAnchorElement>('[data-playlista]').forEach((a) => a.addEventListener('click', (e) => {
+  zdarzenie('playlista');
+  if (e.ctrlKey || e.metaKey || osadzona) return;
+  e.preventDefault();
+  const f = odtwarzacz(a.dataset.playlista!, a.dataset.tytul!);
+  a.closest('[data-karta-playlisty]')!.replaceChildren(f);
+  f.focus();
+}));
+
+/* ---------- powrót na górę z kółkiem postępu ---------- */
+const doGory = $('[data-do-gory]')!;
+let zapas = 1;
+new ResizeObserver(() => { zapas = Math.max(1, document.documentElement.scrollHeight - innerHeight); }).observe(document.body);
+const ruchStrony = () => {
+  doGory.style.setProperty('--p', String(Math.min(1, scrollY / zapas)));
+  doGory.classList.toggle('widac', scrollY > innerHeight * 1.5);
+};
+addEventListener('scroll', ruchStrony, { passive: true });
+ruchStrony();
 
 /* ---------- pasek na telefonie ---------- */
 const pasek = $('[data-pasek]');

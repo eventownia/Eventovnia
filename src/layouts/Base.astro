@@ -110,6 +110,9 @@ const en = jezyk === 'en' ? kanoniczny : odpowiednik && abs(odpowiednik);
     </main>
     {zapytanie && <Zapytanie jezyk={jezyk} okazja={okazja} element={element} />}
     <Stopka jezyk={jezyk} zapytanie={zapytanie} />
+    <a class="do-gory" href="#top" data-do-gory aria-label={jezyk === 'pl' ? 'Wróć na górę' : 'Back to top'} title={jezyk === 'pl' ? 'Wróć na górę' : 'Back to top'}>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" /><circle class="postep" cx="24" cy="24" r="22" pathLength="1" /><path d="M24 32V17M17 23l7-7 7 7" /></svg>
+    </a>
     <Zgoda jezyk={jezyk} id={firma.analytics} />
     <script src="../lib/klient.ts"></script>
   </body>

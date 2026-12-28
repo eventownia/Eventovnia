@@ -1,5 +1,6 @@
 ---
 import FilmStop from './FilmStop.astro';
+import FilmLink from './FilmLink.astro';
 import Gwiazdki from './Gwiazdki.astro';
 import { firma } from '../config/firma';
 import { filmy, type Film } from '../data/filmy';
@@ -25,12 +26,15 @@ const liczba = (o: string) => (pl ? o : o.replace(',', '.'));
   <div class="szer scena-tresc">
     <h1>{h1}</h1>
     <p class="wstep">{wstep}</p>
+    <div class="start">
     <form class="szybki" data-szybki action="#zapytanie">
       <label for="s-data">{pl ? 'Data imprezy' : 'Event date'}<input id="s-data" type="date" name="data" /></label>
       <label for="s-miejsce">{pl ? 'Miejscowość' : 'Town'}<input id="s-miejsce" type="text" name="miejsce" list="s-lista" autocomplete="off" /></label>
       <datalist id="s-lista">{miejscowosci.map((m) => <option value={m.nazwa} />)}</datalist>
       <button class="btn" type="submit">{pl ? 'Zapytaj o termin' : 'Check your date'}</button>
     </form>
+    <FilmLink jezyk={jezyk} />
+    </div>
     <div class="dowod">
       <a href={google.url} target="_blank" rel="noopener"><Gwiazdki ocena={google.ocena} /><span><b>{liczba(google.ocena)}</b> {pl ? `z ${google.liczba} opinii w Google` : `from ${google.liczba} Google reviews`}</span></a>
       <a href={weselezklasa.url} target="_blank" rel="noopener"><Gwiazdki ocena={weselezklasa.ocena} /><span><b>{liczba(weselezklasa.ocena)}</b> {pl ? `ze ${weselezklasa.liczba} opinii w Wesele z klasą` : `from ${weselezklasa.liczba} on Wesele z klasą`}</span></a>

@@ -12,7 +12,7 @@ const zdjecia = await Promise.all(galeria.map(async (g) => ({ ...g, t: pl ? g.al
   <h2 id="film-h" style="margin-bottom:2rem">{pl ? 'Filmy' : 'Films'}</h2>
   <div class="filmy-siatka">
     {filmyZewnetrzne.map((f) => (
-      <div><button type="button" data-odtworz={f.src} data-tytul={pl ? f.tytul : f.en} aria-label={`${pl ? 'Odtwórz' : 'Play'}: ${pl ? f.tytul : f.en}`}><Foto nazwa={f.foto} alt="" sizes="(min-width: 900px) 33vw, 100vw" szerokosci={[480, 800]} /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l14-8z" /></svg></button><p>{pl ? f.tytul : f.en}</p></div>
+      <div><a href={f.strona} target={f.src ? '_blank' : undefined} rel="noopener" data-kino={pl ? f.tytul : f.en} data-odtwarzacz={f.src || undefined} aria-label={`${pl ? 'Odtwórz' : 'Play'}: ${pl ? f.tytul : f.en}`}><Foto nazwa={f.foto} alt="" sizes="(min-width: 1000px) 45vw, 100vw" szerokosci={[480, 800, 1200]} /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l14-8z" /></svg></a><p>{pl ? f.tytul : f.en}</p></div>
     ))}
   </div>
   <h2 style="margin:4rem 0 2rem">{pl ? 'Zdjęcia' : 'Photos'}</h2>

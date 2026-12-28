@@ -1,0 +1,9 @@
+---
+// Otwiera film firmowy z dźwiękiem w oknie na stronie. Bez JavaScriptu przeglądarka odtworzy sam plik.
+interface Props { jezyk?: 'pl' | 'en' }
+const pl = (Astro.props.jezyk ?? 'pl') === 'pl';
+---
+<a class="film-link" href="/video/film.mp4" data-kino={pl ? 'Eventovnia w akcji' : 'Eventovnia in action'}>
+  <span class="graj" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>
+  <span>{pl ? 'Zobacz film' : 'Watch the film'}<small>{pl ? '1 minuta, z dźwiękiem' : '1 minute, with sound'}</small></span>
+</a>
