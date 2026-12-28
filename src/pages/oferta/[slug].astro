@@ -8,11 +8,10 @@ import Karty from '../../components/Karty.astro';
 import Opinie from '../../components/Opinie.astro';
 import { okazje } from '../../data/oferta';
 import { firma } from '../../config/firma';
-import { miejscowosci } from '../../data/miejscowosci';
 export const getStaticPaths = () => okazje.map((o) => ({ params: { slug: o.slug }, props: { o } }));
 const { o } = Astro.props;
 const url = `/oferta/${o.slug}/`;
-const usluga = { '@type': 'Service', name: o.h1, description: o.opis, serviceType: o.nazwa, url: firma.url + url, provider: { '@id': `${firma.url}/#firma` }, areaServed: miejscowosci.map((m) => ({ '@type': 'City', name: m.nazwa })) };
+const usluga = { '@type': 'Service', name: o.h1, description: o.opis, serviceType: o.nazwa, url: firma.url + url, provider: { '@id': `${firma.url}/#firma` }, areaServed: { '@id': `${firma.url}/#obszar` } };
 ---
 <Base tytul={o.tytul} opis={o.opis} okruszki={[{ nazwa: 'Oferta', url: '/oferta/' }, { nazwa: o.h1, url }]} jsonld={[usluga]} naFilmie okazja={o.formularz}>
   <section class="czolo-film ciemne">
@@ -28,7 +27,7 @@ const usluga = { '@type': 'Service', name: o.h1, description: o.opis, serviceTyp
   <section class="szer watek bez-foto">
     <h2>Gdzie gramy</h2>
     <div class="watek-tekst">
-      <p>Najczęściej w Częstochowie i do 50 km wokół: {miejscowosci.filter((m) => m.km > 0).map((m) => m.nazwa).join(', ')}. Dojeżdżamy też dalej.</p>
+      <p>Skupiamy się na Częstochowie i okolicy do 100 km, między innymi na imprezach w Kłobucku, Lublińcu, Myszkowie, Zawierciu, Radomsku, Wieluniu, Opolu i Katowicach. Dojeżdżamy też dalej.</p>
       <p><a class="strzalka" href="/obszar-dzialania/">Zobacz obszar działania</a></p>
     </div>
   </section>

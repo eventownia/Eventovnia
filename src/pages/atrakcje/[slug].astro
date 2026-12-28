@@ -11,12 +11,11 @@ import Okno from '../../components/Okno.astro';
 import { atrakcje } from '../../data/atrakcje';
 import { galeria } from '../../data/galeria';
 import { firma } from '../../config/firma';
-import { miejscowosci } from '../../data/miejscowosci';
 import { foto } from '../../lib/foto';
 export const getStaticPaths = () => atrakcje.map((a) => ({ params: { slug: a.slug }, props: { a } }));
 const { a } = Astro.props;
 const url = `/atrakcje/${a.slug}/`;
-const usluga = { '@type': 'Service', name: a.h1, description: a.opis, serviceType: a.nazwa, url: firma.url + url, provider: { '@id': `${firma.url}/#firma` }, areaServed: miejscowosci.map((m) => ({ '@type': 'City', name: m.nazwa })) };
+const usluga = { '@type': 'Service', name: a.h1, description: a.opis, serviceType: a.nazwa, url: firma.url + url, provider: { '@id': `${firma.url}/#firma` }, areaServed: { '@id': `${firma.url}/#obszar` } };
 const zdjecia = await Promise.all(a.galeria.map(async (n) => ({
   n, alt: galeria.find((g) => g.foto === n)?.alt ?? (n === a.foto ? a.alt : `${a.nazwa}, zdjęcie z imprezy`),
   duze: (await getImage({ src: foto(n), width: Math.min(1800, foto(n).width), format: 'webp', quality: 72 })).src,

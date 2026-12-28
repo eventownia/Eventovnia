@@ -6,7 +6,7 @@ import { firma } from '../config/firma';
   <div class="szer czolo proza">
     <h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">Polityka prywatności</h1>
     <h2>Kto odpowiada za dane</h2>
-    <p>Administratorem danych jest {firma.nazwa}{firma.daneRejestrowe ? `, ${firma.daneRejestrowe}` : ''}. Kontakt: <a href={`mailto:${firma.email}`}>{firma.email}</a>, tel. {firma.telefony[0].opis}.</p>
+    <p>Administratorem danych jest {firma.nazwa}{firma.daneRejestrowe ? `, ${firma.daneRejestrowe}` : ''}, {firma.adres.ulica}, {firma.adres.kod} {firma.adres.miejscowosc}. Kontakt: <a href={`mailto:${firma.email}`}>{firma.email}</a>, tel. {firma.telefony[0].opis}.</p>
     <h2>Formularz zapytania</h2>
     <p>Dane z formularza (imię, telefon, e-mail, termin, miejsce i treść wiadomości) wykorzystujemy tylko po to, żeby odpowiedzieć na zapytanie i przygotować ofertę. Podstawą jest art. 6 ust. 1 lit. b oraz f RODO. Podanie danych jest dobrowolne, ale bez telefonu lub adresu e-mail nie możemy odpowiedzieć.</p>
     <p>Wiadomość dostarcza usługa Formspree (Formspree, Inc., USA). Zapytania, które nie kończą się umową, usuwamy najpóźniej po 12 miesiącach.</p>

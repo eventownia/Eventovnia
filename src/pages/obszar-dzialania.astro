@@ -4,15 +4,15 @@ import Obszar from '../components/Obszar.astro';
 import { miejscowosci } from '../data/miejscowosci';
 import { opinie } from '../data/opinie';
 const strony = [
-  { k: 'polnoc', n: 'Północ', o: 'Kłobuck, Krzepice i Radomsko, aż po Pajęczno i Działoszyn nad Wartą.' },
-  { k: 'zachod', n: 'Zachód', o: 'Blachownia i Lubliniec oraz Olesno i Dobrodzień w województwie opolskim.' },
-  { k: 'poludnie', n: 'Południe', o: 'Poraj, Myszków i Zawiercie, a dalej Tarnowskie Góry.' },
-  { k: 'wschod', n: 'Wschód i Jura', o: 'Olsztyn, Mstów, Żarki i Koniecpol, w tym obiekty na Jurze Krakowsko-Częstochowskiej.' },
+  { k: 'polnoc', n: 'Północ', o: 'Kłobuck, Krzepice i Radomsko, a dalej Wieluń, Bełchatów, Piotrków Trybunalski i Sieradz.' },
+  { k: 'zachod', n: 'Zachód', o: 'Blachownia i Lubliniec, a w województwie opolskim Olesno, Kluczbork i Opole.' },
+  { k: 'poludnie', n: 'Południe', o: 'Poraj, Myszków i Zawiercie, a dalej Zagłębie i Górny Śląsk.' },
+  { k: 'wschod', n: 'Wschód i Jura', o: 'Olsztyn, Żarki i Koniecpol, a dalej Włoszczowa, Jędrzejów, Olkusz i Kraków.' },
 ];
 const zRegionu = opinie.filter((o) => ['Szarlejka', 'Krzepice', 'Załęcze Małe'].includes(o.miejsce));
 ---
-<Base tytul="DJ w okolicach Częstochowy: Kłobuck, Lubliniec, Myszków" opis="Gramy w Częstochowie i do 50 km wokół: Kłobuck, Krzepice, Lubliniec, Olesno, Radomsko, Myszków, Zawiercie, Koniecpol. Sprawdź swoją miejscowość." okruszki={[{ nazwa: 'Obszar działania', url: '/obszar-dzialania/' }]}>
-  <div class="szer czolo"><h1>DJ i oprawa imprez w okolicach Częstochowy</h1><p class="wstep">Częstochowa leży pośrodku naszego regionu. Do większości miejscowości z tej listy dojeżdżamy w mniej niż godzinę, więc możemy wcześniej obejrzeć salę i spokojnie rozstawić sprzęt.</p></div>
+<Base tytul="DJ w okolicach Częstochowy: Kłobuck, Lubliniec, Myszków" opis="Gramy w Częstochowie i do 100 km wokół: Kłobuck, Lubliniec, Myszków, Zawiercie, Radomsko, Wieluń, Opole, Katowice. Sprawdź swoją miejscowość." okruszki={[{ nazwa: 'Obszar działania', url: '/obszar-dzialania/' }]}>
+  <div class="szer czolo"><h1>DJ i oprawa imprez w okolicach Częstochowy</h1><p class="wstep">Częstochowa leży pośrodku naszego regionu. Skupiamy się na weselach i imprezach w promieniu 100 km, w pięciu województwach: śląskim, opolskim, łódzkim, świętokrzyskim i małopolskim.</p></div>
   <section class="sekcja ciemne"><div class="szer"><Obszar h="Wybierz swoją miejscowość" linkDalej={false} /></div></section>
   <section class="sekcja szer" aria-labelledby="lista-h">
     <h2 id="lista-h" style="margin-bottom:2.5rem">Gdzie dojeżdżamy</h2>

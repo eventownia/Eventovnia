@@ -32,9 +32,6 @@ const pelnyTytul = tytul.includes('Eventovnia') || tytul.length > 48 ? tytul : `
 const kanoniczny = new URL(Astro.url.pathname, Astro.site).href;
 const abs = (u: string) => new URL(u, Astro.site).href;
 
-const adres = firma.adres.miejscowosc
-  ? { streetAddress: firma.adres.ulica, postalCode: firma.adres.kod, addressLocality: firma.adres.miejscowosc }
-  : {};
 const dane: object[] = [
   {
     '@type': 'EntertainmentBusiness',
@@ -45,10 +42,10 @@ const dane: object[] = [
     logo: abs('/logo.png'),
     telephone: firma.telefony[0].numer,
     email: firma.email,
-    description: 'DJ, konferansjer i muzyka na żywo na wesela, imprezy firmowe i urodziny. Częstochowa i okolice.',
-    address: { '@type': 'PostalAddress', ...adres, addressRegion: 'śląskie', addressCountry: 'PL' },
+    description: 'DJ, konferansjer i muzyka na żywo na wesela, urodziny i imprezy firmowe. Częstochowa i 100 km wokół.',
+    address: { '@type': 'PostalAddress', streetAddress: firma.adres.ulica, postalCode: firma.adres.kod, addressLocality: firma.adres.miejscowosc, addressRegion: 'śląskie', addressCountry: 'PL' },
     areaServed: [
-      { '@type': 'GeoCircle', geoMidpoint: { '@type': 'GeoCoordinates', latitude: firma.srodekRegionu.lat, longitude: firma.srodekRegionu.lon }, geoRadius: firma.promienKm * 1000 },
+      { '@type': 'GeoCircle', '@id': `${firma.url}/#obszar`, geoMidpoint: { '@type': 'GeoCoordinates', latitude: firma.srodekRegionu.lat, longitude: firma.srodekRegionu.lon }, geoRadius: firma.promienKm * 1000 },
       ...miejscowosci.map((m) => ({ '@type': 'City', name: m.nazwa })),
     ],
     knowsLanguage: ['pl', 'en', 'de', 'es'],

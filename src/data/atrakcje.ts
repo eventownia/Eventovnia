@@ -54,7 +54,7 @@ export const atrakcje: Atrakcja[] = [
     haslo: 'Taniec w chmurach',
     skrot: 'Dym, który trzyma się tuż nad podłogą. Na pierwszy taniec, wjazd tortu albo wejście na scenę.',
     tytul: 'Ciężki dym na pierwszy taniec, Częstochowa i okolice',
-    opis: 'Ciężki dym i fontanny iskier na pierwszy taniec, tort i galę. Obsługa na miejscu w Częstochowie i do 50 km wokół. Zapytaj o wolny termin.',
+    opis: 'Ciężki dym i fontanny iskier na pierwszy taniec, tort i galę. Obsługa na miejscu w Częstochowie i do 100 km wokół. Zapytaj o wolny termin.',
     h1: 'Ciężki dym na pierwszy taniec i wielkie wejście',
     wstep: 'Kamera, muzyka, akcja! Dym unosi się tuż nad parkietem i zakrywa podłogę, a tańczący wyglądają, jakby szli po chmurach.',
     sekcje: [
@@ -103,7 +103,7 @@ export const atrakcje: Atrakcja[] = [
     haslo: 'Ciepłe światło, najlepsze zdjęcia',
     skrot: 'Duże, podświetlane litery do sali i do ogrodu. Dekoracja, przy której wszyscy robią zdjęcia.',
     tytul: 'Napis LOVE i MR & MRS, wynajem Częstochowa i okolice',
-    opis: 'Wynajem podświetlanych napisów LOVE i MR & MRS na wesele, rocznicę i zaręczyny. Dowóz i montaż w Częstochowie i do 50 km wokół.',
+    opis: 'Wynajem podświetlanych napisów LOVE i MR & MRS na wesele, rocznicę i zaręczyny. Dowóz i montaż w Częstochowie i do 100 km wokół.',
     h1: 'Podświetlane napisy LOVE i MR & MRS',
     wstep: 'Ciepłe, przyjemne światło jako część dekoracji. To właśnie obok napisów fotografowie robią najładniejsze zdjęcia pary.',
     sekcje: [

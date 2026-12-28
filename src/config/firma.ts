@@ -11,11 +11,11 @@ export const firma = {
   formularz: 'https://formspree.io/f/mjvdgedn',
   // Google Analytics 4. Uruchamiany dopiero po zgodzie na cookies.
   analytics: 'G-25F9F4WCJM',
-  // DO UZUPEŁNIENIA przez Norberta: dane rejestrowe i adres. Dopóki są puste, strona ich nie pokazuje.
+  // DO UZUPEŁNIENIA przez Norberta: pełna nazwa firmy z rejestru i NIP. Dopóki puste, strona ich nie pokazuje.
   daneRejestrowe: '',
-  adres: { ulica: '', kod: '', miejscowosc: '' },
+  adres: { ulica: 'Kuków 9', kod: '42-160', miejscowosc: 'Krzepice' },
   srodekRegionu: { lat: 50.7965, lon: 19.1241 },
-  promienKm: 50,
+  promienKm: 100,
   social: {
     youtube: 'https://www.youtube.com/@eventovniadjnaweseletechni4952',
     facebook: 'https://www.facebook.com/eventovniapl/',

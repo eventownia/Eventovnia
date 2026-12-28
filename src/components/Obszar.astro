@@ -1,31 +1,42 @@
 ---
 import { miejscowosci } from '../data/miejscowosci';
 interface Props { h?: string; linkDalej?: boolean }
-const { h = 'Częstochowa i 50 kilometrów wokół', linkDalej = true } = Astro.props;
-const male = ['Herby', 'Panki', 'Mstów', 'Kłomnice', 'Koziegłowy', 'Działoszyn', 'Poraj'];
-/** Położenie podpisu względem kropki, dobrane ręcznie, żeby nazwy nie nachodziły na siebie. */
-const podpis: Record<string, [number, number, 'start' | 'end' | 'middle']> = {
-  Częstochowa: [4, -3.8, 'end'], Krzepice: [-2.6, 1.2, 'end'], Lubliniec: [-2.6, 1.2, 'end'], Blachownia: [-2.6, 1.2, 'end'],
-  Działoszyn: [-2.6, 1.2, 'end'], Koziegłowy: [-2.6, 1.2, 'end'], 'Tarnowskie Góry': [-2.6, 1.2, 'end'], Herby: [0, 5, 'middle'],
+const { h = 'Częstochowa i 100 kilometrów wokół', linkDalej = true } = Astro.props;
+/** Miejscowości na schemacie. Pozostałe są na liście pod adresem /obszar-dzialania/.
+    [przesunięcie podpisu w poziomie, w pionie, wyrównanie, krótsza nazwa] */
+const naSchemacie: Record<string, [number, number, 'start' | 'end' | 'middle', string?]> = {
+  Częstochowa: [0, 6, 'middle'], Kłobuck: [2.6, 1.2, 'start'], Krzepice: [2.6, 1.2, 'start'], Pajęczno: [2.6, 1.2, 'start'], Radomsko: [2.6, 1.2, 'start'],
+  Lubliniec: [-2.6, 1.2, 'end'], Olesno: [-2.6, 1.2, 'end'], Myszków: [2.6, 1.2, 'start'], Zawiercie: [2.6, 1.2, 'start'], Koniecpol: [2.6, 1.2, 'start'],
+  Wieluń: [-2.6, 1.2, 'end'], Bełchatów: [-2.6, 1.2, 'end'], 'Piotrków Trybunalski': [2.6, 1.2, 'start', 'Piotrków Tryb.'], Sieradz: [2.6, 1.2, 'start'],
+  Kluczbork: [-2.6, 1.2, 'end'], Opole: [0, 5, 'middle'], 'Strzelce Opolskie': [2.6, 1.2, 'start', 'Strzelce Op.'], Bytom: [0, -2.6, 'middle'],
+  Katowice: [0, 4.8, 'middle'], Gliwice: [-2.6, 1.2, 'end'], Tychy: [2.6, 1.2, 'start'], Rybnik: [-2.6, 1.2, 'end'], Włoszczowa: [2.6, 1.2, 'start'],
+  Olkusz: [2.6, 1.2, 'start'], Jędrzejów: [-2.6, 1.2, 'end'], Kraków: [2.6, 1.2, 'start'],
 };
+/** Na telefonie bez podpisu, żeby nazwy się nie zlewały. */
+const male = ['Pajęczno', 'Jędrzejów', 'Bytom', 'Tychy', 'Koniecpol', 'Krzepice'];
+const punkty = miejscowosci.filter((m) => naSchemacie[m.nazwa]).map((m) => {
+  const [dx, dy, kotwica, skrot] = naSchemacie[m.nazwa];
+  const [x, y] = [m.x / 2, m.y / 2]; // 1 jednostka schematu = 2 km
+  return { ...m, x: x.toFixed(1), y: y.toFixed(1), tx: (x + dx).toFixed(1), ty: (y + dy).toFixed(1), kotwica, podpis: skrot ?? m.nazwa };
+});
 const start = miejscowosci[0];
 ---
 <div class="obszar" data-obszar>
   <svg viewBox="-54 -56 114 110" role="group" aria-label="Schemat miejscowości wokół Częstochowy, odległości w linii prostej">
     <circle class="okrag-tlo" r="50" /><circle class="okrag" r="50" stroke-width="0.4" /><circle class="okrag" r="25" stroke-width="0.3" stroke-dasharray="1.2 1.2" />
-    <text class="skala" x="0" y="-51.5" text-anchor="middle">50 km</text><text class="skala" x="0" y="-26" text-anchor="middle">25 km</text>
-    {miejscowosci.map((m) => (
+    <text class="skala" x="0" y="-51.5" text-anchor="middle">100 km</text><text class="skala" x="0" y="-26" text-anchor="middle">50 km</text>
+    {punkty.map((m) => (
       <g data-miasto={m.nazwa} data-gdzie={m.gdzie} data-km={m.km} class:list={[{ wybrana: m.km === 0, maly: male.includes(m.nazwa) }]}>
-        <line class="promien" x1="0" y1="0" x2={m.x.toFixed(1)} y2={m.y.toFixed(1)} />
-        <circle class="traf" cx={m.x.toFixed(1)} cy={m.y.toFixed(1)} r="4" />
-        <circle class="kropka" cx={m.x.toFixed(1)} cy={m.y.toFixed(1)} r={m.km === 0 ? 2.2 : 1.2} />
-        <text x={(m.x + (podpis[m.nazwa]?.[0] ?? 2.6)).toFixed(1)} y={(m.y + (podpis[m.nazwa]?.[1] ?? 1.2)).toFixed(1)} text-anchor={podpis[m.nazwa]?.[2] ?? 'start'}>{m.nazwa}</text>
+        <line class="promien" x1="0" y1="0" x2={m.x} y2={m.y} />
+        <circle class="traf" cx={m.x} cy={m.y} r="3.5" />
+        <circle class="kropka" cx={m.x} cy={m.y} r={m.km === 0 ? 2.2 : 1.2} />
+        <text x={m.tx} y={m.ty} text-anchor={m.kotwica}>{m.podpis}</text>
       </g>
     ))}
   </svg>
   <div class="obszar-panel">
     <h2>{h}</h2>
-    <p class="wstep" style="margin-top:1.25rem">Tu gramy najczęściej. Dojeżdżamy też dalej, w każde miejsce na mapie. Wybierz miejscowość i zapytaj o termin.</p>
+    <p class="wstep" style="margin-top:1.25rem">To nasz główny obszar: od Sieradza po Rybnik i od Opola po Jędrzejów. Wybierz miejscowość i zapytaj o termin. Dojeżdżamy też dalej.</p>
     <div aria-live="polite">
       <h3 data-obszar-nazwa>{start.nazwa}</h3>
       <p data-obszar-opis>Środek naszego regionu.</p>
