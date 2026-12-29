@@ -1,39 +1,41 @@
 ---
-// Najnowsze posty z Instagrama. Zdjęcia i podpisy zapisuje scripts/instagram.mjs przy każdym budowaniu strony.
+// Oficjalne okienko profilu z Instagrama: zawsze pokazuje najnowsze posty, bez kont i kluczy. Obok rolki, które grają prosto na stronie.
+// Instagram wczytuje się po zgodzie na cookies albo po kliknięciu (src/lib/klient.ts). Wcześniej widać kadry zapisane w projekcie.
 import type { ImageMetadata } from 'astro';
 import { Picture } from 'astro:assets';
-import posty from '../data/instagram.json';
+import { rolkiInstagram, kadryInstagram } from '../data/rolkiInstagram';
 import { firma } from '../config/firma';
 interface Props { jezyk?: 'pl' | 'en' }
 const pl = (Astro.props.jezyk ?? 'pl') === 'pl';
 const pliki = import.meta.glob<{ default: ImageMetadata }>('../assets/instagram/*.jpg', { eager: true });
-const lista = posty.flatMap((p) => { const zdjecie = pliki[`../assets/instagram/${p.kod}.jpg`]?.default; return zdjecie ? [{ ...p, zdjecie }] : []; });
-const dzien = new Intl.DateTimeFormat(pl ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Warsaw' });
-const profil = `@${new URL(firma.social.instagram).pathname.replaceAll('/', '')}`;
+const kadr = (kod: string) => pliki[`../assets/instagram/${kod}.jpg`].default;
+const adres = firma.social.instagram;
+const profil = `@${new URL(adres).pathname.replaceAll('/', '')}`;
 const t = pl
-  ? { h: 'Najnowsze z Instagrama', obs: `Obserwuj ${profil}`, tor: 'Posty z Instagrama, przewijaj w bok', wstecz: 'Poprzednie posty', dalej: 'Następne posty', film: 'Rolka', album: 'Album', zdjecie: 'Post', z: 'z dnia', nowa: 'otwiera Instagram w nowej karcie' }
-  : { h: 'Latest on Instagram', obs: `Follow ${profil}`, tor: 'Instagram posts, scroll sideways', wstecz: 'Previous posts', dalej: 'Next posts', film: 'Reel', album: 'Album', zdjecie: 'Post', z: 'from', nowa: 'opens Instagram in a new tab' };
+  ? { h: 'Najnowsze z Instagrama', obs: `Obserwuj ${profil}`, okno: `Najnowsze posty ${profil} na Instagramie`, pokaz: 'Pokaż najnowsze posty', wlacz: 'Włącz rolkę' }
+  : { h: 'Latest on Instagram', obs: `Follow ${profil}`, okno: `Latest ${profil} posts on Instagram`, pokaz: 'Show latest posts', wlacz: 'Play reel' };
 ---
-{lista.length > 0 && (
-  <section class="sekcja ig" id="instagram" data-rzad aria-labelledby="ig-h">
-    <div class="szer">
-      <div class="naglowek-sekcji">
-        <div><h2 id="ig-h">{t.h}</h2><a class="strzalka" href={firma.social.instagram} target="_blank" rel="noopener">{t.obs}</a></div>
-        <div class="sterowanie"><button type="button" data-wstecz aria-label={t.wstecz}>←</button><button type="button" data-dalej aria-label={t.dalej}>→</button></div>
+<section class="sekcja piasek" id="instagram" aria-labelledby="ig-h">
+  <div class="szer ig-uklad">
+    <div>
+      <h2 id="ig-h">{t.h}</h2>
+      <a class="strzalka" href={adres} target="_blank" rel="noopener">{t.obs}</a>
+      <div class="ig-okno" data-ig={`${adres}embed/`} data-tytul={t.okno}>
+        <a class="ig-kadr" href={adres} target="_blank" rel="noopener">
+          <span class="ig-siatka">{kadryInstagram.map((k) => <Picture src={kadr(k)} alt="" widths={[200, 400]} sizes="(min-width: 1150px) 12rem, 33vw" formats={['avif', 'webp']} quality={60} loading="lazy" decoding="async" />)}</span>
+          <span class="btn">{t.pokaz}</span>
+        </a>
       </div>
-      <ul class="tor" data-tor tabindex="0" aria-label={t.tor}>
-        {lista.map((p) => (
-          <li><a class="ig-post" href={p.url} target="_blank" rel="noopener" aria-label={`${t[p.rodzaj as 'film']} ${t.z} ${dzien.format(new Date(p.data))}, ${t.nowa}`}>
-            <span class="ig-kadr">
-              <Picture src={p.zdjecie} alt="" widths={[320, 480, 640].filter((s) => s <= p.zdjecie.width)} sizes="(min-width: 700px) 16rem, 62vw" formats={['avif', 'webp']} quality={62} loading="lazy" decoding="async" />
-              {p.rodzaj === 'film' && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>}
-              {p.rodzaj === 'album' && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12v12H4zM18 8h2v12H8v-2h10z" /></svg>}
-            </span>
-            <time class="meta" datetime={p.data}>{dzien.format(new Date(p.data))}</time>
-            {p.podpis && <span class="ig-podpis" lang="pl">{p.podpis}</span>}
-          </a></li>
-        ))}
-      </ul>
     </div>
-  </section>
-)}
+    <div class="ig-rolki">
+      {rolkiInstagram.map((r) => (
+        <div class="ig-okno" data-ig={`https://www.instagram.com/reel/${r.kod}/embed/`} data-tytul={pl ? r.opis : r.en}>
+          <a class="ig-kadr" href={`https://www.instagram.com/reel/${r.kod}/`} target="_blank" rel="noopener">
+            <Picture src={kadr(r.kod)} alt={pl ? r.opis : r.en} widths={[240, 379]} sizes="(min-width: 700px) 21rem, 82vw" formats={['avif', 'webp']} quality={62} loading="lazy" decoding="async" />
+            <span class="btn">{t.wlacz}</span>
+          </a>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

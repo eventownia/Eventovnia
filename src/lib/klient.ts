@@ -469,6 +469,50 @@ $$<HTMLAnchorElement>('[data-playlista]').forEach((a) => a.addEventListener('cli
   f.focus();
 }));
 
+/* ---------- okienka z Instagrama ---------- */
+// Wczytują się po zgodzie na cookies, gdy sekcja jest blisko, albo od razu po kliknięciu.
+const okienka = $$('[data-ig]');
+let igWczytany = false;
+function wczytajIg() {
+  if (igWczytany || osadzona) return;
+  igWczytany = true;
+  const ramki = okienka.map((o) => {
+    const f = odtwarzacz(o.dataset.ig!, o.dataset.tytul!);
+    f.className = 'czeka';
+    o.append(f);
+    return f;
+  });
+  // Instagram sam podaje wysokość okienka. Bez tej odpowiedzi (np. blokada w przeglądarce) zostaje nasz kadr z linkiem.
+  addEventListener('message', (e) => {
+    if (e.origin !== 'https://www.instagram.com') return;
+    const f = ramki.find((r) => r.contentWindow === e.source);
+    if (!f) return;
+    let wys = 0;
+    try {
+      const d = JSON.parse(e.data);
+      if (d.type === 'MEASURE') wys = Number(d.details.height);
+    } catch { return; }
+    if (!(wys > 150 && wys < 2000)) return;
+    f.style.height = `${Math.ceil(wys)}px`;
+    f.classList.remove('czeka');
+    $('.ig-kadr', f.parentElement!)!.hidden = true;
+  });
+}
+function igPoZgodzie() {
+  if (!okienka.length) return;
+  new IntersectionObserver((w, o) => {
+    if (!w.some((x) => x.isIntersecting)) return;
+    o.disconnect();
+    wczytajIg();
+  }, { rootMargin: '600px' }).observe(okienka[0]);
+}
+// Drugie kliknięcie w kadr (gdy Instagram się nie wczytał) otwiera go w nowej karcie.
+okienka.forEach((o) => $('.ig-kadr', o)!.addEventListener('click', (e) => {
+  if (e.ctrlKey || e.metaKey || osadzona || igWczytany) return;
+  e.preventDefault();
+  wczytajIg();
+}));
+
 /* ---------- powrót na górę z kółkiem postępu ---------- */
 const doGory = $('[data-do-gory]')!;
 let zapas = 1;
@@ -510,13 +554,14 @@ function wlaczGa() {
 const decyzja = (tak: boolean) => {
   try { localStorage.setItem(KLUCZ, tak ? 'tak' : 'nie'); } catch { /* tryb prywatny */ }
   zgoda.hidden = true;
-  if (tak) wlaczGa();
-  else if (ga) location.reload();
+  if (tak) zaZgoda();
+  else if (ga || igWczytany) location.reload();
 };
+function zaZgoda() { wlaczGa(); igPoZgodzie(); }
 $('[data-zgoda-tak]')!.addEventListener('click', () => decyzja(true));
 $('[data-zgoda-nie]')!.addEventListener('click', () => decyzja(false));
 $$('[data-zgoda-otworz]').forEach((b) => b.addEventListener('click', () => { zgoda.hidden = false; $('button', zgoda)?.focus(); }));
-if (czytaj() === 'tak') wlaczGa();
+if (czytaj() === 'tak') zaZgoda();
 else if (czytaj() === null) {
   // Pytamy dopiero po przewinięciu, żeby okienko nie zasłaniało formularza na pierwszym ekranie.
   const zapytaj = () => {

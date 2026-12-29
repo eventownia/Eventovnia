@@ -9,8 +9,7 @@
   "scripts": {
     "panel": "node scripts/panel.mjs",
     "dev": "npm run panel && astro dev",
-    "instagram": "node scripts/instagram.mjs",
-    "build": "npm run panel && npm run instagram && astro build",
+    "build": "npm run panel && astro build",
     "preview": "astro preview"
   },
   "dependencies": {
