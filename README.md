@@ -31,7 +31,8 @@ Podgląd na telefonie w tej samej sieci Wi-Fi: `npm run dev -- --host` i adres z
 | Krótkie, pionowe filmy | `src/data/rolki.ts` i `public/video/rolka-*` |
 | Certyfikaty | `src/pages/o-nas.astro` i `src/assets/certyfikat-*` |
 | Kolory i wygląd | `src/styles/global.css` |
-| Wpisy na blogu | panel `/admin/` albo `src/content/blog/` |
+| Porady na blogu | panel `/admin/`, „Porady”, albo `src/content/blog/` |
+| Relacje z imprez (też na stronie Realizacje) | panel `/admin/`, „Relacje z imprez” |
 
 ## Panel do pisania postów
 

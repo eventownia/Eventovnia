@@ -4,7 +4,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Wpis from '../../components/Wpis.astro';
 import { firma } from '../../config/firma';
-import { wpisy, dataPl, minuty } from '../../lib/blog';
+import { wpisy, dataPl, minuty, gdzie } from '../../lib/blog';
 export async function getStaticPaths() {
   const w = await wpisy();
   return w.map((wpis) => ({ params: { slug: wpis.id }, props: { wpis, inne: w.filter((x) => x.id !== wpis.id).slice(0, 3) } }));
@@ -21,7 +21,7 @@ const artykul = { '@type': 'BlogPosting', headline: d.tytul, description: d.seoO
     <header class="czolo">
       <h1 style="font-size:clamp(2.3rem,5.2vw,4.4rem);max-width:16em">{d.tytul}</h1>
       <p class="wstep">{d.zajawka}</p>
-      <p class="meta" style="margin-top:1rem">{d.kategoria}, <time datetime={d.data.toISOString().slice(0, 10)}>{dataPl(d.data)}</time>, {minuty(wpis.body ?? '')} min czytania{d.szkic && ', SZKIC'}</p>
+      <p class="meta" style="margin-top:1rem">{[d.kategoria, gdzie(d)].filter(Boolean).join(', ')}, <time datetime={d.data.toISOString().slice(0, 10)}>{dataPl(d.data)}</time>, {minuty(wpis.body ?? '')} min czytania{d.szkic && ', SZKIC'}</p>
     </header>
     <div class="okladka" style="margin-bottom:3rem"><Image src={d.zdjecie} alt={d.zdjecieOpis} widths={[600, 1000, 1600]} sizes="(min-width: 1300px) 80rem, 100vw" loading="eager" fetchpriority="high" quality={65} /></div>
     <div class="artykul">

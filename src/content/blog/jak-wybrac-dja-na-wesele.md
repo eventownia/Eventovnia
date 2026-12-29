@@ -42,7 +42,7 @@ To niewygodne pytanie, ale bardzo potrzebne. Poproście, żeby zasada zastępstw
 
 ## 8. Co jest w cenie, a co dodatkowo?
 
-Dopytajcie o dojazd, nocleg, dodatkowe godziny, muzykę podczas ceremonii i atrakcje takie jak [ciężki dym](/atrakcje/ciezki-dym/) czy [fotobudka](/atrakcje/fotobudka/). Porównujcie oferty o takim samym zakresie.
+Dopytajcie o dojazd, nocleg, dodatkowe godziny, muzykę podczas ceremonii i atrakcje takie jak [ciężki dym](/atrakcje/ciezki-dym/) czy [fotobudka](/atrakcje/fotobudka/). Porównujcie oferty o takim samym zakresie. Co dokładnie wpływa na cenę, opisujemy we wpisie [Od czego zależy cena DJ-a na wesele](/blog/od-czego-zalezy-cena-dja-na-wesele/).
 
 ## 9. Kiedy omawiamy szczegóły?
 

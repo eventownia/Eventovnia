@@ -428,16 +428,16 @@ a.rolka:hover span { text-decoration: underline; text-decoration-thickness: 2px;
 .okladka img { position: relative; width: 100%; max-height: 36rem; object-fit: cover; border-radius: 20px; }
 
 /* podstrony: pas u góry przedłuża nagłówek */
-.szer.czolo, .okruszki.szer { background: var(--noc); color: #fff; box-shadow: 0 0 0 100vmax var(--noc); clip-path: inset(0 -100vmax); }
-.okruszki { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; padding-top: 1.5rem; font-size: 0.95rem; }
-.okruszki > * { position: relative; }
-.okruszki > * + *::before { content: '/'; position: absolute; left: -0.9rem; color: var(--cichy-noc); text-decoration: none; }
-.okruszki [aria-current] { color: var(--cichy-noc); }
+.szer.czolo, .okruszki.szer { background: var(--noc); color: #fff; box-shadow: 0 0 0 100vmax var(--noc); clip-path: inset(-1px -100vmax); }
+.okruszki { display: flex; gap: 1.4rem; white-space: nowrap; padding-top: 1.5rem; font-size: 0.95rem; }
+.okruszki > a { position: relative; flex: none; }
+.okruszki > a::after { content: '/'; position: absolute; right: -0.9rem; color: var(--cichy-noc); text-decoration: none; }
+.okruszki [aria-current] { color: var(--cichy-noc); overflow: hidden; text-overflow: ellipsis; }
 .okruszki.szer + .czolo { margin-top: -1px; }
 .czolo { padding-block: clamp(2rem, 5vw, 4rem) clamp(2.5rem, 5vw, 4.25rem); }
 .czolo + * { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
 .czolo + .ciemne, .czolo + .okladka { margin-top: 0; }
-header.czolo { background: var(--noc); color: #fff; box-shadow: 0 0 0 100vmax var(--noc); clip-path: inset(0 -100vmax); }
+header.czolo { background: var(--noc); color: #fff; box-shadow: 0 0 0 100vmax var(--noc); clip-path: inset(-1px -100vmax); }
 .czolo h1 { max-width: 15em; }
 .czolo .wstep { margin-top: 1.25rem; }
 .czolo .meta { color: var(--cichy-noc); }

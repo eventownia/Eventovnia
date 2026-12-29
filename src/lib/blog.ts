@@ -8,3 +8,7 @@ export async function wpisy() {
   return w.sort((a, b) => b.data.data.valueOf() - a.data.data.valueOf());
 }
 export const minuty = (tekst: string) => Math.max(1, Math.round(tekst.split(/\s+/).length / 200));
+/** Relacje z konkretnych imprez, od najnowszej. */
+export const relacje = async () => (await wpisy()).filter((w) => w.data.kategoria === 'Realizacje');
+/** Sala i miejscowość relacji, na przykład „Dwór pod Lipami, Kłobuck”. */
+export const gdzie = (d: { sala?: string; miejscowosc?: string }) => [d.sala, d.miejscowosc].filter(Boolean).join(', ');

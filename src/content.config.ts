@@ -18,6 +18,9 @@ const blog = defineCollection({
       zdjecieOpis: z.string().min(5),
       seoTytul: z.preprocess(puste, z.string().optional()),
       seoOpis: z.preprocess(puste, z.string().optional()),
+      // Tylko w relacjach z imprez (kategoria Realizacje):
+      miejscowosc: z.preprocess(puste, z.string().optional()),
+      sala: z.preprocess(puste, z.string().optional()),
       szkic: z.boolean().default(false),
     }),
 });

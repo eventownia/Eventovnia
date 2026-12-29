@@ -14,7 +14,7 @@ export interface Okazja {
   wstep: string;
   skrot: string;
   sekcje: { h: string; p: string[]; lista?: string[]; foto?: string; alt?: string; rolka?: Rolka }[];
-  faq: { p: string; o: string }[];
+  faq: { p: string; o: string; link?: { href: string; tekst: string } }[];
 }
 
 export const okazje: Okazja[] = [
@@ -39,6 +39,7 @@ export const okazje: Okazja[] = [
     faq: [
       { p: 'Czy przyjeżdżacie poza Częstochowę?', o: 'Tak. Skupiamy się na okolicy do 100 km, na przykład na Kłobucku, Lublińcu, Zawierciu, Wieluniu i Opolu. Po uzgodnieniu gramy w całej Polsce i za granicą.' },
       { p: 'Jak rezerwuje się termin?', o: 'Podpisujemy umowę online lub osobiście. Zadatek przy podpisaniu wynosi 1000 zł.' },
+      { p: 'Od czego zależy cena?', o: 'Od daty, liczby godzin, składu ekipy, dojazdu i atrakcji. Napiszcie, kiedy i gdzie jest wesele, a przygotujemy propozycję.', link: { href: '/blog/od-czego-zalezy-cena-dja-na-wesele/', tekst: 'Co składa się na cenę DJ-a' } },
       { p: 'Czy możemy ustalić listę piosenek?', o: 'Tak. Podajecie utwory, które muszą się pojawić, oraz te, których nie chcecie. Resztę DJ dobiera do gości na sali.' },
       { p: 'Czym różni się DJ od wodzireja?', o: 'DJ gra muzykę, a wodzirej lub konferansjer prowadzi wieczór: zapowiada, zaprasza do tańca i pilnuje planu. U nas dostajecie jedno i drugie.' },
     ],

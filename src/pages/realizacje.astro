@@ -1,8 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import Galeria from '../components/Galeria.astro';
+import Wpis from '../components/Wpis.astro';
+import { relacje } from '../lib/blog';
+const lista = await relacje();
 ---
 <Base tytul="Realizacje: zdjęcia i filmy z imprez" opis="Zobacz, jak gramy: wesela, gale i imprezy w namiotach i na salach. Zdjęcia i filmy z realizacji Eventovni w regionie Częstochowy i w całej Polsce." odpowiednik="/en/gallery/" okruszki={[{ nazwa: 'Realizacje', url: '/realizacje/' }]}>
   <div class="szer czolo"><h1>Tak to wygląda na żywo</h1><p class="wstep">Zdjęcia i filmy z imprez, na których graliśmy.</p></div>
+  {/* Sekcja pojawia się sama po publikacji pierwszej relacji */}
+  {lista.length > 0 && <section class="szer" style="padding-bottom:var(--odstep)" aria-labelledby="relacje-h"><h2 id="relacje-h" style="margin-bottom:2.5rem">Relacje z imprez</h2><div class="wpisy">{lista.map((w) => <Wpis wpis={w} />)}</div></section>}
   <Galeria />
 </Base>
