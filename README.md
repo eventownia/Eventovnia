@@ -28,7 +28,7 @@ Podgląd na telefonie w tej samej sieci Wi-Fi: `npm run dev -- --host` i adres z
 | Pytania „Zanim zadzwonicie” | `src/data/watpliwosci.ts` |
 | Filmy w tle | `public/video/` (na telefon: pliki `.m`) |
 | Powitanie Norberta | `src/components/Powitanie.astro` |
-| Posty z Instagrama | panel albo `src/data/instagram.json` i `src/assets/instagram/` |
+| Rolki z dźwiękiem obok okienka Instagrama | `src/data/rolkiInstagram.ts` i `src/assets/instagram/` |
 | Krótkie, pionowe filmy | `src/data/rolki.ts` i `public/video/rolka-*` |
 | Certyfikaty | `src/pages/o-nas.astro` i `src/assets/certyfikat-*` |
 | Kolory i wygląd | `src/styles/global.css` |
@@ -43,11 +43,9 @@ Po wdrożeniu: panel zapisuje wpisy w branchu `main`, a strona przebudowuje się
 
 ## Posty z Instagrama
 
-Karty na stronie głównej są w `src/data/instagram.json`, a okładki w `src/assets/instagram/`. Po wdrożeniu nowy post dodaje się w panelu: „Posty z Instagrama”, link, data, tytuł i okładka. Strona sama układa je od najnowszego.
+Najnowsze posty pokazuje oficjalne okienko Instagrama (`instagram.com/eventovnia/embed/`), bez kont i kluczy. Nowy post pojawia się w nim sam.
 
-Film odtwarza się w oknie na stronie, gdy post ma włączone „Odtwarzaj film na stronie”. Instagram pozwala na to tylko przy rolkach z oryginalnym dźwiękiem. Pozostałe karty otwierają Instagram.
-
-Ostatnia karta otwiera oficjalne okienko profilu (`instagram.com/eventovnia/embed/`). Ono zawsze pokazuje najnowsze posty, bez kont i kluczy.
+Rolki obok odtwarzają się na stronie. Nową dodaje się w `src/data/rolkiInstagram.ts`: końcówka linku do rolki i kadr w `src/assets/instagram/`. Rolki ze znaną piosenką Instagram odtwarza tylko u siebie, dlatego wybierać te z oryginalnym dźwiękiem.
 
 ## Wdrożenie na GitHub Pages
 

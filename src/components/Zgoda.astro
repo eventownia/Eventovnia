@@ -4,7 +4,7 @@ const { jezyk, id } = Astro.props;
 const pl = jezyk === 'pl';
 ---
 <section class="zgoda" data-zgoda data-ga={id} hidden aria-label={pl ? 'Zgoda na cookies' : 'Cookie consent'}>
-  <p>{pl ? 'Chcemy policzyć odwiedziny w Google Analytics. Zgadzasz się na pliki cookies statystyczne?' : 'We would like to count visits with Google Analytics. Do you agree to statistics cookies?'} <a href="/polityka-prywatnosci/">{pl ? 'Szczegóły' : 'Details'}</a></p>
+  <p>{pl ? 'Chcemy liczyć odwiedziny w Google Analytics i pokazywać posty z Instagrama. Zgadzasz się na pliki cookies tych serwisów?' : 'We would like to count visits with Google Analytics and show Instagram posts. Do you agree to cookies from these services?'} <a href="/polityka-prywatnosci/">{pl ? 'Szczegóły' : 'Details'}</a></p>
   <div>
     <button type="button" class="btn btn-obrys" data-zgoda-nie>{pl ? 'Nie zgadzam się' : 'Decline'}</button>
     <button type="button" class="btn btn-obrys" data-zgoda-tak>{pl ? 'Zgadzam się' : 'Agree'}</button>
