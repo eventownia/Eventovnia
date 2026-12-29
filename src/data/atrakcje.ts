@@ -1,4 +1,5 @@
 import type { Film } from './filmy';
+import type { Rolka } from './rolki';
 
 export interface Atrakcja {
   slug: string;
@@ -14,7 +15,9 @@ export interface Atrakcja {
   opis: string;
   h1: string;
   wstep: string;
-  sekcje: { h: string; p: string[]; lista?: string[] }[];
+  sekcje: { h: string; p: string[]; lista?: string[]; foto?: string; alt?: string; rolka?: Rolka }[];
+  /** Pionowe filmy pokazane nad galerią */
+  rolki?: Rolka[];
   faq: { p: string; o: string }[];
   galeria: string[];
 }
@@ -35,14 +38,16 @@ export const atrakcje: Atrakcja[] = [
     wstep: 'Instrumentaliści dopełniają sety DJ-a. To zawodowi muzycy, którzy schodzą ze sceny na parkiet i grają tuż obok gości.',
     sekcje: [
       { h: 'Kiedy instrument na żywo robi największe wrażenie', p: ['Muzyk nie musi grać przez cały wieczór. Najlepiej działa w kilku momentach, które wszyscy zapamiętają.'], lista: ['Powitanie gości i obiad: spokojne, znane melodie w tle.', 'Pierwszy taniec albo otwarcie gali: jeden utwór zagrany na żywo.', 'Wjazd tortu: skrzypce, dym i iskry w jednej scenie.', 'Główny blok taneczny: saksofon lub skrzypce elektryczne dogrywane do klubowych i radiowych hitów.'] },
-      { h: 'Skrzypce czy saksofon?', p: ['Skrzypce elektryczne brzmią energicznie i dobrze wyglądają na zdjęciach. Saksofon jest cieplejszy i świetnie pasuje do kolacji oraz utworów z lat 80. i 90. Oba instrumenty razem dają efekt małego koncertu.', 'Jeśli nie wiecie, co wybrać, napiszcie, jaka to impreza i jakiej muzyki słuchacie. Podpowiemy.'] },
+      { h: 'Skrzypce czy saksofon?', p: ['Skrzypce elektryczne brzmią energicznie i dobrze wyglądają na zdjęciach. Saksofon jest cieplejszy i świetnie pasuje do kolacji oraz utworów z lat 80. i 90. Oba instrumenty razem dają efekt małego koncertu.', 'Jeśli nie wiecie, co wybrać, napiszcie, jaka to impreza i jakiej muzyki słuchacie. Podpowiemy.'], foto: 'skrzypek-w-swietle', alt: 'Skrzypek gra na środku parkietu w snopach światła' },
+      { h: 'Gitara i śpiew', p: ['Do składu może dołączyć gitarzysta, który także śpiewa. Kilka znanych utworów wystarczy, żeby śpiewała cała sala.'], foto: 'gitarzysta-czarno-biale', alt: 'Gitarzysta gra na scenie obok DJ-a, zdjęcie czarno-białe' },
     ],
+    rolki: ['namiot', 'saksofon', 'iskry', 'gitara'],
     faq: [
       { p: 'Czy muzyk gra cały wieczór?', o: 'Gra w blokach ustalonych w scenariuszu, na przemian z DJ-em. Dokładny podział ustalamy przed imprezą.' },
       { p: 'Czy możemy poprosić o konkretny utwór?', o: 'Tak. Najlepiej podać go przy ustalaniu szczegółów, żeby muzyk miał czas go przygotować.' },
       { p: 'Czy skrzypce i saksofon mogą zagrać razem?', o: 'Tak, występ w duecie jest możliwy.' },
     ],
-    galeria: ['skrzypek-i-iskry', 'skrzypaczka', 'saksofonista-na-parkiecie', 'saksofonista-czarno-biale', 'skrzypek-wsrod-gosci', 'koncert-czarno-biale'],
+    galeria: ['saksofonistka-wsrod-gosci', 'saksofonista-na-calej-sali', 'skrzypek-i-dj', 'skrzypek-i-iskry', 'saksofonista-z-bliska', 'skrzypaczka', 'norbert-i-saksofonistka', 'dj-i-saksofonista', 'saksofonista-na-parkiecie'],
   },
   {
     slug: 'ciezki-dym',
@@ -58,7 +63,7 @@ export const atrakcje: Atrakcja[] = [
     h1: 'Ciężki dym na pierwszy taniec i wielkie wejście',
     wstep: 'Kamera, muzyka, akcja! Dym unosi się tuż nad parkietem i zakrywa podłogę, a tańczący wyglądają, jakby szli po chmurach.',
     sekcje: [
-      { h: 'Do czego go używamy', p: ['Ciężki dym najlepiej wygląda w krótkich, zaplanowanych scenach.'], lista: ['Pierwszy taniec pary.', 'Wjazd tortu, jak z filmu science fiction.', 'Wejście prezesa, jubilata lub gwiazdy wieczoru.', 'Odsłonięcie produktu albo wręczenie nagród na gali.'] },
+      { h: 'Do czego go używamy', p: ['Ciężki dym najlepiej wygląda w krótkich, zaplanowanych scenach.'], lista: ['Pierwszy taniec pary.', 'Wjazd tortu, jak z filmu science fiction.', 'Wejście prezesa, jubilata lub gwiazdy wieczoru.', 'Odsłonięcie produktu albo wręczenie nagród na gali.'], rolka: 'taniec' },
       { h: 'Dym i fontanny iskier', p: ['Do dymu można dołożyć wytwornice iskier po bokach parkietu. Razem tworzą tło, które dobrze widać na zdjęciach i filmach nawet w ciemnej sali.'] },
       { h: 'Co trzeba ustalić z salą', p: ['O efekty warto zapytać obiekt przed podpisaniem umowy. Niektóre sale mają czułe czujki dymu albo własne zasady dotyczące iskier. Podpowiemy, o co dokładnie zapytać.'] },
     ],
@@ -83,7 +88,7 @@ export const atrakcje: Atrakcja[] = [
     wstep: 'Jeden przycisk i eksplozja radości. Goście dostają wydruk od ręki albo krótki film, który od razu trafia na telefon.',
     sekcje: [
       { h: 'Klasyczna fotobudka', p: ['Imprezowa stylizacja, gadżet w rękę, szeroki uśmiech i natychmiastowy wydruk. Zdjęcie można schować do kieszeni albo wkleić do albumu na pamiątkę. Wszystkie zdjęcia dostarczamy także w wersji elektronicznej.'] },
-      { h: 'Fotobudka 360', p: ['Goście stają na podeście, a kamera krąży wokół nich. Powstają filmy slow motion, bumerangi i zdjęcia gotowe do wrzucenia do mediów społecznościowych. Do tego dowolne gadżety z naszego zestawu.'] },
+      { h: 'Fotobudka 360', p: ['Goście stają na podeście, a kamera krąży wokół nich. Powstają filmy slow motion, bumerangi i zdjęcia gotowe do wrzucenia do mediów społecznościowych. Do tego dowolne gadżety z naszego zestawu.'], rolka: 'fotobudka' },
       { h: 'Którą wybrać?', p: ['Fotobudka z wydrukiem sprawdza się tam, gdzie goście chcą zabrać coś do domu: na weselach, jubileuszach i urodzinach. Fotobudka 360 najlepiej działa na osiemnastkach i imprezach firmowych, gdzie liczy się film do publikacji.'] },
     ],
     faq: [
@@ -91,7 +96,7 @@ export const atrakcje: Atrakcja[] = [
       { p: 'Czy dostaniemy zdjęcia w wersji cyfrowej?', o: 'Tak, zdjęcia przekazujemy także elektronicznie.' },
       { p: 'Ile miejsca potrzeba?', o: 'To zależy od modelu i sali. Podajcie nazwę obiektu w zapytaniu, a ustalimy najlepsze miejsce.' },
     ],
-    galeria: ['fotobudka-360', 'fotobudka-gadzety'],
+    galeria: ['fotobudka-360', 'rekwizyty-do-fotobudki', 'fotobudka-gadzety'],
   },
   {
     slug: 'napisy-love-mr-mrs',
@@ -109,6 +114,7 @@ export const atrakcje: Atrakcja[] = [
     sekcje: [
       { h: 'Gdzie je ustawić', p: ['Napisy sprawdzają się w lokalu i w ogrodzie.'], lista: ['Za parą podczas pierwszego tańca.', 'Przy wejściu na salę jako powitanie.', 'W ogrodzie, na zdjęcia po zachodzie słońca.', 'Obok fotobudki jako gotowe tło.'] },
       { h: 'Napis i dym w jednym kadrze', p: ['Litery LOVE wystające z chmury ciężkiego dymu to jeden z najczęściej fotografowanych momentów wieczoru. Warto zamówić oba elementy razem.'] },
+      { h: 'Podświetlane serce', p: ['Duże serce z żarówkami stawiamy obok sceny albo przy wejściu. Dobrze wygląda samo i razem z napisem.'], foto: 'podswietlane-serce', alt: 'Duże, białe serce z żarówkami obok sceny' },
     ],
     faq: [
       { p: 'Czy napisy mogą stać na zewnątrz?', o: 'Tak, przy dobrej pogodzie i z dostępem do prądu.' },

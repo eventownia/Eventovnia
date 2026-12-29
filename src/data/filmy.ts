@@ -1,13 +1,13 @@
-// Klipy w tle. Każdy ma wersję AV1, H.264, pionową na telefon i plakat (pierwsza klatka).
+// Klipy w tle. Każdy ma wersję AV1, H.264, osobno nagraną w pionie wersję na telefon (.m) i plakat (pierwsza klatka).
 export const filmy = {
   taniec: 'Pierwszy taniec pary w ciężkim dymie, z fontannami iskier',
-  muzyka: 'Skrzypek i saksofonistka grają na żywo obok stanowiska DJ-a',
-  ekipa: 'Skrzypek, konferansjer i saksofonistka idą w stronę kamery',
+  muzyka: 'Muzycy grają na żywo obok stanowiska DJ-a',
+  ekipa: 'Konferansjer i muzycy na sali weselnej',
   prowadzenie: 'Konferansjer mówi do mikrofonu przy stanowisku DJ-a',
   parkiet: 'Goście tańczą na pełnym parkiecie',
-  dym: 'Tort wjeżdża na salę w kłębach ciężkiego dymu',
+  dym: 'Ciężki dym i iskry na sali weselnej',
   napisy: 'Podświetlany napis LOVE na sali weselnej',
-  swiatlo: 'Stanowisko DJ-a i ruchome głowy LED',
+  swiatlo: 'Stanowisko DJ-a w świetle reflektorów',
 } as const;
 export type Film = keyof typeof filmy;
 

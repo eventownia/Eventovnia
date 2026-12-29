@@ -49,6 +49,7 @@ const dane: object[] = [
       ...miejscowosci.map((m) => ({ '@type': 'City', name: m.nazwa })),
     ],
     knowsLanguage: ['pl', 'en', 'de', 'es'],
+    award: ['Certyfikat Wesele z klasą 2026/2027', 'Mistrz opinii Wesele z klasą, do września 2027'],
     sameAs: [...Object.values(firma.social), firma.opinie.weselezklasa.url],
   },
   { '@type': 'WebSite', '@id': `${firma.url}/#strona`, url: `${firma.url}/`, name: firma.nazwa, inLanguage: ['pl', 'en'], publisher: { '@id': `${firma.url}/#firma` } },

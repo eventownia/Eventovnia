@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ScenaGlowna from '../components/ScenaGlowna.astro';
 import Ekipa from '../components/Ekipa.astro';
+import Powitanie from '../components/Powitanie.astro';
 import Okazje from '../components/Okazje.astro';
 import Kafle from '../components/Kafle.astro';
 import Karty from '../components/Karty.astro';
@@ -16,7 +17,7 @@ import { filmFirmowy, type Film as F } from '../data/filmy';
 const ekipa: { film: F; n: string; o: string }[] = [
   { film: 'swiatlo', n: 'DJ', o: 'Bogaty repertuar i muzyka dobierana na bieżąco do gości. Porywa do tańca, a kiedy trzeba, umila przerwę.' },
   { film: 'prowadzenie', n: 'Konferansjer', o: 'Zapowiada, zaprasza i pilnuje planu. Po polsku, angielsku, niemiecku i hiszpańsku. Zabawy tylko w granicach dobrego smaku.' },
-  { film: 'muzyka', n: 'Muzycy na żywo', o: 'Skrzypce, saksofon albo oba instrumenty naraz, na scenie i wśród gości.' },
+  { film: 'muzyka', n: 'Muzycy na żywo', o: 'Skrzypce, saksofon i gitara, osobno albo razem. Grają na scenie i wśród gości.' },
   { film: 'dym', n: 'Światło i efekty', o: 'Światło na parkiecie, ciężki dym, iskry, podświetlane napisy i fotobudki.' },
 ];
 const najnowsze = (await wpisy()).slice(0, 3);
@@ -25,6 +26,8 @@ const najnowsze = (await wpisy()).slice(0, 3);
   <ScenaGlowna jezyk="pl" h1="DJ, konferansjer i muzyka na żywo"
     wstep="Przede wszystkim wesela, a do tego osiemnastki, jubileusze i imprezy firmowe. Częstochowa i 100 km wokół."
     sceny={[{ film: 'taniec', nazwa: 'Taniec w chmurach' }, { film: 'muzyka', nazwa: 'Muzyka na żywo' }, { film: 'prowadzenie', nazwa: 'Prowadzenie' }, { film: 'parkiet', nazwa: 'Pełny parkiet' }]} />
+
+  <Powitanie />
 
   <Ekipa h="Jedna ekipa na całą imprezę" wstep="Eventovnia to grupa zawodowych DJ-ów, konferansjerów i instrumentalistów. Zaufały nam setki klientów z Polski i całego świata." link={{ url: '/o-nas/', tekst: 'Poznaj nas' }} kroki={ekipa} />
 

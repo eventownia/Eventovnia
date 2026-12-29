@@ -7,6 +7,7 @@ import Foto from '../../components/Foto.astro';
 import Watki from '../../components/Watki.astro';
 import Faq from '../../components/Faq.astro';
 import Karty from '../../components/Karty.astro';
+import Rolki from '../../components/Rolki.astro';
 import Okno from '../../components/Okno.astro';
 import { atrakcje } from '../../data/atrakcje';
 import { galeria } from '../../data/galeria';
@@ -32,6 +33,7 @@ const zdjecia = await Promise.all(a.galeria.map(async (n) => ({
     </div>
   </section>
   <div class="szer sekcja" style="padding-bottom:0"><Watki sekcje={a.sekcje} /></div>
+  {a.rolki && <section class="sekcja ciemne" aria-labelledby="rolki-h"><div class="szer"><h2 id="rolki-h" style="margin-bottom:2rem">Zobacz, jak grają</h2><Rolki lista={a.rolki} bezLinkow /></div></section>}
   <section class="szer sekcja" aria-labelledby="gal-h">
     <h2 id="gal-h" style="margin-bottom:2rem">Zdjęcia z imprez</h2>
     <div class="mozaika">{zdjecia.map((z) => <a href={z.duze} data-zdjecie={z.alt}><Foto nazwa={z.n} alt={z.alt} sizes="(min-width: 900px) 30vw, 100vw" szerokosci={[480, 800]} /></a>)}</div>

@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ScenaGlowna from '../../components/ScenaGlowna.astro';
 import Ekipa from '../../components/Ekipa.astro';
+import Powitanie from '../../components/Powitanie.astro';
 import ZobaczPosluchaj from '../../components/ZobaczPosluchaj.astro';
 import Kafle from '../../components/Kafle.astro';
 import Opinie from '../../components/Opinie.astro';
@@ -9,12 +10,13 @@ import Opinie from '../../components/Opinie.astro';
 <Base jezyk="en" tytul="Eventovnia: bilingual wedding DJ and host in Poland" opis="DJ, host, live violin and saxophone for international weddings and company events in Poland. We host in English, Polish, German and Spanish." odpowiednik="/" naFilmie>
   <ScenaGlowna jezyk="en" h1="DJ, host and live music in Poland" wstep="International weddings, company events and birthdays. Hosted in English, Polish, German and Spanish."
     sceny={[{ film: 'taniec', nazwa: 'Dancing in the clouds' }, { film: 'muzyka', nazwa: 'Live music' }, { film: 'prowadzenie', nazwa: 'Hosting' }, { film: 'parkiet', nazwa: 'Full dance floor' }]} />
+  <Powitanie jezyk="en" />
   <Ekipa jezyk="en" h="One team for the whole event" wstep="Eventovnia is a group of professional DJs, hosts and instrumentalists trusted by hundreds of clients from Poland and around the world. We are based near Częstochowa, work mostly within 100 km and travel further on request."
     link={{ url: '/en/attractions/', tekst: 'See the extras' }}
     kroki={[
       { film: 'swiatlo', n: 'DJ', o: 'A repertoire that gets every generation dancing, chosen live for the people on the floor.' },
       { film: 'prowadzenie', n: 'Host', o: 'Announces, invites and keeps the evening on schedule in English, Polish, German and Spanish. Games stay within the limits of good taste.' },
-      { film: 'muzyka', n: 'Live musicians', o: 'Violin, saxophone or both at once, on stage and among the guests.' },
+      { film: 'muzyka', n: 'Live musicians', o: 'Violin, saxophone and guitar, on their own or together, on stage and among the guests.' },
       { film: 'dym', n: 'Light and effects', o: 'Dance floor lighting, low fog, sparks, illuminated letters and photo booths.' },
     ]} />
   <ZobaczPosluchaj jezyk="en" />

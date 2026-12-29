@@ -1,4 +1,5 @@
 import type { Film } from './filmy';
+import type { Rolka } from './rolki';
 
 export interface Okazja {
   slug: string;
@@ -12,7 +13,7 @@ export interface Okazja {
   h1: string;
   wstep: string;
   skrot: string;
-  sekcje: { h: string; p: string[]; lista?: string[]; foto?: string; alt?: string }[];
+  sekcje: { h: string; p: string[]; lista?: string[]; foto?: string; alt?: string; rolka?: Rolka }[];
   faq: { p: string; o: string }[];
 }
 
@@ -30,9 +31,9 @@ export const okazje: Okazja[] = [
     wstep: 'Prowadzimy wesela od powitania gości do ostatniej piosenki. Bez krępujących zabaw i bez gotowych playlist.',
     skrot: 'Od powitania chlebem i solą do ostatniego tańca.',
     sekcje: [
-      { h: 'DJ i wodzirej w jednej ekipie', p: ['Za muzykę odpowiada DJ, a za przebieg wieczoru konferansjer. Dzięki temu nikt nie musi wybierać między miksowaniem a rozmową z gośćmi. Dopasowujemy strój i stanowisko do charakteru przyjęcia.', 'Do zespołu możecie dodać skrzypka lub saksofonistę. Grają na żywo podczas obiadu, pierwszego tańca i w głównych blokach tanecznych.'], foto: 'taniec-w-dymie', alt: 'Pierwszy taniec w dymie, wokół stoją goście' },
-      { h: 'Zabawy w granicach dobrego smaku', p: ['„Jaka to melodia”, Y.M.C.A. i tańce integracyjne potrafią ruszyć z miejsc trzy pokolenia. Nikogo nie wyciągamy na siłę i nie stawiamy w niezręcznej sytuacji. Jeśli wolicie wesele bez zabaw, też je poprowadzimy.'] },
-      { h: 'Wesele polsko-angielskie i międzynarodowe', p: ['Prowadzimy przyjęcia po polsku i angielsku, a także po niemiecku i hiszpańsku. Zapowiedzi i zabawy tłumaczymy na bieżąco, żeby goście z obu stron bawili się razem.'], foto: 'skrzypaczka', alt: 'Skrzypaczka gra wśród gości, za nią stanowisko DJ-a' },
+      { h: 'DJ i wodzirej w jednej ekipie', p: ['Za muzykę odpowiada DJ, a za przebieg wieczoru konferansjer. Dzięki temu nikt nie musi wybierać między miksowaniem a rozmową z gośćmi. Dopasowujemy strój i stanowisko do charakteru przyjęcia.', 'Do zespołu możecie dodać skrzypka, saksofonistkę lub gitarzystę. Grają na żywo podczas obiadu, pierwszego tańca i w głównych blokach tanecznych.'], foto: 'saksofonistka-wsrod-gosci', alt: 'Konferansjer i goście klaszczą nad głowami, w środku gra saksofonistka' },
+      { h: 'Zabawy w granicach dobrego smaku', p: ['„Jaka to melodia”, Y.M.C.A. i tańce integracyjne potrafią ruszyć z miejsc trzy pokolenia. Nikogo nie wyciągamy na siłę i nie stawiamy w niezręcznej sytuacji. Jeśli wolicie wesele bez zabaw, też je poprowadzimy.'], foto: 'gra-z-przyciskami-na-parkiecie', alt: 'Para młoda gra w grę z przyciskami, goście stoją dookoła' },
+      { h: 'Wesele polsko-angielskie i międzynarodowe', p: ['Prowadzimy przyjęcia po polsku i angielsku, a także po niemiecku i hiszpańsku. Zapowiedzi i zabawy tłumaczymy na bieżąco, żeby goście z obu stron bawili się razem.'], foto: 'para-i-ekipa', alt: 'Para młoda pozuje z konferansjerem i saksofonistą' },
       { h: 'Jak ustalamy przebieg wesela', p: ['Miesiąc przed weselem omawiamy scenariusz i wszystkie szczegóły.'], lista: ['Godziny: przyjazd, obiad, pierwszy taniec, tort, oczepiny.', 'Muzyka: utwory obowiązkowe i te, których nie chcecie usłyszeć.', 'Goście: kto przyjeżdża z zagranicy i w jakim języku mówi.', 'Efekty: dym, iskry, napisy i fotobudka, w uzgodnieniu z salą.'] },
     ],
     faq: [
@@ -56,7 +57,7 @@ export const okazje: Okazja[] = [
     skrot: 'Osiemnastka, czterdziestka, złote gody.',
     sekcje: [
       { h: 'DJ na osiemnastkę', p: ['Przed imprezą pytamy, czego słucha jubilat i jego znajomi. Gramy aktualne hity, a dla rodziny zostawiamy blok, przy którym zatańczą też rodzice i dziadkowie.', 'Najczęściej dokładamy fotobudkę 360, bo filmy slow motion od razu trafiają do sieci.'], foto: 'fotobudka-360', alt: 'Goście na podeście fotobudki 360' },
-      { h: 'Okrągłe urodziny i rocznice', p: ['Przy czterdziestce, pięćdziesiątce i złotych godach ważne są wspomnienia. Wplatamy utwory z młodości jubilatów, prowadzimy życzenia i toasty, a jeśli chcecie, dodajemy skrzypce lub saksofon do kolacji.'] },
+      { h: 'Okrągłe urodziny i rocznice', p: ['Przy czterdziestce, pięćdziesiątce i złotych godach ważne są wspomnienia. Wplatamy utwory z młodości jubilatów, prowadzimy życzenia i toasty, a jeśli chcecie, dodajemy skrzypce lub saksofon do kolacji.'], foto: 'dj-i-saksofonistka', alt: 'DJ i saksofonistka pozują przy konsolecie' },
       { h: 'W lokalu, w namiocie i w ogrodzie', p: ['Przywozimy nagłośnienie i światło dopasowane do miejsca. W mniejszej sali wystarczy skromniejszy zestaw, więc powiedzcie nam, ile osób zapraszacie.'], foto: 'limbo', alt: 'Gość przechodzi pod liną podczas zabawy limbo' },
     ],
     faq: [

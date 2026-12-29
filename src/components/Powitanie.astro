@@ -1,0 +1,33 @@
+---
+// Osobiste przywitanie. Tekst do potwierdzenia przez Norberta.
+import { Image } from 'astro:assets';
+import Foto from './Foto.astro';
+import cert from '../assets/certyfikat-2027.png';
+import mistrz from '../assets/certyfikat-mistrz-opinii-2027.png';
+import { firma } from '../config/firma';
+interface Props { jezyk?: 'pl' | 'en' }
+const pl = (Astro.props.jezyk ?? 'pl') === 'pl';
+const tel = firma.telefony[0];
+const t = pl
+  ? {
+      h: 'Cześć, tu Norbert',
+      p: ['Prowadzę Eventovnię, gram za konsoletą i zapowiadam z mikrofonem w ręku. Na imprezę przyjeżdżam z muzykami, którzy grają na żywo: na skrzypcach, saksofonie i gitarze.', 'Zanim cokolwiek podpiszecie, porozmawiajmy. Opowiecie, jaki to ma być wieczór, a ja podpowiem, co się na nim sprawdzi.'],
+      dzwon: `Zadzwoń: ${tel.opis}`, link: 'Poznaj ekipę', url: '/o-nas/',
+      cert: 'Certyfikat Wesele z klasą i tytuł Mistrz opinii, ważne do września 2027', alt: 'Norbert przy stanowisku DJ-a pokazuje, że wszystko gra',
+    }
+  : {
+      h: 'Hi, I’m Norbert',
+      p: ['I run Eventovnia. I play behind the decks and host with a microphone in my hand, and I bring musicians who play live: violin, saxophone and guitar.', 'Before you sign anything, let’s talk. Tell me what kind of evening you have in mind and I will tell you what works.'],
+      dzwon: `Call ${tel.numer.replace(/(\+48)(\d{3})(\d{3})(\d{3})/, '$1 $2 $3 $4')}`, link: 'See the extras', url: '/en/attractions/',
+      cert: 'Wesele z klasą certificate and Review Master title, valid until September 2027', alt: 'Norbert at the DJ booth giving an OK sign',
+    };
+---
+<section class="powitanie" aria-labelledby="powitanie-h">
+  <div class="powitanie-foto"><Foto nazwa="norbert-przy-stanowisku" alt={t.alt} sizes="(min-width: 900px) 58vw, 100vw" szerokosci={[480, 800, 1200, 1600, 2000]} /></div>
+  <div class="powitanie-tekst">
+    <h2 id="powitanie-h">{t.h}</h2>
+    {t.p.map((p) => <p>{p}</p>)}
+    <div class="powitanie-akcje"><a class="btn" href={`tel:${tel.numer}`} data-tel>{t.dzwon}</a><a class="strzalka" href={t.url}>{t.link}</a></div>
+    <a class="powitanie-cert" href={firma.opinie.weselezklasa.url} target="_blank" rel="noopener"><Image src={cert} alt="" width={62} densities={[1, 2]} /><Image src={mistrz} alt="" width={62} densities={[1, 2]} /><span>{t.cert}</span></a>
+  </div>
+</section>

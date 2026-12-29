@@ -1,12 +1,14 @@
 ---
 // Film firmowy z dźwiękiem i playlista. Spotify wczytuje się dopiero po kliknięciu, więc nie spowalnia strony i nie zostawia wcześniej plików cookie.
 import Film from './Film.astro';
+import Rolki from './Rolki.astro';
 import { playlista } from '../data/playlista';
+import { firma } from '../config/firma';
 interface Props { jezyk?: 'pl' | 'en' }
 const pl = (Astro.props.jezyk ?? 'pl') === 'pl';
 const t = pl
-  ? { h: 'Zobacz i posłuchaj', w: 'Krótki film z wesela i nasza playlista. Włączcie i sprawdźcie, czy to Wasz klimat.', film: 'Eventovnia w akcji', czas: '1 minuta, z dźwiękiem', wiecej: 'Więcej filmów i zdjęć', url: '/realizacje/', opis: 'Ponad 100 utworów, między innymi:', graj: 'Posłuchaj na Spotify' }
-  : { h: 'Watch and listen', w: 'A short wedding film and our playlist. Press play and see if it is your kind of party.', film: 'Eventovnia in action', czas: '1 minute, with sound', wiecej: 'More films and photos', url: '/en/gallery/', opis: 'More than 100 tracks, including:', graj: 'Listen on Spotify' };
+  ? { h: 'Zobacz i posłuchaj', w: 'Krótki film z wesela i nasza playlista. Włączcie i sprawdźcie, czy to Wasz klimat.', film: 'Eventovnia w akcji', czas: '1 minuta, z dźwiękiem', wiecej: 'Więcej filmów i zdjęć', url: '/realizacje/', opis: 'Ponad 100 utworów, między innymi:', graj: 'Posłuchaj na Spotify', rolki: 'Krótkie ujęcia z naszych imprez', wiecejRolek: 'Więcej na Instagramie' }
+  : { h: 'Watch and listen', w: 'A short wedding film and our playlist. Press play and see if it is your kind of party.', film: 'Eventovnia in action', czas: '1 minute, with sound', wiecej: 'More films and photos', url: '/en/gallery/', opis: 'More than 100 tracks, including:', graj: 'Listen on Spotify', rolki: 'Short clips from our events', wiecejRolek: 'More on Instagram' };
 ---
 <section class="sekcja ciemne" id="posluchaj" aria-labelledby="posluchaj-h">
   <div class="szer">
@@ -24,5 +26,7 @@ const t = pl
         <a class="btn" href={`https://open.spotify.com/playlist/${playlista.id}`} target="_blank" rel="noopener" data-playlista={`https://open.spotify.com/embed/playlist/${playlista.id}?theme=0`} data-tytul={playlista.nazwa}>{t.graj}</a>
       </div>
     </div>
+    <div class="rolki-naglowek"><h3>{t.rolki}</h3><a class="strzalka" href={firma.social.instagram} target="_blank" rel="noopener">{t.wiecejRolek}</a></div>
+    <Rolki lista={['taniec', 'parkiet', 'namiot', 'iskry', 'saksofon', 'gitara']} jezyk={pl ? 'pl' : 'en'} />
   </div>
 </section>

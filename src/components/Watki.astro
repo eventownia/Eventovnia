@@ -1,15 +1,18 @@
 ---
 import Foto from './Foto.astro';
-interface Props { sekcje: { h: string; p: string[]; lista?: string[]; foto?: string; alt?: string }[] }
-const { sekcje } = Astro.props;
+import Rolka from './Rolka.astro';
+import type { Rolka as R } from '../data/rolki';
+interface Props { jezyk?: 'pl' | 'en'; sekcje: { h: string; p: string[]; lista?: string[]; foto?: string; alt?: string; rolka?: R }[] }
+const { sekcje, jezyk = 'pl' } = Astro.props;
 ---
 {sekcje.map((s) => (
-  <section class:list={['watek', { 'bez-foto': !s.foto }]}>
-    {s.foto ? (
+  <section class:list={['watek', { 'bez-foto': !s.foto && !s.rolka }]}>
+    {s.foto || s.rolka ? (
       <div class="watek-tekst"><h2>{s.h}</h2>{s.p.map((x) => <p>{x}</p>)}{s.lista && <ul>{s.lista.map((x) => <li>{x}</li>)}</ul>}</div>
     ) : (
       <Fragment><h2>{s.h}</h2><div class="watek-tekst">{s.p.map((x) => <p>{x}</p>)}{s.lista && <ul>{s.lista.map((x) => <li>{x}</li>)}</ul>}</div></Fragment>
     )}
+    {s.rolka && <div class="watek-rolka"><Rolka rolka={s.rolka} jezyk={jezyk} /></div>}
     {s.foto && <div class="watek-foto"><Foto nazwa={s.foto} alt={s.alt ?? ''} /></div>}
   </section>
 ))}

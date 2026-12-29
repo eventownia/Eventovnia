@@ -26,7 +26,8 @@ const zapis = (k: string, v?: string) => {
 // Wyjątki: włączone oszczędzanie danych albo wcześniejsze kliknięcie przycisku pauzy.
 let stop = zapis('filmy') ? zapis('filmy') === 'stop' : oszczedzanie;
 
-const adresFilmu = (f: HTMLElement) => `/video/${f.dataset.film}${pionowy ? '.m' : av1 ? '.av1' : ''}.mp4`;
+// Rolki (data-pion) są pionowe na każdym ekranie, więc mają jeden plik.
+const adresFilmu = (f: HTMLElement) => `/video/${f.dataset.film}${'pion' in f.dataset ? '' : pionowy ? '.m' : av1 ? '.av1' : ''}.mp4`;
 const wideo = (f: HTMLElement) => $<HTMLVideoElement>('video', f)!;
 const widoczne = new Set<HTMLElement>();
 /** Gdy leci film z dźwiękiem, filmy w tle stoją. */

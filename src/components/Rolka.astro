@@ -1,0 +1,11 @@
+---
+// Pionowy film bez dźwięku. Wczytuje się i rusza dopiero na ekranie.
+import { rolki, type Rolka } from '../data/rolki';
+interface Props { rolka: Rolka; jezyk?: 'pl' | 'en' }
+const { rolka, jezyk = 'pl' } = Astro.props;
+const r = rolki[rolka];
+---
+<div class="film" data-film={`rolka-${rolka}`} data-tryb="tlo" data-pion role="img" aria-label={jezyk === 'pl' ? r.alt : r.altEn}>
+  <img src={`/video/rolka-${rolka}.webp`} alt="" width="540" height="960" loading="lazy" decoding="async" />
+  <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+</div>
