@@ -47,7 +47,7 @@ export const atrakcje: Atrakcja[] = [
       { p: 'Czy możemy poprosić o konkretny utwór?', o: 'Tak. Najlepiej podać go przy ustalaniu szczegółów, żeby muzyk miał czas go przygotować.' },
       { p: 'Czy skrzypce i saksofon mogą zagrać razem?', o: 'Tak, występ w duecie jest możliwy.' },
     ],
-    galeria: ['saksofonistka-wsrod-gosci', 'saksofonista-na-calej-sali', 'skrzypek-i-dj', 'skrzypek-i-iskry', 'saksofonista-z-bliska', 'skrzypaczka', 'norbert-i-saksofonistka', 'dj-i-saksofonista', 'saksofonista-na-parkiecie'],
+    galeria: ['saksofonistka-wsrod-gosci', 'saksofonista-na-calej-sali', 'skrzypek-i-dj', 'skrzypek-i-iskry', 'saksofonista-z-bliska', 'dj-w-reflektorach', 'norbert-i-saksofonistka', 'dj-i-saksofonista', 'saksofonista-na-parkiecie'],
   },
   {
     slug: 'ciezki-dym',

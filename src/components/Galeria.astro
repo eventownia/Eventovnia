@@ -2,7 +2,9 @@
 import { getImage } from 'astro:assets';
 import Foto from './Foto.astro';
 import Okno from './Okno.astro';
-import { galeria, filmyZewnetrzne } from '../data/galeria';
+import Rolki from './Rolki.astro';
+import { galeria, filmyZewnetrzne, rolkiWGalerii } from '../data/galeria';
+import { firma } from '../config/firma';
 import { foto } from '../lib/foto';
 interface Props { jezyk?: 'pl' | 'en' }
 const pl = (Astro.props.jezyk ?? 'pl') === 'pl';
@@ -15,6 +17,8 @@ const zdjecia = await Promise.all(galeria.map(async (g) => ({ ...g, t: pl ? g.al
       <div><a href={f.strona} target={f.src ? '_blank' : undefined} rel="noopener" data-kino={pl ? f.tytul : f.en} data-odtwarzacz={f.src || undefined} aria-label={`${pl ? 'Odtwórz' : 'Play'}: ${pl ? f.tytul : f.en}`}><Foto nazwa={f.foto} alt="" sizes="(min-width: 1000px) 45vw, 100vw" szerokosci={[480, 800, 1200]} /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l14-8z" /></svg></a><p>{pl ? f.tytul : f.en}</p></div>
     ))}
   </div>
+  <div class="rolki-naglowek"><h3>{pl ? 'Rolki z imprez' : 'Reels from events'}</h3><a class="strzalka" href={firma.social.instagram} target="_blank" rel="noopener">{pl ? 'Więcej na Instagramie' : 'More on Instagram'}</a></div>
+  <Rolki lista={rolkiWGalerii} jezyk={pl ? 'pl' : 'en'} />
   <h2 style="margin:4rem 0 2rem">{pl ? 'Zdjęcia' : 'Photos'}</h2>
   <div class="mozaika">{zdjecia.map((z) => <a href={z.duze} data-zdjecie={z.t}><Foto nazwa={z.foto} alt={z.t} sizes="(min-width: 900px) 30vw, 100vw" szerokosci={[480, 800]} /></a>)}</div>
 </section>

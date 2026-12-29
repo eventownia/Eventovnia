@@ -313,7 +313,7 @@ input:disabled { opacity: 0.45; }
 .rolka { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: var(--r); overflow: hidden; isolation: isolate; text-decoration: none; }
 .rolka .film { z-index: -2; }
 .rolka::after { content: ''; position: absolute; inset: 55% 0 0; z-index: -1; background: linear-gradient(to top, rgb(28 10 32 / 0.9), transparent); }
-.rolka span { position: absolute; inset: auto 0.9rem 0.9rem; font-weight: 650; line-height: 1.25; }
+.rolka span { color: #fff; position: absolute; inset: auto 0.9rem 0.9rem; font-weight: 650; line-height: 1.25; }
 a.rolka:hover span { text-decoration: underline; text-decoration-thickness: 2px; }
 @media (max-width: 1000px) { .rolki { grid-auto-columns: min(58vw, 15rem); overflow-x: auto; margin-inline: calc(-1 * var(--bok)); padding: 0 var(--bok) 0.4rem; scroll-padding-inline: var(--bok); scroll-snap-type: x mandatory; scrollbar-width: none; } .rolki::-webkit-scrollbar { display: none; } .rolki > * { scroll-snap-align: start; } }
 .watek-rolka { position: relative; justify-self: center; width: min(100%, 21rem); aspect-ratio: 9 / 16; border-radius: var(--r); overflow: hidden; }

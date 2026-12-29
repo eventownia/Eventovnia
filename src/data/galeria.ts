@@ -1,3 +1,5 @@
+import type { Rolka } from './rolki';
+
 export const galeria: { foto: string; alt: string; en: string }[] = [
   { foto: 'norbert-na-parkiecie', alt: 'Konferansjer tańczy z gośćmi na pełnym parkiecie', en: 'The host dancing with guests on a full dance floor' },
   { foto: 'skrzypek-w-swietle', alt: 'Skrzypek gra na środku parkietu w snopach światła', en: 'Violinist in the middle of the dance floor in beams of light' },
@@ -17,7 +19,6 @@ export const galeria: { foto: string; alt: string; en: string }[] = [
   { foto: 'skrzypek-i-dj', alt: 'Skrzypek gra obok śmiejącego się DJ-a, w tle ciepłe światła', en: 'Violinist playing beside a laughing DJ in warm light' },
   { foto: 'para-i-ekipa', alt: 'Para młoda pozuje z konferansjerem i saksofonistą', en: 'The couple posing with the host and the saxophonist' },
   { foto: 'prowadzacy-na-scenie', alt: 'Dwóch prowadzących robi serce z rąk na scenie', en: 'Two hosts making a heart shape on stage' },
-  { foto: 'gala-w-hali', alt: 'Gala w dużej hali w niebieskim świetle', en: 'Gala in a large hall in blue light' },
   { foto: 'saksofonista-z-bliska', alt: 'Saksofonista gra solo, za nim tańczą goście', en: 'Saxophone solo with guests dancing behind' },
   { foto: 'dj-w-reflektorach', alt: 'DJ i skrzypek na scenie w snopach światła', en: 'DJ and violinist on stage in beams of light' },
   { foto: 'gra-z-przyciskami-na-parkiecie', alt: 'Para młoda gra w grę z przyciskami, goście stoją dookoła', en: 'The couple playing a buzzer game with guests around them' },
@@ -28,7 +29,6 @@ export const galeria: { foto: string; alt: string; en: string }[] = [
   { foto: 'saksofonista-na-scenie', alt: 'Saksofonista na scenie w niebieskim i czerwonym świetle', en: 'Saxophonist on stage in blue and red light' },
   { foto: 'dj-i-saksofonista', alt: 'Saksofonista i DJ w smugach światła, zdjęcie czarno-białe', en: 'Saxophonist and DJ in light trails, black and white' },
   { foto: 'goscie-w-namiocie', alt: 'Wspólne zdjęcie gości w oświetlonym namiocie', en: 'Group photo of guests in a lit marquee' },
-  { foto: 'skrzypaczka', alt: 'Skrzypaczka gra przy stanowisku DJ-a', en: 'Violinist playing by the DJ booth' },
   { foto: 'podswietlane-serce', alt: 'Duże, białe serce z żarówkami obok sceny', en: 'Large white heart with light bulbs beside the stage' },
   { foto: 'sala-metalurgia', alt: 'Przemysłowa sala ze sceną i stanowiskiem DJ-a', en: 'Industrial hall with a stage and DJ booth' },
   { foto: 'zabawa-pan', alt: 'Kobiety tańczą na parkiecie', en: 'Women dancing on the floor' },
@@ -44,6 +44,6 @@ export const galeria: { foto: string; alt: string; en: string }[] = [
 export const filmyZewnetrzne = [
   { tytul: 'Eventovnia w akcji: minuta z wesela', en: 'Eventovnia in action: one minute from a wedding', strona: '/video/film.mp4', src: '', foto: 'taniec-w-dymie' },
   { tytul: 'Ślub w Zamku Topacz, wesele polsko-angielskie', en: 'Topacz Castle, a Polish and English wedding', strona: 'https://www.youtube.com/watch?v=K2TuAI0D62U', src: 'https://www.youtube-nocookie.com/embed/K2TuAI0D62U?autoplay=1', foto: 'zimne-ognie' },
-  { tytul: 'Film z realizacji 1', en: 'Event film 1', strona: 'https://vimeo.com/782498008/625521b8ac', src: 'https://player.vimeo.com/video/782498008?h=625521b8ac&autoplay=1', foto: 'skrzypek-i-iskry' },
-  { tytul: 'Film z realizacji 2', en: 'Event film 2', strona: 'https://vimeo.com/710536471/41798440d8', src: 'https://player.vimeo.com/video/710536471?h=41798440d8&autoplay=1', foto: 'para-w-dymie-love' },
 ];
+// Pod filmami pokazujemy krótkie, pionowe rolki (src/data/rolki.ts).
+export const rolkiWGalerii: Rolka[] = ['taniec', 'parkiet', 'namiot', 'saksofon', 'gitara', 'fotobudka'];
