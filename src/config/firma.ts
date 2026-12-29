@@ -25,6 +25,8 @@ export const firma = {
     tiktok: 'https://www.tiktok.com/@eventovniadj',
     spotify: 'https://open.spotify.com/playlist/6YROty89Xv5St8dH15mLOo',
   },
+  // Adres kanału z najnowszymi postami (https://feeds.behold.so/...). Dopóki pusty, strona pokazuje posty zapisane w projekcie.
+  instagramPosty: '',
   opinie: {
     google: { ocena: '4,9', liczba: 62, url: 'https://share.google/6t7AqSKgRjhKs5qvo' },
     weselezklasa: { ocena: '4,96', liczba: 103, url: 'https://www.weselezklasa.pl/eventovnia/' },

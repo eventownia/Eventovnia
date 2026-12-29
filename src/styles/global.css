@@ -369,6 +369,21 @@ a.rolka:hover span { text-decoration: underline; text-decoration-thickness: 2px;
 .tor { display: grid; grid-auto-flow: column; grid-auto-columns: min(84vw, 25rem); gap: 1.1rem; overflow-x: auto; margin-right: calc(-1 * max(var(--bok), (100vw - 80rem) / 2)); padding: 0 var(--bok) 1rem 0; scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none; }
 .tor::-webkit-scrollbar { display: none; }
 .tor > * { scroll-snap-align: start; }
+
+/* najnowsze posty z Instagrama */
+.ig { overflow-x: clip; }
+.ig .naglowek-sekcji .strzalka { margin-top: 0.5rem; }
+.ig .sterowanie { margin-top: 0; }
+.ig .tor { grid-auto-columns: min(62vw, 16rem); }
+.ig-post { display: block; text-decoration: none; }
+.ig-kadr { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: var(--r); overflow: hidden; background: var(--noc); }
+.ig-kadr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.ig-post:hover img { transform: scale(1.04); }
+.ig-kadr svg { position: absolute; top: 0.7rem; right: 0.7rem; width: 2rem; height: 2rem; padding: 0.45rem; border-radius: 50%; background: rgb(28 10 32 / 0.72); fill: #fff; }
+.ig-post .meta { display: block; margin-top: 0.8rem; }
+.ig-podpis { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; margin-top: 0.2rem; white-space: pre-line; overflow-wrap: anywhere; }
+.ig-post:hover .ig-podpis { color: var(--malina-2); }
+@media (max-width: 700px) { .ig .sterowanie { display: none; } }
 .opinia { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding: 1.8rem; background: #fff; border-radius: 20px; }
 .opinia blockquote { font-size: 1.125rem; line-height: 1.55; }
 @media (max-width: 900px) { .opinie { grid-template-columns: minmax(0, 1fr); } .oceny { grid-template-columns: 1fr 1fr; } .oceny a { grid-template-columns: 1fr; gap: 0.3rem; align-content: start; } .opinie .sterowanie { display: none; } }

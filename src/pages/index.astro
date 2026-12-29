@@ -9,6 +9,7 @@ import Karty from '../components/Karty.astro';
 import Opinie from '../components/Opinie.astro';
 import Watpliwosci from '../components/Watpliwosci.astro';
 import ZobaczPosluchaj from '../components/ZobaczPosluchaj.astro';
+import Instagram from '../components/Instagram.astro';
 import Obszar from '../components/Obszar.astro';
 import Wpis from '../components/Wpis.astro';
 import { wpisy } from '../lib/blog';
@@ -51,6 +52,8 @@ const najnowsze = (await wpisy()).slice(0, 3);
     <div class="szer naglowek-sekcji"><h2 id="realizacje-h">Z naszych imprez</h2><a class="strzalka" href="/realizacje/">Cała galeria</a></div>
     <Kafle />
   </section>
+
+  <Instagram />
 
   <section class="sekcja szer" aria-labelledby="kroki-h">
     <h2 id="kroki-h">Pięć kroków do udanej imprezy</h2>
