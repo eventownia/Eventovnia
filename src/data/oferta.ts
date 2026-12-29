@@ -31,17 +31,19 @@ export const okazje: Okazja[] = [
     wstep: 'Prowadzimy wesela od powitania gości do ostatniej piosenki. Bez krępujących zabaw i bez gotowych playlist.',
     skrot: 'Od powitania chlebem i solą do ostatniego tańca.',
     sekcje: [
-      { h: 'DJ i wodzirej w jednej ekipie', p: ['Za muzykę odpowiada DJ, a za przebieg wieczoru konferansjer. Dzięki temu nikt nie musi wybierać między miksowaniem a rozmową z gośćmi. Dopasowujemy strój i stanowisko do charakteru przyjęcia.', 'Do zespołu możecie dodać skrzypka, saksofonistkę lub gitarzystę. Grają na żywo podczas obiadu, pierwszego tańca i w głównych blokach tanecznych.'], foto: 'saksofonistka-wsrod-gosci', alt: 'Konferansjer i goście klaszczą nad głowami, w środku gra saksofonistka' },
+      { h: 'DJ i konferansjer: solo albo w duecie', p: ['Standardowo jedna osoba gra i prowadzi wesele: dba o muzykę, zapowiedzi, zabawy i plan wieczoru. Na życzenie przyjeżdżamy w duecie, czyli DJ i osobny konferansjer.', 'Duet polecamy na wesela międzynarodowe, na przyjęcia w dwóch salach i wtedy, gdy chcecie więcej zabaw i konkursów.', 'Do składu możecie dodać skrzypka, saksofonistkę lub gitarzystę. Grają na żywo podczas obiadu, pierwszego tańca i w głównych blokach tanecznych.'], foto: 'saksofonistka-wsrod-gosci', alt: 'Konferansjer i goście klaszczą nad głowami, w środku gra saksofonistka' },
       { h: 'Zabawy w granicach dobrego smaku', p: ['„Jaka to melodia”, Y.M.C.A. i tańce integracyjne potrafią ruszyć z miejsc trzy pokolenia. Nikogo nie wyciągamy na siłę i nie stawiamy w niezręcznej sytuacji. Jeśli wolicie wesele bez zabaw, też je poprowadzimy.'], foto: 'gra-z-przyciskami-na-parkiecie', alt: 'Para młoda gra w grę z przyciskami, goście stoją dookoła' },
-      { h: 'Wesele polsko-angielskie i międzynarodowe', p: ['Prowadzimy przyjęcia po polsku i angielsku, a także po niemiecku i hiszpańsku. Zapowiedzi i zabawy tłumaczymy na bieżąco, żeby goście z obu stron bawili się razem.'], foto: 'para-i-ekipa', alt: 'Para młoda pozuje z konferansjerem i saksofonistą' },
-      { h: 'Jak ustalamy przebieg wesela', p: ['Miesiąc przed weselem omawiamy scenariusz i wszystkie szczegóły.'], lista: ['Godziny: przyjazd, obiad, pierwszy taniec, tort, oczepiny.', 'Muzyka: utwory obowiązkowe i te, których nie chcecie usłyszeć.', 'Goście: kto przyjeżdża z zagranicy i w jakim języku mówi.', 'Efekty: dym, iskry, napisy i fotobudka, w uzgodnieniu z salą.'] },
+      { h: 'Wesele polsko-angielskie i międzynarodowe', p: ['Wesela międzynarodowe to nasza specjalność. Prowadzimy je po polsku i angielsku, a także po niemiecku i hiszpańsku. Zapowiedzi i zabawy tłumaczymy na bieżąco, żeby goście z obu stron bawili się razem.'], foto: 'para-i-ekipa', alt: 'Para młoda pozuje z konferansjerem i saksofonistą' },
+      { h: 'Jak ustalamy przebieg wesela', p: ['Miesiąc przed weselem omawiamy scenariusz i wszystkie szczegóły.'], lista: ['Godziny: przyjazd, obiad, pierwszy taniec, tort, oczepiny.', 'Muzyka: utwory obowiązkowe i te, których nie chcecie usłyszeć.', 'Goście: kto przyjeżdża z zagranicy i w jakim języku mówi.', 'Efekty: dym, iskry, światło, napisy i fotobudka, w uzgodnieniu z salą.'] },
     ],
     faq: [
       { p: 'Czy przyjeżdżacie poza Częstochowę?', o: 'Tak. Skupiamy się na okolicy do 100 km, na przykład na Kłobucku, Lublińcu, Zawierciu, Wieluniu i Opolu. Po uzgodnieniu gramy w całej Polsce i za granicą.' },
       { p: 'Jak rezerwuje się termin?', o: 'Podpisujemy umowę online lub osobiście. Zadatek przy podpisaniu wynosi 1000 zł.' },
+      { p: 'Ile godzin gracie?', o: 'Pierwszy dzień wesela obejmuje 11 godzin pracy, a poprawiny do 5 godzin. Jeśli goście chcą bawić się dalej, gramy dłużej za dopłatą.' },
+      { p: 'Czy dojazd i nocleg są wliczone?', o: 'Dojazd liczymy osobno, według kilometrów. Jeśli sala jest dalej niż 50 km od nas, potrzebujemy też noclegu.' },
       { p: 'Od czego zależy cena?', o: 'Od daty, liczby godzin, składu ekipy, dojazdu i atrakcji. Napiszcie, kiedy i gdzie jest wesele, a przygotujemy propozycję.', link: { href: '/blog/od-czego-zalezy-cena-dja-na-wesele/', tekst: 'Co składa się na cenę DJ-a' } },
       { p: 'Czy możemy ustalić listę piosenek?', o: 'Tak. Podajecie utwory, które muszą się pojawić, oraz te, których nie chcecie. Resztę DJ dobiera do gości na sali.' },
-      { p: 'Czym różni się DJ od wodzireja?', o: 'DJ gra muzykę, a wodzirej lub konferansjer prowadzi wieczór: zapowiada, zaprasza do tańca i pilnuje planu. U nas dostajecie jedno i drugie.' },
+      { p: 'Czym różni się DJ od wodzireja?', o: 'DJ gra muzykę, a wodzirej lub konferansjer prowadzi wieczór: zapowiada, zaprasza do tańca i pilnuje planu. U nas może to robić jedna osoba albo duet.' },
     ],
   },
   {

@@ -1,8 +1,17 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Karty from '../../components/Karty.astro';
+const wiecej = [
+  { h: 'Dekoracja światłem', p: 'Wyłączamy zwykłe oświetlenie lokalu i podświetlamy ściany, kolumny i sufit. Sala zmienia klimat, a zdjęcia zyskują tło.' },
+  { h: 'Bańki mydlane', p: 'Na wyjście z kościoła albo pierwszy taniec. Najmłodsi bawią się wśród nich na tarasie i w ogrodzie.' },
+  { h: 'Miny dymne', p: 'Nagły wybuch kolorowego dymu w plenerze. Efekt, którego goście się nie spodziewają.' },
+];
 ---
-<Base tytul="Atrakcje na wesele i imprezę: dym, fotobudka, LOVE" opis="Ciężki dym, iskry, fotobudka 360, napisy LOVE i MR & MRS, skrzypce i saksofon na żywo. Częstochowa, Lubliniec, Myszków, Radomsko, okolice." odpowiednik="/en/attractions/" okruszki={[{ nazwa: 'Atrakcje', url: '/atrakcje/' }]}>
+<Base tytul="Atrakcje na wesele i imprezę: dym, fotobudka, LOVE" opis="Ciężki dym, iskry, fotobudka 360, napisy LOVE, dekoracja światłem, bańki, skrzypce i saksofon na żywo. Częstochowa, Lubliniec, Radomsko, okolice." odpowiednik="/en/attractions/" okruszki={[{ nazwa: 'Atrakcje', url: '/atrakcje/' }]}>
   <div class="szer czolo"><h1>Atrakcje, które goście zapamiętają</h1><p class="wstep">Każdą możesz zamówić razem z DJ-em.</p></div>
   <div class="szer" style="padding-bottom:var(--odstep)"><Karty poziom="h2" /></div>
+  <section class="szer" style="padding-bottom:var(--odstep)" aria-labelledby="wiecej-h">
+    <h2 id="wiecej-h">Jeszcze więcej</h2>
+    <ul class="wiecej">{wiecej.map((w) => <li><h3>{w.h}</h3><p>{w.p}</p></li>)}</ul>
+  </section>
 </Base>

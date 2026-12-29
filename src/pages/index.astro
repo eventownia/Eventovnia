@@ -18,7 +18,7 @@ const ekipa: { film: F; n: string; o: string }[] = [
   { film: 'swiatlo', n: 'DJ', o: 'Bogaty repertuar i muzyka dobierana na bieżąco do gości. Porywa do tańca, a kiedy trzeba, umila przerwę.' },
   { film: 'prowadzenie', n: 'Konferansjer', o: 'Zapowiada, zaprasza i pilnuje planu. Po polsku, angielsku, niemiecku i hiszpańsku. Zabawy tylko w granicach dobrego smaku.' },
   { film: 'muzyka', n: 'Muzycy na żywo', o: 'Skrzypce, saksofon i gitara, osobno albo razem. Grają na scenie i wśród gości.' },
-  { film: 'dym', n: 'Światło i efekty', o: 'Światło na parkiecie, ciężki dym, iskry, podświetlane napisy i fotobudki.' },
+  { film: 'dym', n: 'Światło i efekty', o: 'Dekoracja sali światłem, ciężki dym, iskry, podświetlane napisy i fotobudki.' },
 ];
 const najnowsze = (await wpisy()).slice(0, 3);
 ---
@@ -29,7 +29,7 @@ const najnowsze = (await wpisy()).slice(0, 3);
 
   <Powitanie />
 
-  <Ekipa h="Jedna ekipa na całą imprezę" wstep="Eventovnia to grupa zawodowych DJ-ów, konferansjerów i instrumentalistów. Zaufały nam setki klientów z Polski i całego świata." link={{ url: '/o-nas/', tekst: 'Poznaj nas' }} kroki={ekipa} />
+  <Ekipa h="Jedna ekipa na całą imprezę" wstep="Od 2016 roku gramy jako zespół zawodowych DJ-ów, konferansjerów i instrumentalistów. Zaufały nam setki klientów z Polski i całego świata." link={{ url: '/o-nas/', tekst: 'Poznaj nas' }} kroki={ekipa} />
 
   <section class="sekcja szer" aria-labelledby="okazje-h">
     <div class="naglowek-sekcji"><h2 id="okazje-h">Na jaką okazję?</h2><a class="strzalka" href="/oferta/">Cała oferta</a></div>

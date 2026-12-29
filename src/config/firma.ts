@@ -1,6 +1,8 @@
 // Jedno miejsce na dane firmy. Zmiana tutaj zmienia całą stronę, stopkę i dane dla Google.
 export const firma = {
   nazwa: 'Eventovnia',
+  // Rok rozpoczęcia działalności (Norbert, 29.12.2026)
+  odRoku: 2016,
   url: 'https://eventovnia.com',
   telefony: [
     { numer: '+48732951995', opis: '732 951 995' },

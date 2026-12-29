@@ -13,7 +13,7 @@ const sieci = [['Instagram', firma.social.instagram], ['Facebook', firma.social.
   <div class="szer stopka-siatka">
     <div>
       <Image src={logo} alt="Eventovnia" width={180} height={48} densities={[1, 1.5]} />
-      <p>{pl ? 'DJ, konferansjer i muzyka na żywo. Częstochowa, 100 km wokół i każde inne miejsce na mapie.' : 'DJ, host and live music. Częstochowa region, and anywhere on the map.'}</p>
+      <p>{pl ? `DJ, konferansjer i muzyka na żywo od ${firma.odRoku} roku. Częstochowa, 100 km wokół i każde inne miejsce na mapie.` : `DJ, host and live music since ${firma.odRoku}. Częstochowa region, and anywhere on the map.`}</p>
       <p class="stopka-kontakt">
         {firma.telefony.map((t) => <a href={`tel:${t.numer}`} data-tel>{t.opis}</a>)}
         <a href={`mailto:${firma.email}`}>{firma.email}</a>

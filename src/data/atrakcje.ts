@@ -66,6 +66,7 @@ export const atrakcje: Atrakcja[] = [
       { h: 'Do czego go używamy', p: ['Ciężki dym najlepiej wygląda w krótkich, zaplanowanych scenach.'], lista: ['Pierwszy taniec pary.', 'Wjazd tortu, jak z filmu science fiction.', 'Wejście prezesa, jubilata lub gwiazdy wieczoru.', 'Odsłonięcie produktu albo wręczenie nagród na gali.'], rolka: 'taniec' },
       { h: 'Dym i fontanny iskier', p: ['Do dymu można dołożyć wytwornice iskier po bokach parkietu. Razem tworzą tło, które dobrze widać na zdjęciach i filmach nawet w ciemnej sali.'] },
       { h: 'Co trzeba ustalić z salą', p: ['O efekty warto zapytać obiekt przed podpisaniem umowy. Niektóre sale mają czułe czujki dymu albo własne zasady dotyczące iskier. Podpowiemy, o co dokładnie zapytać.'] },
+      { h: 'Bańki mydlane i miny dymne na zewnątrz', p: ['Bańki mydlane sprawdzają się przy wyjściu z kościoła, na tarasie i w ogrodzie. Dzieci bawią się wśród nich same.', 'Miny dymne to nagły wybuch kolorowego dymu, na przykład gdy para wychodzi z ceremonii w plenerze. Miejsce uzgadniamy wcześniej z obiektem.'] },
     ],
     faq: [
       { p: 'Czy ciężki dym zasłoni całą salę?', o: 'Nie. Jest chłodny i opada, więc trzyma się przy podłodze, a potem się rozchodzi.' },

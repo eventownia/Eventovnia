@@ -42,6 +42,7 @@ const dane: object[] = [
     logo: abs('/logo.png'),
     telephone: firma.telefony[0].numer,
     email: firma.email,
+    foundingDate: String(firma.odRoku),
     description: 'DJ, konferansjer i muzyka na żywo na wesela, urodziny i imprezy firmowe. Częstochowa i 100 km wokół.',
     address: { '@type': 'PostalAddress', streetAddress: firma.adres.ulica, postalCode: firma.adres.kod, addressLocality: firma.adres.miejscowosc, addressRegion: 'śląskie', addressCountry: 'PL' },
     areaServed: [

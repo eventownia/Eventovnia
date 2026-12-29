@@ -18,7 +18,7 @@ Najszybciej znikają soboty od maja do września. W piątek, w niedzielę albo z
 
 ## 2. Liczba godzin
 
-Sprawdźcie, od której do której godziny DJ gra w ramach umowy i jak liczona jest każda kolejna godzina. To ważne, bo decyzja o przedłużeniu zapada zwykle w środku nocy, kiedy nikt nie chce negocjować.
+Sprawdźcie, od której do której godziny DJ gra w ramach umowy i jak liczona jest każda kolejna godzina. To ważne, bo decyzja o przedłużeniu zapada zwykle w środku nocy, kiedy nikt nie chce negocjować. U nas pierwszy dzień wesela obejmuje 11 godzin pracy, a poprawiny do 5 godzin.
 
 Osobno zapytajcie o ceremonię w plenerze i o poprawiny. Muzyka na ślubie w ogrodzie to często drugi zestaw nagłośnienia, ustawiony w innym miejscu niż sala.
 
@@ -26,11 +26,11 @@ Osobno zapytajcie o ceremonię w plenerze i o poprawiny. Muzyka na ślubie w ogr
 
 Jedna osoba za konsoletą to inny koszt niż DJ z konferansjerem. Kiedy dochodzą [skrzypce lub saksofon na żywo](/atrakcje/skrzypce-i-saksofon/), w pracę wieczoru angażuje się już cała ekipa. W zamian prowadzący ma czas dla gości, a DJ może skupić się na muzyce.
 
-Przy mniejszym przyjęciu jedna osoba często wystarczy. Przy dużym weselu albo gościach z zagranicy podział ról naprawdę czuć na parkiecie.
+U nas standardem jest jedna osoba, która gra i prowadzi. Duet polecamy na wesela międzynarodowe, na przyjęcia w dwóch salach i wtedy, gdy chcecie więcej zabaw.
 
 ## 4. Dojazd i nocleg
 
-Zapytajcie, czy dojazd jest w cenie, czy liczy się go osobno, i kto organizuje nocleg. Ekipa z okolicy ma do Was bliżej, więc ten punkt bywa po prostu mniejszy. My skupiamy się na Częstochowie i [okolicy do 100 km](/obszar-dzialania/), choć po uzgodnieniu jeździmy też dalej.
+Zapytajcie, czy dojazd jest w cenie, czy liczy się go osobno, i kto organizuje nocleg. Ekipa z okolicy ma do Was bliżej, więc ten punkt bywa po prostu mniejszy. My skupiamy się na Częstochowie i [okolicy do 100 km](/obszar-dzialania/), choć po uzgodnieniu jeździmy też dalej. Dojazd liczymy osobno, a gdy sala jest dalej niż 50 km od nas, potrzebujemy noclegu.
 
 ## 5. Sprzęt i warunki na sali
 

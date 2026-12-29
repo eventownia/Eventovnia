@@ -224,6 +224,9 @@ input:disabled { opacity: 0.45; }
 .karta :is(h2, h3) { margin-top: 1rem; font-size: 1.3rem; font-weight: 660; font-stretch: 110%; letter-spacing: -0.012em; line-height: 1.2; }
 .karta:hover :is(h2, h3) { color: var(--malina-2); }
 .karta p { margin-top: 0.4rem; color: var(--cichy); }
+.wiecej { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.8rem 2rem; margin-top: 2rem; list-style: none; }
+.wiecej li { padding-top: 1.2rem; border-top: 1px solid var(--linia); }
+.wiecej p { margin-top: 0.5rem; color: var(--cichy); }
 @media (max-width: 700px) {
   .w-bok { display: flex !important; gap: 0.9rem; overflow-x: auto; margin-inline: calc(-1 * var(--bok)); padding: 0 var(--bok) 0.6rem; scroll-padding-inline: var(--bok); scroll-snap-type: x mandatory; scrollbar-width: none; }
   .w-bok::-webkit-scrollbar { display: none; }
