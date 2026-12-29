@@ -371,8 +371,7 @@ a.rolka:hover span { text-decoration: underline; text-decoration-thickness: 2px;
 .tor > * { scroll-snap-align: start; }
 
 /* okienko z Instagrama: do czasu wczytania nasze kadry, potem oficjalne okno serwisu */
-.ig-uklad { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 42.1rem); gap: 1.1rem 2rem; align-items: start; }
-.ig-uklad .strzalka { margin: 0.5rem 0 1.2rem; }
+.ig-uklad { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 42.1rem); gap: 1.1rem; align-items: start; }
 .ig-rolki { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
 .ig-okno { position: relative; border-radius: var(--r); overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--linia); }
 .ig-okno iframe { width: 100%; border: 0; background: #fff; }
@@ -384,6 +383,7 @@ a.rolka:hover span { text-decoration: underline; text-decoration-thickness: 2px;
 .ig-kadr .btn { position: absolute; top: 50%; left: 50%; z-index: 1; translate: -50% -50%; white-space: nowrap; }
 .ig-siatka { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
 .ig-siatka img { aspect-ratio: 1; }
+@media (min-width: 1151px) { .ig-siatka img { aspect-ratio: 2 / 3.06; } }
 .ig-rolki .ig-kadr img { aspect-ratio: 9 / 16.6; }
 @media (max-width: 1150px) { .ig-uklad { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 700px) { .ig-rolki { grid-template-columns: repeat(2, min(82vw, 21rem)); overflow-x: auto; margin-inline: calc(-1 * var(--bok)); padding: 1px var(--bok) 0.6rem; scroll-padding-inline: var(--bok); scroll-snap-type: x mandatory; scrollbar-width: none; } .ig-rolki > * { scroll-snap-align: start; } }

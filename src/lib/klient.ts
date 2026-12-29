@@ -479,6 +479,7 @@ function wczytajIg() {
   const ramki = okienka.map((o) => {
     const f = odtwarzacz(o.dataset.ig!, o.dataset.tytul!);
     f.className = 'czeka';
+    f.setAttribute('scrolling', 'no');
     o.append(f);
     return f;
   });

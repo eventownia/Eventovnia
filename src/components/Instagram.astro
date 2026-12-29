@@ -16,16 +16,13 @@ const t = pl
   : { h: 'Latest on Instagram', obs: `Follow ${profil}`, okno: `Latest ${profil} posts on Instagram`, pokaz: 'Show latest posts', wlacz: 'Play reel' };
 ---
 <section class="sekcja piasek" id="instagram" aria-labelledby="ig-h">
+  <div class="szer naglowek-sekcji"><h2 id="ig-h">{t.h}</h2><a class="strzalka" href={adres} target="_blank" rel="noopener">{t.obs}</a></div>
   <div class="szer ig-uklad">
-    <div>
-      <h2 id="ig-h">{t.h}</h2>
-      <a class="strzalka" href={adres} target="_blank" rel="noopener">{t.obs}</a>
-      <div class="ig-okno" data-ig={`${adres}embed/`} data-tytul={t.okno}>
-        <a class="ig-kadr" href={adres} target="_blank" rel="noopener">
-          <span class="ig-siatka">{kadryInstagram.map((k) => <Picture src={kadr(k)} alt="" widths={[200, 400]} sizes="(min-width: 1150px) 12rem, 33vw" formats={['avif', 'webp']} quality={60} loading="lazy" decoding="async" />)}</span>
-          <span class="btn">{t.pokaz}</span>
-        </a>
-      </div>
+    <div class="ig-okno" data-ig={`${adres}embed/`} data-tytul={t.okno}>
+      <a class="ig-kadr" href={adres} target="_blank" rel="noopener">
+        <span class="ig-siatka">{kadryInstagram.map((k) => <Picture src={kadr(k)} alt="" widths={[200, 400]} sizes="(min-width: 1150px) 12rem, 33vw" formats={['avif', 'webp']} quality={60} loading="lazy" decoding="async" />)}</span>
+        <span class="btn">{t.pokaz}</span>
+      </a>
     </div>
     <div class="ig-rolki">
       {rolkiInstagram.map((r) => (
