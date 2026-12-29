@@ -370,23 +370,29 @@ a.rolka:hover span { text-decoration: underline; text-decoration-thickness: 2px;
 .tor::-webkit-scrollbar { display: none; }
 .tor > * { scroll-snap-align: start; }
 
-/* okienko z Instagrama: do czasu wczytania nasze kadry, potem oficjalne okno serwisu */
-.ig-uklad { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 42.1rem); gap: 1.1rem; align-items: start; }
-.ig-rolki { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
-.ig-okno { position: relative; border-radius: var(--r); overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--linia); }
-.ig-okno iframe { width: 100%; border: 0; background: #fff; }
-.ig-okno iframe.czeka { position: absolute; inset: 0; height: 100%; opacity: 0; pointer-events: none; }
-.ig-kadr { position: relative; display: block; color: #fff; text-decoration: none; isolation: isolate; }
-.ig-kadr::after { content: ''; position: absolute; inset: 0; background: rgb(28 10 32 / 0.34); transition: background 0.2s; }
-.ig-kadr:hover::after { background: rgb(28 10 32 / 0.18); }
-.ig-kadr img { width: 100%; object-fit: cover; }
-.ig-kadr .btn { position: absolute; top: 50%; left: 50%; z-index: 1; translate: -50% -50%; white-space: nowrap; }
-.ig-siatka { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
-.ig-siatka img { aspect-ratio: 1; }
-@media (min-width: 1151px) { .ig-siatka img { aspect-ratio: 2 / 3.06; } }
-.ig-rolki .ig-kadr img { aspect-ratio: 9 / 16.6; }
-@media (max-width: 1150px) { .ig-uklad { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 700px) { .ig-rolki { grid-template-columns: repeat(2, min(82vw, 21rem)); overflow-x: auto; margin-inline: calc(-1 * var(--bok)); padding: 1px var(--bok) 0.6rem; scroll-padding-inline: var(--bok); scroll-snap-type: x mandatory; scrollbar-width: none; } .ig-rolki > * { scroll-snap-align: start; } }
+/* posty z Instagrama: równe karty, film i profil otwierają się w ciemnym oknie na stronie */
+.ig-tor { grid-auto-columns: min(66vw, 17rem); }
+.ig-post { background: var(--noc); }
+.ig-post img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.ig-post:hover img { transform: scale(1.04); }
+.ig-post svg { position: absolute; top: 0.9rem; right: 0.9rem; width: 2.9rem; height: 2.9rem; padding: 0.7rem; border-radius: 50%; background: rgb(28 10 32 / 0.72); fill: #fff; transition: background 0.2s; }
+.ig-post[data-ig] svg { background: var(--malina); }
+.ig-post:hover svg { background: var(--malina-2); }
+.ig-post span { font-size: 1.15rem; }
+.ig-post time { display: block; margin-bottom: 0.2rem; font-size: 0.9rem; font-weight: 450; color: var(--cichy-noc); }
+.ig-profil { display: grid; align-content: center; justify-items: center; gap: 0.9rem; padding: 1.2rem; background: var(--noc-2); color: #fff; text-align: center; }
+.ig-profil::after { content: none; }
+.ig-profil img { width: min(100%, 11rem); }
+.ig-profil .btn { margin-top: 0.6rem; padding-inline: 1.1rem; }
+.kino-ig :is(.kino-ekran, form) { width: min(100%, clamp(20.5rem, (100dvh - 21rem) * 0.8, 29rem)); }
+.kino-ig .kino-ekran { max-height: calc(100dvh - 7rem); aspect-ratio: auto; overflow: auto; background: #fff; }
+.kino-profil :is(.kino-ekran, form) { width: min(100%, 38rem); }
+.ig-ekran { position: relative; min-height: 30rem; background: var(--noc-2) center / cover; }
+.ig-ekran iframe { position: relative; width: 100%; height: 30rem; border: 0; background: #fff; transition: opacity 0.3s; }
+.ig-ekran iframe.czeka { opacity: 0; }
+.ig-ekran .btn { position: absolute; top: 50%; left: 50%; translate: -50% -50%; white-space: nowrap; animation: ig-link 0.3s 5s both; }
+@media (max-width: 700px) { #instagram .sterowanie { display: none; } }
+@keyframes ig-link { from { visibility: hidden; opacity: 0; } }
 .opinia { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding: 1.8rem; background: #fff; border-radius: 20px; }
 .opinia blockquote { font-size: 1.125rem; line-height: 1.55; }
 @media (max-width: 900px) { .opinie { grid-template-columns: minmax(0, 1fr); } .oceny { grid-template-columns: 1fr 1fr; } .oceny a { grid-template-columns: 1fr; gap: 0.3rem; align-content: start; } .opinie .sterowanie { display: none; } }

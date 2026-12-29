@@ -1,8 +1,14 @@
-// Rolki odtwarzane prosto na stronie. „kod” to końcówka linku do rolki: instagram.com/reel/KOD/, kadr leży w src/assets/instagram/KOD.jpg.
-// Wybierać rolki z „oryginalnym dźwiękiem”. Rolki ze znaną piosenką Instagram pozwala odtworzyć tylko u siebie.
-export const rolkiInstagram = [
-  { kod: 'DLz_DHdI4_5', opis: 'Gitarzysta, saksofonistka i DJ na okładce weselnego magazynu', en: 'Guitarist, saxophonist and DJ on a wedding magazine cover' },
-  { kod: 'DU3rZrXje_K', opis: 'Saksofonistka gra na żywo „The Power of Love” na weselu', en: 'Saxophonist playing The Power of Love live at a wedding' },
-];
-// Kadry widoczne, zanim wczyta się okienko z najnowszymi postami.
-export const kadryInstagram = ['Dg0GOKPM-YP', 'DeuWgYrtNUP', 'Dd1iUrjNbLN', 'DdWoGEfNxrQ', 'DZVV9a9sNDG', 'DX90hxztYeC'];
+// Posty w sekcji „Najnowsze z Instagrama”, od najnowszego. Lista jest w instagram.json, a po wdrożeniu dopisuje się ją w panelu.
+// „graj”: film odtworzy się na stronie. Instagram pozwala na to tylko przy rolkach z „oryginalnym dźwiękiem”.
+import type { ImageMetadata } from 'astro';
+import dane from './instagram.json';
+interface Wpis { link: string; data: string; tytul: string; tytulEn?: string; zdjecie: string; graj?: boolean }
+const pliki = import.meta.glob<{ default: ImageMetadata }>('../assets/instagram/*.{jpg,jpeg,png,webp,avif}', { eager: true });
+export const postyInstagram = (dane.posty as Wpis[])
+  .flatMap((p) => {
+    const kod = p.link.match(/instagram\.com\/(?:[\w.]+\/)?(?:reels?|p)\/([\w-]+)/)?.[1];
+    const zdjecie = pliki[`../assets/instagram/${p.zdjecie.split('/').pop()}`]?.default;
+    return kod && zdjecie ? [{ ...p, zdjecie, film: !p.link.includes('/p/'), okno: p.graj ? `https://www.instagram.com/reel/${kod}/embed/` : undefined }] : [];
+  })
+  .sort((a, b) => b.data.localeCompare(a.data))
+  .slice(0, 12);

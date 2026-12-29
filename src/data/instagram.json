@@ -1,44 +1,12 @@
-[
-  {
-    "kod": "Dg0GOKPM-YP",
-    "url": "https://www.instagram.com/reel/Dg0GOKPM-YP/",
-    "data": "2026-12-11T15:54:11.000Z",
-    "rodzaj": "film",
-    "podpis": "DJ + saksofon na żywo = parkiet, z którego trudno zejść 🎷🔥\nLiveAct to nie dodatek „na chwilę”. To moment, w którym goście wstają od stołów i zostają do końca.\nPlanujecie wesele albo event? Napiszcie do nas datę — sprawdzimy, czy możemy zagrać u Was."
-  },
-  {
-    "kod": "DeuWgYrtNUP",
-    "url": "https://www.instagram.com/reel/DeuWgYrtNUP/",
-    "data": "2026-10-20T17:18:15.000Z",
-    "rodzaj": "film",
-    "podpis": "Bailando & Samba De Janeiro & @daveboofficial\nTo było mega dobre wesele 🔥🔥🔥\nCo myślicie o takim połączeniu ?"
-  },
-  {
-    "kod": "Dd1iUrjNbLN",
-    "url": "https://www.instagram.com/reel/Dd1iUrjNbLN/",
-    "data": "2026-09-28T15:44:48.000Z",
-    "rodzaj": "film",
-    "podpis": "Ostatnio mocno siedzi te połączenie Macareny wraz z Daddy Yankee Gasolina! 🕺🔥 Gorące latynoskie klimaty, wkręca się niesamowicie.\nSiedzi wam czy lipa? Dajcie znać w komentarzu! 👇\nZ dedykacją dla @jedrzej.music"
-  },
-  {
-    "kod": "DdWoGEfNxrQ",
-    "url": "https://www.instagram.com/reel/DdWoGEfNxrQ/",
-    "data": "2026-09-16T15:38:46.000Z",
-    "rodzaj": "film",
-    "podpis": "Dream team @asiasax @jedrzej.music\nJestem wdzięczny że możemy razem tworzyć niezapomniane historie 🎷🎻🎤🎧"
-  },
-  {
-    "kod": "DZVV9a9sNDG",
-    "url": "https://www.instagram.com/reel/DZVV9a9sNDG/",
-    "data": "2026-06-08T17:35:29.000Z",
-    "rodzaj": "film",
-    "podpis": "Weronika i Bartek powiedzieli sobie „TAK”! 👑💍 A my zrobiliśmy na ich weselu taki ogień, że parkiet płonął do rana! 🔥\nPlanujecie wesele marzeń i szukacie ekipy, która połączy nowoczesne miksy z energią instrumentów na żywo?"
-  },
-  {
-    "kod": "DX90hxztYeC",
-    "url": "https://www.instagram.com/p/DX90hxztYeC/",
-    "data": "2026-05-05T17:49:26.000Z",
-    "rodzaj": "zdjecie",
-    "podpis": "Gotowi na 2026?\nBo my bardzo! 🔥\nTo będzie wyjątkowy sezon, zwłaszcza że na scenie będę w towarzystwie najlepszych ludzi pod słońcem. Już nie mogę się doczekać tych wszystkich nocy przetańczonych do białego rana! 🎶"
-  }
-]
+{
+  "posty": [
+    { "link": "https://www.instagram.com/reel/Dg0GOKPM-YP/", "data": "2026-12-11", "tytul": "DJ i saksofon na żywo", "tytulEn": "DJ and live saxophone", "zdjecie": "/src/assets/instagram/Dg0GOKPM-YP.jpg", "graj": true },
+    { "link": "https://www.instagram.com/reel/DeuWgYrtNUP/", "data": "2026-10-20", "tytul": "Bailando i Samba de Janeiro", "tytulEn": "Bailando meets Samba de Janeiro", "zdjecie": "/src/assets/instagram/DeuWgYrtNUP.jpg", "graj": true },
+    { "link": "https://www.instagram.com/reel/Dd1iUrjNbLN/", "data": "2026-09-28", "tytul": "Macarena z Gasoliną", "tytulEn": "Macarena meets Gasolina", "zdjecie": "/src/assets/instagram/Dd1iUrjNbLN.jpg", "graj": true },
+    { "link": "https://www.instagram.com/reel/DdWoGEfNxrQ/", "data": "2026-09-16", "tytul": "Saksofon, skrzypce i DJ", "tytulEn": "Saxophone, violin and DJ", "zdjecie": "/src/assets/instagram/DdWoGEfNxrQ.jpg", "graj": false },
+    { "link": "https://www.instagram.com/reel/DZVV9a9sNDG/", "data": "2026-06-08", "tytul": "Wesele do białego rana", "tytulEn": "A wedding until dawn", "zdjecie": "/src/assets/instagram/DZVV9a9sNDG.jpg", "graj": false },
+    { "link": "https://www.instagram.com/p/DX90hxztYeC/", "data": "2026-05-05", "tytul": "Gotowi na sezon", "tytulEn": "Ready for the season", "zdjecie": "/src/assets/instagram/DX90hxztYeC.jpg", "graj": false },
+    { "link": "https://www.instagram.com/reel/DU3rZrXje_K/", "data": "2026-02-17", "tytul": "The Power of Love na saksofonie", "tytulEn": "The Power of Love on saxophone", "zdjecie": "/src/assets/instagram/DU3rZrXje_K.jpg", "graj": true },
+    { "link": "https://www.instagram.com/reel/DLz_DHdI4_5/", "data": "2025-07-07", "tytul": "Okładka weselnego magazynu", "tytulEn": "Wedding magazine cover", "zdjecie": "/src/assets/instagram/DLz_DHdI4_5.jpg", "graj": true }
+  ]
+}
