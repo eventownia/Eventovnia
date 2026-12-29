@@ -7,7 +7,7 @@ interface Props { jezyk: 'pl' | 'en'; okazja?: string; element?: string }
 const { jezyk, okazja, element } = Astro.props;
 const pl = jezyk === 'pl';
 const okazje = pl
-  ? [['Wesele', 'wesele'], ['Impreza firmowa', 'imprezę firmową'], ['Osiemnastka', 'osiemnastkę'], ['Urodziny', 'urodziny'], ['Jubileusz', 'jubileusz'], ['Inna okazja', 'imprezę']]
+  ? [['Wesele', 'wesele'], ['Ślub humanistyczny', 'ślub humanistyczny'], ['Impreza firmowa', 'imprezę firmową'], ['Osiemnastka', 'osiemnastkę'], ['Urodziny', 'urodziny'], ['Jubileusz', 'jubileusz'], ['Inna okazja', 'imprezę']]
   : [['Wedding', 'a wedding'], ['Company event', 'a company event'], ['Birthday', 'a birthday party'], ['Anniversary', 'an anniversary'], ['Other', 'an event']];
 const elementy = pl
   ? ['DJ', 'Konferansjer', 'Skrzypce', 'Saksofon', 'Gitara', 'Ciężki dym', 'Iskry', 'Fotobudka', 'Fotobudka 360', 'Napis LOVE', 'Dekoracja światłem', 'Bańki mydlane', 'Miny dymne']

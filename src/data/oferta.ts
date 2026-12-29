@@ -5,7 +5,8 @@ export interface Okazja {
   slug: string;
   nazwa: string;
   formularz: string;
-  film: Film;
+  /** Bez filmu na górze strony jest zdjęcie `foto`. */
+  film?: Film;
   foto: string;
   alt: string;
   tytul: string;
@@ -13,6 +14,7 @@ export interface Okazja {
   h1: string;
   wstep: string;
   skrot: string;
+  gdzie?: string;
   sekcje: { h: string; p: string[]; lista?: string[]; foto?: string; alt?: string; rolka?: Rolka }[];
   faq: { p: string; o: string; link?: { href: string; tekst: string } }[];
 }
@@ -39,11 +41,38 @@ export const okazje: Okazja[] = [
     faq: [
       { p: 'Czy przyjeżdżacie poza Częstochowę?', o: 'Tak. Skupiamy się na okolicy do 100 km, na przykład na Kłobucku, Lublińcu, Zawierciu, Wieluniu i Opolu. Po uzgodnieniu gramy w całej Polsce i za granicą.' },
       { p: 'Jak rezerwuje się termin?', o: 'Podpisujemy umowę online lub osobiście. Zadatek przy podpisaniu wynosi 1000 zł.' },
+      { p: 'Czy poprowadzicie też samą ceremonię ślubną?', o: 'Tak. Norbert organizuje i prowadzi śluby humanistyczne, a po ceremonii ta sama ekipa zostaje na weselu.', link: { href: '/oferta/slub-humanistyczny/', tekst: 'Jak wygląda ślub humanistyczny' } },
       { p: 'Ile godzin gracie?', o: 'Pierwszy dzień wesela obejmuje 11 godzin pracy, a poprawiny do 5 godzin. Jeśli goście chcą bawić się dalej, gramy dłużej za dopłatą.' },
       { p: 'Czy dojazd i nocleg są wliczone?', o: 'Dojazd liczymy osobno, według kilometrów. Jeśli sala jest dalej niż 50 km od nas, potrzebujemy też noclegu.' },
       { p: 'Od czego zależy cena?', o: 'Od daty, liczby godzin, składu ekipy, dojazdu i atrakcji. Napiszcie, kiedy i gdzie jest wesele, a przygotujemy propozycję.', link: { href: '/blog/od-czego-zalezy-cena-dja-na-wesele/', tekst: 'Co składa się na cenę DJ-a' } },
       { p: 'Czy możemy ustalić listę piosenek?', o: 'Tak. Podajecie utwory, które muszą się pojawić, oraz te, których nie chcecie. Resztę DJ dobiera do gości na sali.' },
       { p: 'Czym różni się DJ od wodzireja?', o: 'DJ gra muzykę, a wodzirej lub konferansjer prowadzi wieczór: zapowiada, zaprasza do tańca i pilnuje planu. U nas może to robić jedna osoba albo duet.' },
+    ],
+  },
+  {
+    slug: 'slub-humanistyczny',
+    nazwa: 'Ślub humanistyczny',
+    formularz: 'Ślub humanistyczny',
+    foto: 'ceremonia-w-ogrodzie',
+    alt: 'Ceremonia ślubna w ogrodzie, goście siedzą po obu stronach trawnika',
+    tytul: 'Ślub humanistyczny, Częstochowa i okolice',
+    opis: 'Organizujemy i prowadzimy śluby humanistyczne w plenerze i na sali. Własna przysięga, muzyka na żywo, nagłośnienie. Częstochowa i do 100 km wokół.',
+    h1: 'Ślub humanistyczny',
+    wstep: 'Ceremonia o Was, w miejscu, które sami wybierzecie. Pomagamy ją zorganizować, a Norbert ją prowadzi.',
+    skrot: 'Wasza historia, własna przysięga, wybrane miejsce.',
+    gdzie: 'Gdzie prowadzimy ceremonie',
+    sekcje: [
+      { h: 'Norbert, Wasz mistrz ceremonii', p: ['Ślub humanistyczny nie ma jednego wzoru. Sami decydujecie, gdzie się odbędzie, kto zabierze głos i co sobie powiecie.', 'Norbert na co dzień prowadzi wesela, więc umie mówić do ludzi i pilnować planu. Podczas ceremonii najważniejsza jest jednak Wasza historia.'], foto: 'norbert-portret', alt: 'Norbert w białej koszuli i kamizelce stoi na łące' },
+      { h: 'Co ustalamy przed ceremonią', p: ['Spotykamy się wcześniej i razem układamy przebieg.'], lista: ['Miejsce: ogród, sala, taras albo polana, za zgodą właściciela.', 'Wasza historia: jak się poznaliście i o czym chcecie opowiedzieć gościom.', 'Przysięga: napisana przez Was, prosta albo z humorem.', 'Bliscy: kto prowadzi pannę młodą, podaje obrączki lub mówi kilka słów.', 'Muzyka: na wejście, przy obrączkach i na wyjście.'] },
+      { h: 'Muzyka na żywo i dobry dźwięk', p: ['Na wejście i przy obrączkach mogą zagrać skrzypce, saksofon lub gitara. Przywozimy nagłośnienie i mikrofon, żeby przysięgę usłyszał też ostatni rząd.', 'Na wyjście możecie dodać bańki mydlane albo kolorowy dym.'], foto: 'skrzypek-wsrod-gosci', alt: 'Skrzypek gra obok tańczącej panny młodej' },
+      { h: 'Od ceremonii do wesela z jedną ekipą', p: ['Po ceremonii ta sama ekipa może poprowadzić wesele. Macie jedną osobę do kontaktu i jeden plan dnia, bez przekazywania ustaleń między firmami.'], foto: 'zimne-ognie', alt: 'Para młoda i goście z zimnymi ogniami w ogrodzie nocą' },
+      { h: 'Co z formalnościami w urzędzie', p: ['Ślub humanistyczny nie ma w Polsce skutków prawnych. Żeby być małżeństwem także w świetle prawa, trzeba osobno wziąć ślub w urzędzie stanu cywilnego.', 'Wiele par robi to wcześniej, w wąskim gronie, a gości zaprasza na ceremonię humanistyczną.'] },
+    ],
+    faq: [
+      { p: 'Czy ślub humanistyczny jest ważny prawnie?', o: 'Nie. To uroczystość symboliczna. Małżeństwo w świetle prawa zawiera się osobno, na przykład w urzędzie stanu cywilnego, przed ceremonią albo po niej.' },
+      { p: 'Gdzie może się odbyć ceremonia?', o: 'W miejscu, które wybierzecie: w ogrodzie, na sali, na tarasie. Potrzebna jest zgoda właściciela i prąd do nagłośnienia. Przy ceremonii w plenerze warto mieć też plan na deszcz.' },
+      { p: 'Czy możemy sami napisać przysięgę?', o: 'Tak, i do tego zachęcamy. Jeśli nie wiecie, jak zacząć, podpowiemy.' },
+      { p: 'Czy możemy zamówić samą ceremonię, bez wesela?', o: 'Napiszcie, czego potrzebujecie. Zakres dopasujemy do Waszych planów.' },
     ],
   },
   {

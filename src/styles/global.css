@@ -197,8 +197,10 @@ input:disabled { opacity: 0.45; }
 
 /* kafle okazji */
 .naglowek-sekcji { display: flex; justify-content: space-between; align-items: end; gap: 0.5rem 2rem; flex-wrap: wrap; margin-bottom: clamp(1.6rem, 3.2vw, 2.75rem); }
-.okazje { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 1.1rem; }
-.okazja { position: relative; display: grid; align-items: end; min-height: clamp(25rem, 40vw, 34rem); border-radius: var(--r); overflow: hidden; isolation: isolate; background: var(--noc); color: #fff; text-decoration: none; }
+.okazje { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.15fr) minmax(0, 1.15fr); gap: 1.1rem; }
+.okazja:first-child { grid-row: span 2; }
+.okazja:nth-child(2) { grid-column: span 2; }
+.okazja { position: relative; display: grid; align-items: end; min-height: clamp(18rem, 24vw, 20rem); border-radius: var(--r); overflow: hidden; isolation: isolate; background: var(--noc); color: #fff; text-decoration: none; }
 .okazja > picture img, .okazja > .film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .okazja > picture img { transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .okazja:hover > picture img { transform: scale(1.04); }
@@ -212,8 +214,8 @@ input:disabled { opacity: 0.45; }
 .okazja .dalej { display: inline-flex; gap: 0.5em; margin-top: 0.9rem; font-weight: 650; }
 .okazja .dalej::after { content: '→'; transition: transform 0.2s; }
 .okazja:hover .dalej::after { transform: translateX(5px); }
-@media (max-width: 900px) { .okazje { grid-template-columns: 1fr 1fr; } .okazja:first-child { grid-column: 1 / -1; } .okazja { min-height: 22rem; } }
-@media (max-width: 560px) { .okazje { grid-template-columns: 1fr; gap: 0.8rem; } .okazja { min-height: 15rem; } .okazja:first-child { min-height: 25rem; } .okazja:not(:first-child) .dalej { display: none; } }
+@media (max-width: 900px) { .okazje { grid-template-columns: 1fr 1fr; } .okazja:first-child { grid-area: auto / 1 / auto / -1; } .okazja { min-height: 20rem; } .okazja:first-child { min-height: 25rem; } }
+@media (max-width: 560px) { .okazje { grid-template-columns: 1fr; gap: 0.8rem; } .okazja:nth-child(n) { grid-column: auto; } .okazja { min-height: 15rem; } .okazja:first-child { min-height: 25rem; } .okazja:not(:first-child) .dalej { display: none; } }
 
 /* karty atrakcji: kadr z filmem, tekst pod spodem na czystym tle */
 .karty { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2rem 1.1rem; }

@@ -115,7 +115,6 @@ export const atrakcje: Atrakcja[] = [
     sekcje: [
       { h: 'Gdzie je ustawić', p: ['Napisy sprawdzają się w lokalu i w ogrodzie.'], lista: ['Za parą podczas pierwszego tańca.', 'Przy wejściu na salę jako powitanie.', 'W ogrodzie, na zdjęcia po zachodzie słońca.', 'Obok fotobudki jako gotowe tło.'] },
       { h: 'Napis i dym w jednym kadrze', p: ['Litery LOVE wystające z chmury ciężkiego dymu to jeden z najczęściej fotografowanych momentów wieczoru. Warto zamówić oba elementy razem.'] },
-      { h: 'Podświetlane serce', p: ['Duże serce z żarówkami stawiamy obok sceny albo przy wejściu. Dobrze wygląda samo i razem z napisem.'], foto: 'podswietlane-serce', alt: 'Duże, białe serce z żarówkami obok sceny' },
     ],
     faq: [
       { p: 'Czy napisy mogą stać na zewnątrz?', o: 'Tak, przy dobrej pogodzie i z dostępem do prądu.' },

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Film from '../../components/Film.astro';
+import Foto from '../../components/Foto.astro';
 import FilmStop from '../../components/FilmStop.astro';
 import Watki from '../../components/Watki.astro';
 import Faq from '../../components/Faq.astro';
@@ -16,17 +17,17 @@ const usluga = { '@type': 'Service', name: o.h1, description: o.opis, serviceTyp
 ---
 <Base tytul={o.tytul} opis={o.opis} okruszki={[{ nazwa: 'Oferta', url: '/oferta/' }, { nazwa: o.h1, url }]} jsonld={[usluga]} naFilmie okazja={o.formularz}>
   <section class="czolo-film ciemne">
-    <Film film={o.film} pilne />
+    {o.film ? <Film film={o.film} pilne /> : <Foto nazwa={o.foto} alt={o.alt} sizes="100vw" pilne />}
     <div class="szer czolo-tresc">
       <nav class="okruszki" aria-label="Okruszki"><a href="/oferta/">Oferta</a><span aria-current="page">{o.nazwa}</span></nav>
       <h1>{o.h1}</h1>
       <p class="wstep">{o.wstep}</p>
-      <div class="czolo-akcje"><a class="btn" href="#zapytanie">Zapytaj o termin</a><FilmStop /></div>
+      <div class="czolo-akcje"><a class="btn" href="#zapytanie">Zapytaj o termin</a>{o.film && <FilmStop />}</div>
     </div>
   </section>
   <div class="szer sekcja" style="padding-bottom:0"><Watki sekcje={o.sekcje} /></div>
   <section class="szer watek bez-foto">
-    <h2>Gdzie gramy</h2>
+    <h2>{o.gdzie ?? 'Gdzie gramy'}</h2>
     <div class="watek-tekst">
       <p>Skupiamy się na Częstochowie i okolicy do 100 km, między innymi na imprezach w Kłobucku, Lublińcu, Myszkowie, Zawierciu, Radomsku, Wieluniu, Opolu i Katowicach. Dojeżdżamy też dalej.</p>
       <p><a class="strzalka" href="/obszar-dzialania/">Zobacz obszar działania</a></p>

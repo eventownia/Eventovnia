@@ -29,7 +29,6 @@ export const galeria: { foto: string; alt: string; en: string }[] = [
   { foto: 'saksofonista-na-scenie', alt: 'Saksofonista na scenie w niebieskim i czerwonym świetle', en: 'Saxophonist on stage in blue and red light' },
   { foto: 'dj-i-saksofonista', alt: 'Saksofonista i DJ w smugach światła, zdjęcie czarno-białe', en: 'Saxophonist and DJ in light trails, black and white' },
   { foto: 'goscie-w-namiocie', alt: 'Wspólne zdjęcie gości w oświetlonym namiocie', en: 'Group photo of guests in a lit marquee' },
-  { foto: 'podswietlane-serce', alt: 'Duże, białe serce z żarówkami obok sceny', en: 'Large white heart with light bulbs beside the stage' },
   { foto: 'sala-metalurgia', alt: 'Przemysłowa sala ze sceną i stanowiskiem DJ-a', en: 'Industrial hall with a stage and DJ booth' },
   { foto: 'zabawa-pan', alt: 'Kobiety tańczą na parkiecie', en: 'Women dancing on the floor' },
   { foto: 'napis-mr-mrs', alt: 'Podświetlany napis MR & MRS', en: 'Illuminated MR & MRS letters' },
