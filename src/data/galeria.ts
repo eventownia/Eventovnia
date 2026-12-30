@@ -62,4 +62,4 @@ export const filmyZewnetrzne = [
   { tytul: 'Ślub w Zamku Topacz, wesele polsko-angielskie', en: 'Topacz Castle, a Polish and English wedding', strona: 'https://www.youtube.com/watch?v=K2TuAI0D62U', src: 'https://www.youtube-nocookie.com/embed/K2TuAI0D62U?autoplay=1', foto: 'zimne-ognie' },
 ];
 // Pod filmami pokazujemy krótkie, pionowe rolki (src/data/rolki.ts).
-export const rolkiWGalerii: Rolka[] = ['taniec', 'parkiet', 'namiot', 'saksofon', 'gitara', 'fotobudka'];
+export const rolkiWGalerii: Rolka[] = ['gitara', 'saksofon', 'namiot', 'skrzypce', 'parkiet', 'taniec', 'iskry', 'fotobudka'];

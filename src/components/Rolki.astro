@@ -1,16 +1,9 @@
 ---
 import Rolka from './Rolka.astro';
-import { rolki, type Rolka as R } from '../data/rolki';
-interface Props { lista: R[]; jezyk?: 'pl' | 'en'; bezLinkow?: boolean }
-const { lista, jezyk = 'pl', bezLinkow = false } = Astro.props;
-const pl = jezyk === 'pl';
+import type { Rolka as R } from '../data/rolki';
+interface Props { lista: R[]; jezyk?: 'pl' | 'en' }
+const { lista, jezyk = 'pl' } = Astro.props;
 ---
-<ul class="rolki">
-  {lista.map((k) => {
-    const url = pl ? rolki[k].url : '/en/attractions/';
-    const nazwa = pl ? rolki[k].n : rolki[k].en;
-    return <li>{bezLinkow
-      ? <div class="rolka"><Rolka rolka={k} jezyk={jezyk} /><span>{nazwa}</span></div>
-      : <a class="rolka" href={url}><Rolka rolka={k} jezyk={jezyk} /><span>{nazwa}</span></a>}</li>;
-  })}
+<ul class:list={['rolki', { 'rolki-duzo': lista.length > 6 }]}>
+  {lista.map((k) => <li><Rolka rolka={k} jezyk={jezyk} class="rolka" podpis /></li>)}
 </ul>

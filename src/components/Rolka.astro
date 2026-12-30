@@ -1,11 +1,22 @@
 ---
-// Pionowy film bez dźwięku. Wczytuje się i rusza dopiero na ekranie.
+// Pionowy film: w tle gra bez dźwięku, po kliknięciu otwiera się cała rolka z dźwiękiem.
+// Plik z dźwiękiem (rolka-*-dzwiek.mp4) wczytuje się dopiero po kliknięciu, więc nie spowalnia strony.
 import { rolki, type Rolka } from '../data/rolki';
-interface Props { rolka: Rolka; jezyk?: 'pl' | 'en' }
-const { rolka, jezyk = 'pl' } = Astro.props;
+interface Props { rolka: Rolka; jezyk?: 'pl' | 'en'; class: string; podpis?: boolean }
+const { rolka, jezyk = 'pl', class: klasa, podpis = false } = Astro.props;
+const pl = jezyk === 'pl';
 const r = rolki[rolka];
+const nazwa = pl ? r.n : r.en;
+const url = pl ? r.url : '/en/attractions/';
+const tuJestesmy = Astro.url.pathname.replace(/\/?$/, '/') === url;
 ---
-<div class="film" data-film={`rolka-${rolka}`} data-tryb="tlo" data-pion role="img" aria-label={jezyk === 'pl' ? r.alt : r.altEn}>
-  <img src={`/video/rolka-${rolka}.webp`} alt="" width="540" height="960" loading="lazy" decoding="async" />
-  <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
-</div>
+<a class={klasa} href={`/video/rolka-${rolka}-dzwiek.mp4`} data-kino={nazwa} data-pion={`/video/rolka-${rolka}.webp`}
+  data-wiecej={tuJestesmy ? undefined : url} data-wiecej-tekst={tuJestesmy ? undefined : pl ? (url.startsWith('/oferta/') ? 'Zobacz ofertę' : 'Więcej o tej atrakcji') : 'See the extras'}
+  aria-label={`${pl ? 'Odtwórz z dźwiękiem' : 'Play with sound'}: ${nazwa}`}>
+  <div class="film" data-film={`rolka-${rolka}`} data-tryb="tlo" data-pion role="img" aria-label={pl ? r.alt : r.altEn}>
+    <img src={`/video/rolka-${rolka}.webp`} alt="" width="540" height="960" loading="lazy" decoding="async" />
+    <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+  </div>
+  <span class="zdzwiekiem" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zm12.2-1.6-1.3 1.5a4.2 4.2 0 0 1 0 6.2l1.3 1.5a6.2 6.2 0 0 0 0-9.2z" /></svg></span>
+  {podpis && <span class="rolka-podpis">{nazwa}</span>}
+</a>

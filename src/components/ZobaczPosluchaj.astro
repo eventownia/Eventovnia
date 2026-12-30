@@ -7,8 +7,8 @@ import { firma } from '../config/firma';
 interface Props { jezyk?: 'pl' | 'en' }
 const pl = (Astro.props.jezyk ?? 'pl') === 'pl';
 const t = pl
-  ? { h: 'Zobacz i posłuchaj', w: 'Krótki film z wesela i nasza playlista. Włączcie i sprawdźcie, czy to Wasz klimat.', film: 'Eventovnia w akcji', czas: '1 minuta, z dźwiękiem', wiecej: 'Więcej filmów i zdjęć', url: '/realizacje/', opis: 'Ponad 100 utworów, między innymi:', graj: 'Posłuchaj na Spotify', rolki: 'Krótkie ujęcia z naszych imprez', wiecejRolek: 'Więcej na Instagramie' }
-  : { h: 'Watch and listen', w: 'A short wedding film and our playlist. Press play and see if it is your kind of party.', film: 'Eventovnia in action', czas: '1 minute, with sound', wiecej: 'More films and photos', url: '/en/gallery/', opis: 'More than 100 tracks, including:', graj: 'Listen on Spotify', rolki: 'Short clips from our events', wiecejRolek: 'More on Instagram' };
+  ? { h: 'Zobacz i posłuchaj', w: 'Krótki film z wesela i nasza playlista. Włączcie i sprawdźcie, czy to Wasz klimat.', film: 'Eventovnia w akcji', czas: '1 minuta, z dźwiękiem', wiecej: 'Więcej filmów i zdjęć', url: '/realizacje/', opis: 'Ponad 100 utworów, między innymi:', graj: 'Posłuchaj na Spotify', rolki: 'Rolki z imprez, kliknij i posłuchaj', wiecejRolek: 'Więcej na Instagramie' }
+  : { h: 'Watch and listen', w: 'A short wedding film and our playlist. Press play and see if it is your kind of party.', film: 'Eventovnia in action', czas: '1 minute, with sound', wiecej: 'More films and photos', url: '/en/gallery/', opis: 'More than 100 tracks, including:', graj: 'Listen on Spotify', rolki: 'Clips from our events, tap to listen', wiecejRolek: 'More on Instagram' };
 ---
 <section class="sekcja ciemne" id="posluchaj" aria-labelledby="posluchaj-h">
   <div class="szer">

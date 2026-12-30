@@ -12,7 +12,7 @@ const { sekcje, jezyk = 'pl' } = Astro.props;
     ) : (
       <Fragment><h2>{s.h}</h2><div class="watek-tekst">{s.p.map((x) => <p>{x}</p>)}{s.lista && <ul>{s.lista.map((x) => <li>{x}</li>)}</ul>}</div></Fragment>
     )}
-    {s.rolka && <div class="watek-rolka"><Rolka rolka={s.rolka} jezyk={jezyk} /></div>}
+    {s.rolka && <Rolka rolka={s.rolka} jezyk={jezyk} class="watek-rolka" />}
     {s.foto && <div class="watek-foto"><Foto nazwa={s.foto} alt={s.alt ?? ''} /></div>}
   </section>
 ))}

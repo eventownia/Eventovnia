@@ -425,11 +425,11 @@ const odtwarzacz = (src: string, tytul: string) => {
   return f;
 };
 let kino: HTMLDialogElement | undefined;
-function pokazKino(tytul: string, film: HTMLElement) {
+function pokazKino(tytul: string, film: HTMLElement, a?: HTMLAnchorElement) {
   if (!kino) {
     kino = document.createElement('dialog');
     kino.className = 'kino';
-    kino.innerHTML = `<div class="kino-ekran"></div><form method="dialog"><p></p><button class="btn">${jezyk === 'pl' ? 'Zamknij' : 'Close'}</button></form>`;
+    kino.innerHTML = `<div class="kino-ekran"></div><form method="dialog"><p></p><a class="strzalka" hidden></a><button class="btn">${jezyk === 'pl' ? 'Zamknij' : 'Close'}</button></form>`;
     kino.addEventListener('click', (e) => { if (e.target === kino) kino!.close(); });
     kino.addEventListener('close', () => {
       $('.kino-ekran', kino)!.replaceChildren();
@@ -440,6 +440,11 @@ function pokazKino(tytul: string, film: HTMLElement) {
   }
   kino.setAttribute('aria-label', tytul);
   $('p', kino)!.textContent = tytul;
+  kino.classList.toggle('kino-pion', !!a && 'pion' in a.dataset);
+  const wiecej = $<HTMLAnchorElement>('form a', kino)!;
+  wiecej.hidden = !a?.dataset.wiecej;
+  wiecej.href = a?.dataset.wiecej ?? '#';
+  wiecej.textContent = a?.dataset.wiecejTekst ?? '';
   $('.kino-ekran', kino)!.replaceChildren(film);
   kinoGra = true;
   widoczne.forEach(pauza);
@@ -453,11 +458,13 @@ $$<HTMLAnchorElement>('[data-kino]').forEach((a) => a.addEventListener('click', 
   const tytul = a.dataset.kino!;
   if (zewnetrzny) return pokazKino(tytul, odtwarzacz(zewnetrzny, tytul));
   const v = document.createElement('video');
-  v.src = av1 && !pionowy ? a.href.replace(/\.mp4$/, '.av1.mp4') : a.href;
+  const rolka = 'pion' in a.dataset;
+  if (rolka) v.poster = a.dataset.pion!;
+  v.src = av1 && !pionowy && !rolka ? a.href.replace(/\.mp4$/, '.av1.mp4') : a.href;
   v.controls = true;
   v.playsInline = true;
   v.volume = 0.8;
-  pokazKino(tytul, v);
+  pokazKino(tytul, v, a);
   v.play().catch(() => {});
 }));
 $$<HTMLAnchorElement>('[data-playlista]').forEach((a) => a.addEventListener('click', (e) => {
