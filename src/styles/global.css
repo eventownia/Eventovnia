@@ -298,11 +298,21 @@ input:disabled { opacity: 0.45; }
 .kino form { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .kino p { font-weight: 600; }
 .kino .strzalka { color: #fff; }
-.kino-pion .kino-ekran, .kino-pion form { width: min(100%, (100dvh - 9.5rem) * 9 / 16); }
-.kino-pion .kino-ekran { aspect-ratio: 9 / 16; }
-.kino-pion form { flex-wrap: wrap; gap: 0.4rem 1rem; }
+/* Rolka: film zajmuje tyle miejsca, ile zostawia opis, więc nigdy go nie zasłoni. Na szerokim ekranie opis stoi obok filmu. */
+.kino-pion[open] { grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; }
+.kino-pion .kino-ekran { display: grid; place-content: end center; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; background: none; container-type: size; overflow: visible; }
+.kino-pion video { width: min(100cqw, 100cqh * 9 / 16); height: auto; aspect-ratio: 9 / 16; border-radius: var(--r); background: #000; overflow: hidden; }
+.kino-pion form { width: min(100%, 26rem); flex-wrap: wrap; gap: 0.4rem 1rem; }
 .kino-pion form p { flex-basis: 100%; }
 .kino-pion form .btn { margin-left: auto; }
+@media (min-aspect-ratio: 1 / 1) {
+  .kino-pion[open] { grid-template: minmax(0, 1fr) / auto minmax(0, 17rem); justify-content: center; align-items: center; column-gap: clamp(1rem, 3vw, 2.5rem); }
+  .kino-pion .kino-ekran { width: auto; height: min(100dvh - 2rem, 60rem); aspect-ratio: 9 / 16; container-type: normal; }
+  .kino-pion video { width: 100%; height: 100%; }
+  .kino-pion form { flex-direction: column; align-items: flex-start; width: 100%; gap: 0.8rem; }
+  .kino-pion form p { flex-basis: auto; font-size: clamp(1.15rem, 3.2vh, 1.6rem); line-height: 1.2; text-wrap: balance; }
+  .kino-pion form .btn { margin: 0.6rem 0 0; }
+}
 .kino :focus-visible { outline-color: var(--zarowka); }
 
 /* powitanie: zdjęcie dochodzi do krawędzi ekranu, tekst trzyma się siatki strony */

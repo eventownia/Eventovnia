@@ -430,7 +430,7 @@ function pokazKino(tytul: string, film: HTMLElement, a?: HTMLAnchorElement) {
     kino = document.createElement('dialog');
     kino.className = 'kino';
     kino.innerHTML = `<div class="kino-ekran"></div><form method="dialog"><p></p><a class="strzalka" hidden></a><button class="btn">${jezyk === 'pl' ? 'Zamknij' : 'Close'}</button></form>`;
-    kino.addEventListener('click', (e) => { if (e.target === kino) kino!.close(); });
+    kino.addEventListener('click', (e) => { if ((e.target as Element).matches('.kino, .kino-ekran')) kino!.close(); });
     kino.addEventListener('close', () => {
       $('.kino-ekran', kino)!.replaceChildren();
       kinoGra = false;
