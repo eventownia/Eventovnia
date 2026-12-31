@@ -9,7 +9,7 @@ import mistrz from '../assets/certyfikat-mistrz-opinii-2027.png';
 const certy = import.meta.glob<{ default: ImageMetadata }>('../assets/cert-*.png', { eager: true });
 const starsze: Record<string, string> = { '1922': 'Mistrz opinii 2019–2022', '2018': 'Certyfikat Firma z klasą 2018', '2019': 'Certyfikat Firma z klasą 2019', '2020': 'Certyfikat Firma z klasą 2020', '2021': 'Certyfikat Firma z klasą 2021', '2022': 'Certyfikat Firma z klasą 2022' };
 ---
-<Base tytul="O nas: DJ-e, konferansjerzy i muzycy" opis="Od 2016 roku gramy na weselach i imprezach w regionie Częstochowy. Poznaj DJ-ów, konferansjerów i muzyków Eventovni. Prowadzimy w czterech językach." okruszki={[{ nazwa: 'O nas', url: '/o-nas/' }]}>
+<Base zdjecie="ekipa-na-sali" tytul="O nas: DJ-e, konferansjerzy i muzycy" opis="Od 2016 roku gramy na weselach i imprezach w regionie Częstochowy. Poznaj DJ-ów, konferansjerów i muzyków Eventovni. Prowadzimy w czterech językach." okruszki={[{ nazwa: 'O nas', url: '/o-nas/' }]}>
   <div class="szer czolo"><h1>Ludzie, którzy rozkręcają parkiet</h1><p class="wstep">Gramy od kwietnia 2016 roku. Eventovnia to grupa zawodowych DJ-ów, konferansjerów i instrumentalistów, którzy łączą doświadczenie z klasą i pełnym zaangażowaniem w każdą imprezę.</p></div>
   <div class="szer">
     <Watki sekcje={[

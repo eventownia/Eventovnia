@@ -39,3 +39,20 @@ jobs:
     steps:
       - id: wdrozenie
         uses: actions/deploy-pages@v4
+  # Zgłasza nowe adresy wyszukiwarce Bing. Błąd w tym kroku nie wpływa na opublikowaną stronę.
+  zglos:
+    needs: publikuj
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - env:
+          PRZED: ${{ github.event.before }}
+        run: |
+          export ZMIENIONE="$(git diff --name-only "$PRZED" "$GITHUB_SHA" 2>/dev/null || true)"
+          node scripts/indexnow.mjs

@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { sierotki } from './src/lib/sierotki.mjs';
+import { opisStrony } from './src/lib/mapa.mjs';
 
 /** GitHub Pages samo otwiera /admin/, serwer deweloperski wymaga pełnej nazwy pliku. */
 const panelLokalnie = {
@@ -20,7 +21,7 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'auto' },
   integrations: [
-    sitemap({ filter: (page) => !page.includes('/admin') }),
+    sitemap({ filter: (page) => !page.includes('/admin'), serialize: opisStrony }),
     sierotki(),
     panelLokalnie,
   ],

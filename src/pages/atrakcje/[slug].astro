@@ -9,6 +9,7 @@ import Faq from '../../components/Faq.astro';
 import Karty from '../../components/Karty.astro';
 import Rolki from '../../components/Rolki.astro';
 import Okno from '../../components/Okno.astro';
+import Porady from '../../components/Porady.astro';
 import { atrakcje } from '../../data/atrakcje';
 import { galeria } from '../../data/galeria';
 import { firma } from '../../config/firma';
@@ -22,7 +23,7 @@ const zdjecia = await Promise.all(a.galeria.map(async (n) => ({
   duze: (await getImage({ src: foto(n), width: Math.min(1800, foto(n).width), format: 'webp', quality: 72 })).src,
 })));
 ---
-<Base tytul={a.tytul} opis={a.opis} okruszki={[{ nazwa: 'Atrakcje', url: '/atrakcje/' }, { nazwa: a.nazwa, url }]} jsonld={[usluga]} naFilmie element={a.formularz}>
+<Base tytul={a.tytul} opis={a.opis} okruszki={[{ nazwa: 'Atrakcje', url: '/atrakcje/' }, { nazwa: a.nazwa, url }]} jsonld={[usluga]} zdjecie={a.foto} naFilmie element={a.formularz}>
   <section class="czolo-film ciemne">
     {a.film ? <Film film={a.film} pilne /> : <Foto nazwa={a.foto} alt={a.alt} pilne sizes="100vw" szerokosci={[600, 1000, 1600, 2000]} />}
     <div class="szer czolo-tresc">
@@ -40,5 +41,6 @@ const zdjecia = await Promise.all(a.galeria.map(async (n) => ({
   </section>
   <div class="piasek"><Faq pytania={a.faq} /></div>
   <section class="szer sekcja" aria-labelledby="inne-h"><h2 id="inne-h" style="margin-bottom:2.5rem">Dobrze łączy się z</h2><Karty bez={a.slug} /></section>
+  <Porady wpisy={a.porady} />
   <Okno />
 </Base>

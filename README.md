@@ -33,6 +33,7 @@ Podgląd na telefonie w tej samej sieci Wi-Fi: `npm run dev -- --host` i adres z
 | Certyfikaty | `src/pages/o-nas.astro` i `src/assets/certyfikat-*` |
 | Kolory i wygląd | `src/styles/global.css` |
 | Porady na blogu | panel `/admin/`, „Porady”, albo `src/content/blog/` |
+| Linki „Warto przeczytać” przy ofercie i atrakcjach | `porady` w `src/data/oferta.ts` i `src/data/atrakcje.ts` |
 | Relacje z imprez (też na stronie Realizacje) | panel `/admin/`, „Relacje z imprez” |
 
 ## Panel do pisania postów
@@ -49,8 +50,10 @@ Rolki obok odtwarzają się na stronie. Nową dodaje się w `src/data/rolkiInsta
 
 ## Wdrożenie na GitHub Pages
 
-1. W ustawieniach repozytorium: Pages, Source: **GitHub Actions**.
+1. W ustawieniach repozytorium: Pages, Source: **GitHub Actions**, a niżej zaznaczyć **Enforce HTTPS**.
 2. Połączyć branch `przebudowa` z `main`. Publikację uruchamia `.github/workflows/deploy.yml`, tylko po zmianie w `main`.
 3. Sprawdzić formularz na żywej stronie i zgłosić `https://eventovnia.com/sitemap-index.xml` w Google Search Console.
+
+Po każdej publikacji `scripts/indexnow.mjs` sam zgłasza nowe adresy wyszukiwarce Bing (program IndexNow). Google korzysta z mapy strony, w której są też zdjęcia i daty wpisów.
 
 Stare adresy (`services-pl.html`, `gallery-pl.html` i wersje angielskie) przekierowują na nowe strony.

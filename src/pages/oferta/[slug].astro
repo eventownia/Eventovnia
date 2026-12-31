@@ -8,6 +8,7 @@ import Faq from '../../components/Faq.astro';
 import ZobaczPosluchaj from '../../components/ZobaczPosluchaj.astro';
 import Karty from '../../components/Karty.astro';
 import Opinie from '../../components/Opinie.astro';
+import Porady from '../../components/Porady.astro';
 import { okazje } from '../../data/oferta';
 import { firma } from '../../config/firma';
 export const getStaticPaths = () => okazje.map((o) => ({ params: { slug: o.slug }, props: { o } }));
@@ -15,7 +16,7 @@ const { o } = Astro.props;
 const url = `/oferta/${o.slug}/`;
 const usluga = { '@type': 'Service', name: o.h1, description: o.opis, serviceType: o.nazwa, url: firma.url + url, provider: { '@id': `${firma.url}/#firma` }, areaServed: { '@id': `${firma.url}/#obszar` } };
 ---
-<Base tytul={o.tytul} opis={o.opis} okruszki={[{ nazwa: 'Oferta', url: '/oferta/' }, { nazwa: o.h1, url }]} jsonld={[usluga]} naFilmie okazja={o.formularz}>
+<Base tytul={o.tytul} opis={o.opis} okruszki={[{ nazwa: 'Oferta', url: '/oferta/' }, { nazwa: o.h1, url }]} jsonld={[usluga]} zdjecie={o.foto} naFilmie okazja={o.formularz}>
   <section class="czolo-film ciemne">
     {o.film ? <Film film={o.film} pilne /> : <Foto nazwa={o.foto} alt={o.alt} sizes="100vw" pilne />}
     <div class="szer czolo-tresc">
@@ -37,4 +38,5 @@ const usluga = { '@type': 'Service', name: o.h1, description: o.opis, serviceTyp
   {o.slug === 'dj-na-wesele' && <ZobaczPosluchaj />}
   <Opinie />
   <Faq pytania={o.faq} />
+  <Porady wpisy={o.porady} />
 </Base>

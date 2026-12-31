@@ -16,6 +16,8 @@ export interface Okazja {
   skrot: string;
   gdzie?: string;
   sekcje: { h: string; p: string[]; lista?: string[]; foto?: string; alt?: string; rolka?: Rolka }[];
+  /** Wpisy z bloga pod pytaniami (nazwy plików z src/content/blog) */
+  porady?: string[];
   faq: { p: string; o: string; link?: { href: string; tekst: string } }[];
 }
 
@@ -38,6 +40,7 @@ export const okazje: Okazja[] = [
       { h: 'Wesele polsko-angielskie i międzynarodowe', p: ['Wesela międzynarodowe to nasza specjalność. Prowadzimy je po polsku i angielsku, a także po niemiecku i hiszpańsku. Zapowiedzi i zabawy tłumaczymy na bieżąco, żeby goście z obu stron bawili się razem.'], foto: 'para-i-ekipa', alt: 'Para młoda pozuje z konferansjerem i saksofonistą' },
       { h: 'Jak ustalamy przebieg wesela', p: ['Miesiąc przed weselem omawiamy scenariusz i wszystkie szczegóły.'], lista: ['Godziny: przyjazd, obiad, pierwszy taniec, tort, oczepiny.', 'Muzyka: utwory obowiązkowe i te, których nie chcecie usłyszeć.', 'Goście: kto przyjeżdża z zagranicy i w jakim języku mówi.', 'Efekty: dym, iskry, światło, napisy i fotobudka, w uzgodnieniu z salą.'] },
     ],
+    porady: ['harmonogram-wesela-godzina-po-godzinie', 'jak-wybrac-dja-na-wesele', 'wesele-polsko-angielskie'],
     faq: [
       { p: 'Czy przyjeżdżacie poza Częstochowę?', o: 'Tak. Skupiamy się na okolicy do 100 km, na przykład na Kłobucku, Lublińcu, Zawierciu, Wieluniu i Opolu. Po uzgodnieniu gramy w całej Polsce i za granicą.' },
       { p: 'Jak rezerwuje się termin?', o: 'Podpisujemy umowę online lub osobiście. Zadatek przy podpisaniu wynosi 1000 zł.' },
@@ -68,9 +71,11 @@ export const okazje: Okazja[] = [
       { h: 'Od ceremonii do wesela z jedną ekipą', p: ['Po ceremonii ta sama ekipa może poprowadzić wesele. Macie jedną osobę do kontaktu i jeden plan dnia, bez przekazywania ustaleń między firmami.'], foto: 'zimne-ognie', alt: 'Para młoda i goście z zimnymi ogniami w ogrodzie nocą' },
       { h: 'Co z formalnościami w urzędzie', p: ['Ślub humanistyczny nie ma w Polsce skutków prawnych. Żeby być małżeństwem także w świetle prawa, trzeba osobno wziąć ślub w urzędzie stanu cywilnego.', 'Wiele par robi to wcześniej, w wąskim gronie, a gości zaprasza na ceremonię humanistyczną.'] },
     ],
+    porady: ['slub-humanistyczny-krok-po-kroku', 'harmonogram-wesela-godzina-po-godzinie', 'wesele-polsko-angielskie'],
     faq: [
       { p: 'Czy ślub humanistyczny jest ważny prawnie?', o: 'Nie. To uroczystość symboliczna. Małżeństwo w świetle prawa zawiera się osobno, na przykład w urzędzie stanu cywilnego, przed ceremonią albo po niej.' },
       { p: 'Gdzie może się odbyć ceremonia?', o: 'W miejscu, które wybierzecie: w ogrodzie, na sali, na tarasie. Potrzebna jest zgoda właściciela i prąd do nagłośnienia. Przy ceremonii w plenerze warto mieć też plan na deszcz.' },
+      { p: 'Ile trwa ceremonia?', o: 'Zwykle od 20 do 45 minut. Zależy to od liczby osób, które zabierają głos, i od muzyki.', link: { href: '/blog/slub-humanistyczny-krok-po-kroku/', tekst: 'Przebieg ceremonii krok po kroku' } },
       { p: 'Czy możemy sami napisać przysięgę?', o: 'Tak, i do tego zachęcamy. Jeśli nie wiecie, jak zacząć, podpowiemy.' },
       { p: 'Czy możemy zamówić samą ceremonię, bez wesela?', o: 'Napiszcie, czego potrzebujecie. Zakres dopasujemy do Waszych planów.' },
     ],
@@ -116,6 +121,7 @@ export const okazje: Okazja[] = [
       { h: 'Co przygotowujemy na wydarzenie firmowe', p: ['Zakres dopasowujemy do sali i programu.'], lista: ['Nagłośnienie i mikrofony do przemówień.', 'Oświetlenie sceny i parkietu.', 'Muzyka na żywo podczas kolacji: skrzypce lub saksofon.', 'Fotobudka lub fotobudka 360.', 'Ciężki dym i iskry na wejście lub wręczenie nagród.'], foto: 'goscie-w-namiocie', alt: 'Kilkudziesięciu gości pozuje do wspólnego zdjęcia w oświetlonym namiocie' },
       { h: 'Czego potrzebujemy do przygotowania oferty', p: ['Wystarczy termin, miejsce, orientacyjna liczba osób i dwa zdania o tym, co chcecie osiągnąć. Resztę dopytamy przez telefon.'] },
     ],
+    porady: ['impreza-firmowa-krok-po-kroku'],
     faq: [
       { p: 'Czy poprowadzicie część oficjalną?', o: 'Tak. Konferansjer prowadzi galę według scenariusza ustalonego z organizatorem.' },
       { p: 'Czy gracie w plenerze i w namiotach?', o: 'Tak, jeśli na miejscu jest zasilanie i zadaszenie dla sprzętu.' },

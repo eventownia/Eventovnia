@@ -4,6 +4,7 @@ import kroj from '../assets/kroje/archivo-latin.woff2?url';
 import '../styles/global.css';
 import { firma } from '../config/firma';
 import { miejscowosci } from '../data/miejscowosci';
+import { okladka } from '../lib/foto';
 import Naglowek from '../components/Naglowek.astro';
 import Stopka from '../components/Stopka.astro';
 import Zapytanie from '../components/Zapytanie.astro';
@@ -15,7 +16,10 @@ interface Props {
   jezyk?: 'pl' | 'en';
   /** Adres tej samej strony w drugim języku */
   odpowiednik?: string;
+  /** Gotowy adres zdjęcia 1200 × 630 (wpisy na blogu) */
   obraz?: string;
+  /** Zdjęcie strony z src/assets/foto: do wyników Google i podglądu linku */
+  zdjecie?: string;
   typ?: 'website' | 'article';
   okruszki?: { nazwa: string; url: string }[];
   jsonld?: object[];
@@ -26,11 +30,14 @@ interface Props {
   okazja?: string;
   element?: string;
 }
-const { tytul, opis, jezyk = 'pl', odpowiednik, obraz = '/og.jpg', typ = 'website', okruszki = [], jsonld = [], noindex = false, naFilmie = false, zapytanie = true, okazja, element } = Astro.props;
+const { tytul, opis, jezyk = 'pl', odpowiednik, zdjecie, obraz = zdjecie ? await okladka(zdjecie) : '/og.jpg', typ = 'website', okruszki = [], jsonld = [], noindex = false, naFilmie = false, zapytanie = true, okazja, element } = Astro.props;
 // Google ucina tytuły dłuższe niż ok. 60 znaków, więc nazwę dopisujemy tylko wtedy, gdy się mieści.
 const pelnyTytul = tytul.includes('Eventovnia') || tytul.length > 48 ? tytul : `${tytul} | Eventovnia`;
 const kanoniczny = new URL(Astro.url.pathname, Astro.site).href;
 const abs = (u: string) => new URL(u, Astro.site).href;
+// Miniatura dla Google. Grafika og.jpg ma napis, więc zamiast niej podajemy zwykłe zdjęcie.
+const zdjeciaFirmy = (await Promise.all(['norbert-przy-stanowisku', 'pierwszy-taniec-iskry-i-dym', 'saksofonistka-wsrod-gosci'].map(okladka))).map(abs);
+const miniatura = obraz === '/og.jpg' ? zdjeciaFirmy[1] : abs(obraz);
 
 const dane: object[] = [
   {
@@ -38,8 +45,8 @@ const dane: object[] = [
     '@id': `${firma.url}/#firma`,
     name: firma.nazwa,
     url: `${firma.url}/`,
-    image: abs('/og.jpg'),
-    logo: abs('/logo.png'),
+    image: zdjeciaFirmy,
+    logo: abs('/ikona-192.png'),
     telephone: firma.telefony[0].numer,
     email: firma.email,
     foundingDate: firma.start,
@@ -54,6 +61,7 @@ const dane: object[] = [
     sameAs: [...Object.values(firma.social), firma.opinie.weselezklasa.url],
   },
   { '@type': 'WebSite', '@id': `${firma.url}/#strona`, url: `${firma.url}/`, name: firma.nazwa, inLanguage: ['pl', 'en'], publisher: { '@id': `${firma.url}/#firma` } },
+  { '@type': 'WebPage', '@id': `${kanoniczny}#podstrona`, url: kanoniczny, name: pelnyTytul, description: opis, inLanguage: jezyk, isPartOf: { '@id': `${firma.url}/#strona` }, about: { '@id': `${firma.url}/#firma` }, primaryImageOfPage: { '@type': 'ImageObject', url: miniatura, width: 1200, height: 630 } },
   ...jsonld,
 ];
 if (okruszki.length) {
@@ -74,7 +82,7 @@ const en = jezyk === 'en' ? kanoniczny : odpowiednik && abs(odpowiednik);
     <title>{pelnyTytul}</title>
     <meta name="description" content={opis} />
     <link rel="canonical" href={kanoniczny} />
-    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="robots" content={noindex ? 'noindex' : 'max-image-preview:large'} />
     {odpowiednik && (
       <>
         <link rel="alternate" hreflang="pl" href={pl} />
@@ -88,11 +96,15 @@ const en = jezyk === 'en' ? kanoniczny : odpowiednik && abs(odpowiednik);
     <meta property="og:description" content={opis} />
     <meta property="og:url" content={kanoniczny} />
     <meta property="og:image" content={abs(obraz)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content={jezyk === 'pl' ? 'pl_PL' : 'en_GB'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#1C0A20" />
     <link rel="preload" href={kroj} as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/ikona-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title="Blog Eventovni" href="/rss.xml" />
     <slot name="head" />

@@ -1,0 +1,13 @@
+---
+// Linki do wpisów z bloga. Wpis usunięty w panelu albo cofnięty do szkicu po prostu znika z listy.
+import { wpisy as wszystkie } from '../lib/blog';
+interface Props { wpisy?: string[] }
+const w = await wszystkie();
+const lista = (Astro.props.wpisy ?? []).flatMap((id) => w.find((x) => x.id === id) ?? []);
+---
+{lista.length > 0 && (
+  <section class="szer watek bez-foto" aria-labelledby="porady-h">
+    <h2 id="porady-h">Warto przeczytać</h2>
+    <ul class="porady">{lista.map(({ id, data: d }) => <li><a href={`/blog/${id}/`}>{d.tytul}</a><p class="cichy">{d.zajawka}</p></li>)}</ul>
+  </section>
+)}

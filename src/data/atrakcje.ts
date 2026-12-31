@@ -18,6 +18,8 @@ export interface Atrakcja {
   sekcje: { h: string; p: string[]; lista?: string[]; foto?: string; alt?: string; rolka?: Rolka }[];
   /** Pionowe filmy pokazane nad galerią */
   rolki?: Rolka[];
+  /** Wpisy z bloga na dole strony (nazwy plików z src/content/blog) */
+  porady?: string[];
   faq: { p: string; o: string }[];
   galeria: string[];
 }
@@ -42,6 +44,7 @@ export const atrakcje: Atrakcja[] = [
       { h: 'Gitara i śpiew', p: ['Do składu może dołączyć gitarzysta, który także śpiewa. Kilka znanych utworów wystarczy, żeby śpiewała cała sala.'], foto: 'gitarzysta-i-panna-mloda', alt: 'Panna młoda szarpie struny gitary, a gitarzysta śpiewa' },
     ],
     rolki: ['namiot', 'skrzypce', 'saksofon', 'iskry', 'gitara'],
+    porady: ['slub-humanistyczny-krok-po-kroku', 'harmonogram-wesela-godzina-po-godzinie'],
     faq: [
       { p: 'Czy muzyk gra cały wieczór?', o: 'Gra w blokach ustalonych w scenariuszu, na przemian z DJ-em. Dokładny podział ustalamy przed imprezą.' },
       { p: 'Czy możemy poprosić o konkretny utwór?', o: 'Tak. Najlepiej podać go przy ustalaniu szczegółów, żeby muzyk miał czas go przygotować.' },
@@ -69,6 +72,7 @@ export const atrakcje: Atrakcja[] = [
       { h: 'Co trzeba ustalić z salą', p: ['O efekty warto zapytać obiekt przed podpisaniem umowy. Niektóre sale mają czułe czujki dymu albo własne zasady dotyczące iskier. Podpowiemy, o co dokładnie zapytać.'] },
       { h: 'Bańki mydlane', p: ['Bańki mydlane sprawdzają się przy wyjściu z kościoła, na tarasie i w ogrodzie. Dzieci bawią się wśród nich same.'] },
     ],
+    porady: ['ciezki-dym-na-pierwszy-taniec', 'harmonogram-wesela-godzina-po-godzinie'],
     faq: [
       { p: 'Czy ciężki dym zasłoni całą salę?', o: 'Nie. Jest chłodny i opada, więc trzyma się przy podłodze, a potem się rozchodzi.' },
       { p: 'Czy dym sprawdzi się w plenerze?', o: 'Najlepszy efekt jest w zamkniętej sali lub namiocie. Na zewnątrz wiatr szybko go rozwiewa.' },
@@ -93,6 +97,7 @@ export const atrakcje: Atrakcja[] = [
       { h: 'Fotobudka 360', p: ['Goście stają na podeście, a kamera krąży wokół nich. Powstają filmy slow motion, bumerangi i zdjęcia gotowe do wrzucenia do mediów społecznościowych. Do tego dowolne gadżety z naszego zestawu.'], rolka: 'fotobudka' },
       { h: 'Którą wybrać?', p: ['Fotobudka z wydrukiem sprawdza się tam, gdzie goście chcą zabrać coś do domu: na weselach, jubileuszach i urodzinach. Fotobudka 360 najlepiej działa na osiemnastkach i imprezach firmowych, gdzie liczy się film do publikacji.'] },
     ],
+    porady: ['harmonogram-wesela-godzina-po-godzinie', 'impreza-firmowa-krok-po-kroku'],
     faq: [
       { p: 'Czy gadżety są w zestawie?', o: 'Tak. Przywozimy rekwizyty, z których goście mogą dowolnie korzystać.' },
       { p: 'Czy dostaniemy zdjęcia w wersji cyfrowej?', o: 'Tak, zdjęcia przekazujemy także elektronicznie.' },
@@ -117,6 +122,7 @@ export const atrakcje: Atrakcja[] = [
       { h: 'Gdzie je ustawić', p: ['Napisy sprawdzają się w lokalu i w ogrodzie.'], lista: ['Za parą podczas pierwszego tańca.', 'Przy wejściu na salę jako powitanie.', 'W ogrodzie, na zdjęcia po zachodzie słońca.', 'Obok fotobudki jako gotowe tło.'], foto: 'napis-love-w-lesie', alt: 'Podświetlany napis LOVE na trawie na skraju lasu, obok paprocie' },
       { h: 'Napis i dym w jednym kadrze', p: ['Litery LOVE wystające z chmury ciężkiego dymu to jeden z najczęściej fotografowanych momentów wieczoru. Warto zamówić oba elementy razem.'], foto: 'napis-love', alt: 'Podświetlany napis LOVE nad warstwą ciężkiego dymu' },
     ],
+    porady: ['ciezki-dym-na-pierwszy-taniec'],
     faq: [
       { p: 'Czy napisy mogą stać na zewnątrz?', o: 'Tak, przy dobrej pogodzie i z dostępem do prądu.' },
       { p: 'Kto je rozstawia?', o: 'Przywozimy, ustawiamy i zabieramy je sami.' },
