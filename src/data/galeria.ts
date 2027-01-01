@@ -47,7 +47,7 @@ export const galeria: { foto: string; alt: string; en: string }[] = [
   { foto: 'dj-i-skrzypek-portret', alt: 'Skrzypek z białymi skrzypcami i Norbert za konsoletą, za nimi duże reflektory', en: 'Violinist and Norbert behind the decks in front of large lamps' },
   { foto: 'stanowisko-na-scenie', alt: 'Scena z reflektorami, nagłośnieniem i stanowiskiem DJ-a', en: 'Stage with spotlights, sound system and DJ booth' },
   { foto: 'ekipa-na-sali', alt: 'Saksofonista, wokalista, DJ i skrzypek pozują na sali weselnej', en: 'Saxophonist, singer, DJ and violinist posing in a wedding hall' },
-  { foto: 'para-i-ekipa-czarno-biale', alt: 'Para młoda pozuje ze skrzypaczką i Norbertem, zdjęcie czarno-białe', en: 'The couple with the violinist and Norbert, black and white' },
+  { foto: 'para-i-ekipa-czarno-biale', alt: 'Para młoda pozuje ze skrzypkiem i Norbertem, zdjęcie czarno-białe', en: 'The couple with the violinist and Norbert, black and white' },
   { foto: 'kolo-taneczne', alt: 'Goście tańczą w kole, na środku wiruje panna młoda', en: 'Guests dancing in a circle around the spinning bride' },
   { foto: 'saksofonistka-w-czerwieni', alt: 'Saksofonistka w czerwonej sukni gra przy kamiennej ścianie', en: 'Saxophonist in a red dress by a stone wall' },
   { foto: 'norbert-przy-stanowisku', alt: 'DJ przy stanowisku między dwoma reflektorami', en: 'DJ at the booth between two spotlights' },
