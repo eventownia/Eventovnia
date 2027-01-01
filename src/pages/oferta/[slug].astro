@@ -9,10 +9,13 @@ import ZobaczPosluchaj from '../../components/ZobaczPosluchaj.astro';
 import Karty from '../../components/Karty.astro';
 import Opinie from '../../components/Opinie.astro';
 import Porady from '../../components/Porady.astro';
+import Wpis from '../../components/Wpis.astro';
+import { relacje } from '../../lib/blog';
 import { okazje } from '../../data/oferta';
 import { firma } from '../../config/firma';
 export const getStaticPaths = () => okazje.map((o) => ({ params: { slug: o.slug }, props: { o } }));
 const { o } = Astro.props;
+const wesela = o.slug === 'dj-na-wesele' ? (await relacje()).slice(0, 3) : [];
 const url = `/oferta/${o.slug}/`;
 const usluga = { '@type': 'Service', name: o.h1, description: o.opis, serviceType: o.nazwa, url: firma.url + url, provider: { '@id': `${firma.url}/#firma` }, areaServed: { '@id': `${firma.url}/#obszar` } };
 ---
@@ -36,6 +39,7 @@ const usluga = { '@type': 'Service', name: o.h1, description: o.opis, serviceTyp
   </section>
   <section class="szer sekcja" aria-labelledby="dod-h"><h2 id="dod-h" style="margin-bottom:2.5rem">Co można dodać</h2><Karty /></section>
   {o.slug === 'dj-na-wesele' && <ZobaczPosluchaj />}
+  {wesela.length > 0 && <section class="szer sekcja" aria-labelledby="wes-h"><h2 id="wes-h" style="margin-bottom:2.5rem">Wesela, na których graliśmy</h2><div class="wpisy">{wesela.map((w) => <Wpis wpis={w} />)}</div></section>}
   <Opinie />
   <Faq pytania={o.faq} />
   <Porady wpisy={o.porady} />

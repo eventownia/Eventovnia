@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Obszar from '../components/Obszar.astro';
+import Wpis from '../components/Wpis.astro';
+import { relacje } from '../lib/blog';
 import { miejscowosci } from '../data/miejscowosci';
 import { opinie } from '../data/opinie';
 const strony = [
@@ -9,6 +11,7 @@ const strony = [
   { k: 'poludnie', n: 'Południe', o: 'Poraj, Myszków i Zawiercie, a dalej Zagłębie i Górny Śląsk.' },
   { k: 'wschod', n: 'Wschód i Jura', o: 'Olsztyn, Żarki i Koniecpol, a dalej Włoszczowa, Jędrzejów, Olkusz i Kraków.' },
 ];
+const lista = (await relacje()).slice(0, 3);
 const zRegionu = opinie.filter((o) => ['Szarlejka', 'Krzepice', 'Załęcze Małe'].includes(o.miejsce));
 ---
 <Base zdjecie="pelny-parkiet-namiot" tytul="DJ w okolicach Częstochowy: Kłobuck, Lubliniec, Myszków" opis="Gramy w Częstochowie i do 100 km wokół: Kłobuck, Lubliniec, Myszków, Zawiercie, Radomsko, Wieluń, Opole, Katowice. Sprawdź swoją miejscowość." okruszki={[{ nazwa: 'Obszar działania', url: '/obszar-dzialania/' }]}>
@@ -25,6 +28,11 @@ const zRegionu = opinie.filter((o) => ['Szarlejka', 'Krzepice', 'Załęcze Małe
     </div>
     <p class="meta" style="margin-top:2rem">Odległości od centrum Częstochowy w linii prostej. Nie ma Twojej miejscowości? Zapytaj, gramy w całej Polsce.</p>
   </section>
+  {lista.length > 0 && <section class="szer" style="padding-bottom:var(--odstep)" aria-labelledby="gdzie-h">
+    <h2 id="gdzie-h">Gdzie już graliśmy</h2>
+    <p class="wstep" style="margin:1.25rem 0 2.5rem">W regionie między innymi w Łobodnie koło Kłobucka i w Kobielach Wielkich koło Radomska. Z dalszych wyjazdów mamy nagrania z Sosnówki w Karkonoszach i Zamku Topacz pod Wrocławiem.</p>
+    <div class="wpisy">{lista.map((w) => <Wpis wpis={w} />)}</div>
+  </section>}
   <section class="sekcja piasek" aria-labelledby="op-h"><div class="szer">
     <h2 id="op-h" style="margin-bottom:2.5rem">Opinie z regionu</h2>
     <div class="wpisy">{zRegionu.map((o) => <div class="opinia"><blockquote>{o.tekst}</blockquote><p><strong>{o.imie}</strong>, {o.miejsce}</p></div>)}</div>

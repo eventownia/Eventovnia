@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { rolki, type Rolka } from './data/rolki';
 
 // Panel zapisuje puste pola jako '', więc traktujemy je jak brak wartości.
 const puste = (v: unknown) => (v === '' || v === null ? undefined : v);
@@ -21,6 +22,8 @@ const blog = defineCollection({
       // Tylko w relacjach z imprez (kategoria Realizacje):
       miejscowosc: z.preprocess(puste, z.string().optional()),
       sala: z.preprocess(puste, z.string().optional()),
+      /** Pionowy film obok tekstu, nazwa z src/data/rolki.ts */
+      rolka: z.preprocess(puste, z.enum(Object.keys(rolki) as [Rolka, ...Rolka[]]).optional()),
       szkic: z.boolean().default(false),
     }),
 });

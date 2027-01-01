@@ -28,7 +28,7 @@ Potraktujcie ten plan jako punkt wyjścia. Każdy element można przesunąć, zm
 6. **Przysięga.** Własnymi słowami, jedno po drugim.
 7. **Obrączki.** Może je podać dziecko, świadek albo ktoś, komu zawdzięczacie znajomość.
 8. **Gest symboliczny, jeśli chcecie.** Na przykład list do otwarcia za dziesięć lat.
-9. **Ogłoszenie i wyjście.** Brawa, muzyka, płatki, bańki mydlane.
+9. **Ogłoszenie i wyjście.** Brawa, muzyka, płatki, [bańki mydlane albo kolorowy dym](/atrakcje/miny-dymne-i-banki/).
 
 ## Jak napisać przysięgę
 

@@ -38,7 +38,7 @@ Najpierw zapytajcie salę o godziny ciepłych dań, dopiero potem wpisujcie resz
 
 ## Pierwszy taniec: przed obiadem czy po?
 
-Najczęściej jest po obiedzie, bo od razu otwiera parkiet. Możecie też zatańczyć zaraz po wejściu. To dobre wyjście, jeśli się denerwujecie i chcecie mieć to za sobą. Gdy planujecie [ciężki dym i iskry](/atrakcje/ciezki-dym/), wybierzcie godzinę, o której na sali jest już trochę ciemniej.
+Najczęściej jest po obiedzie, bo od razu otwiera parkiet. Możecie też zatańczyć zaraz po wejściu. To dobre wyjście, jeśli się denerwujecie i chcecie mieć to za sobą. Gdy planujecie [ciężki dym i iskry](/atrakcje/ciezki-dym/), wybierzcie godzinę, o której na sali jest już trochę ciemniej. Nie macie jeszcze utworu? Zobaczcie, [jak wybrać piosenkę na pierwszy taniec](/blog/piosenka-na-pierwszy-taniec/).
 
 ## Tort nie musi czekać do nocy
 
@@ -46,7 +46,7 @@ Starsi goście i rodziny z małymi dziećmi często wychodzą przed 23:00. Jeśl
 
 ## Oczepiny po Waszemu
 
-Północ to zwyczaj, a nie obowiązek. Oczepiny mogą trwać 20 minut, składać się z jednej zabawy albo wcale ich nie być. Powiedzcie prowadzącemu, na co się zgadzacie, a czego nie chcecie zobaczyć.
+Północ to zwyczaj, a nie obowiązek. Oczepiny mogą trwać 20 minut, składać się z jednej zabawy albo wcale ich nie być. Powiedzcie prowadzącemu, na co się zgadzacie, a czego nie chcecie zobaczyć. Jeśli szukacie pomysłu, mamy [6 zabaw, które nikogo nie krępują](/blog/zabawy-na-wesele/).
 
 ## Najczęstsze błędy w planie
 

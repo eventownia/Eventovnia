@@ -121,6 +121,21 @@ collections:
           ## Moment, który pamiętamy
 
           Jedna krótka historia z tego wieczoru.
+      - name: rolka
+        label: Film obok tekstu
+        widget: select
+        required: false
+        hint: 'Krótki, pionowy film z tej imprezy. Lista filmów jest w pliku src/data/rolki.ts.'
+        options:
+          - { label: Pierwszy taniec w chmurach, value: taniec }
+          - { label: Konferansjer wśród gości (Łobodno), value: parkiet }
+          - { label: Cały skład w namiocie (Lipowy Dwór), value: namiot }
+          - { label: 'Skrzypce, saksofon i iskry (Orchidea)', value: iskry }
+          - { label: Skrzypce elektryczne, value: skrzypce }
+          - { label: Saksofon na scenie, value: saksofon }
+          - { label: Gitara i cała sala śpiewa, value: gitara }
+          - { label: Fotobudka 360, value: fotobudka }
+          - { label: Miny dymne i szklany namiot, value: miny }
       - { name: seoTytul, label: Tytuł w Google, widget: string, required: false, maxlength: 60, hint: 'Zostaw puste, jeśli ma być taki sam jak tytuł relacji.' }
       - { name: seoOpis, label: Opis w Google, widget: text, required: false, maxlength: 155, hint: 'Zostaw puste, jeśli wystarczy zajawka.' }
       - { name: szkic, label: Szkic, widget: boolean, default: true, required: false, hint: 'Nowa relacja jest szkicem. Wyłącz, gdy tekst i zdjęcia są gotowe, a pojawi się na stronie.' }

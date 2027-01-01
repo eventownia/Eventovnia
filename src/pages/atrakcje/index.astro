@@ -1,17 +1,20 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Karty from '../../components/Karty.astro';
-const wiecej = [
-  { h: 'Dekoracja światłem', p: 'Wyłączamy zwykłe oświetlenie lokalu i podświetlamy ściany, kolumny i sufit. Sala zmienia klimat, a zdjęcia zyskują tło.' },
-  { h: 'Bańki mydlane', p: 'Na wyjście z kościoła albo pierwszy taniec. Najmłodsi bawią się wśród nich na tarasie i w ogrodzie.' },
-  { h: 'Miny dymne', p: 'Nagły wybuch kolorowego dymu w plenerze. Efekt, którego goście się nie spodziewają.' },
+const chwile = [
+  { h: 'Ceremonia w ogrodzie', p: 'Skrzypce lub gitara na wejście, a na koniec bańki albo kolorowy dym.', url: 'miny-dymne-i-banki', t: 'Miny dymne i bańki' },
+  { h: 'Pierwszy taniec', p: 'Ciężki dym, po bokach iskry, z tyłu podświetlony napis LOVE.', url: 'ciezki-dym', t: 'Ciężki dym i iskry' },
+  { h: 'Zdjęcia po zachodzie słońca', p: 'Świecące litery w ogrodzie albo przy wejściu na salę.', url: 'napisy-love-mr-mrs', t: 'Napisy LOVE i MR & MRS' },
+  { h: 'Obiad i kolacja', p: 'Ciepłe światło na ścianach i spokojne melodie grane na żywo.', url: 'dekoracja-swiatlem', t: 'Dekoracja światłem' },
+  { h: 'Główny blok taneczny', p: 'Saksofon lub skrzypce elektryczne między gośćmi.', url: 'skrzypce-i-saksofon', t: 'Muzyka na żywo' },
+  { h: 'Dla tych, którzy odpoczywają', p: 'Fotobudka z wydrukiem albo 360, z pudłem rekwizytów.', url: 'fotobudka', t: 'Fotobudki' },
 ];
 ---
 <Base zdjecie="pierwszy-taniec-iskry-i-dym" tytul="Atrakcje na wesele i imprezę: dym, fotobudka, LOVE" opis="Ciężki dym, iskry, fotobudka 360, napisy LOVE, dekoracja światłem, bańki, skrzypce i saksofon na żywo. Częstochowa, Lubliniec, Radomsko, okolice." odpowiednik="/en/attractions/" okruszki={[{ nazwa: 'Atrakcje', url: '/atrakcje/' }]}>
   <div class="szer czolo"><h1>Atrakcje, które goście zapamiętają</h1><p class="wstep">Każdą możesz zamówić razem z DJ-em.</p></div>
   <div class="szer" style="padding-bottom:var(--odstep)"><Karty poziom="h2" /></div>
   <section class="szer" style="padding-bottom:var(--odstep)" aria-labelledby="wiecej-h">
-    <h2 id="wiecej-h">Jeszcze więcej</h2>
-    <ul class="wiecej">{wiecej.map((w) => <li><h3>{w.h}</h3><p>{w.p}</p></li>)}</ul>
+    <h2 id="wiecej-h">Co wybrać na którą chwilę</h2>
+    <ul class="wiecej po-trzy">{chwile.map((w) => <li><h3>{w.h}</h3><p>{w.p}</p><p><a class="strzalka" href={`/atrakcje/${w.url}/`}>{w.t}</a></p></li>)}</ul>
   </section>
 </Base>

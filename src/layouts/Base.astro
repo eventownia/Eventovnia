@@ -4,6 +4,8 @@ import kroj from '../assets/kroje/archivo-latin.woff2?url';
 import '../styles/global.css';
 import { firma } from '../config/firma';
 import { miejscowosci } from '../data/miejscowosci';
+import { okazje } from '../data/oferta';
+import { atrakcje } from '../data/atrakcje';
 import { okladka } from '../lib/foto';
 import Naglowek from '../components/Naglowek.astro';
 import Stopka from '../components/Stopka.astro';
@@ -56,6 +58,12 @@ const dane: object[] = [
       { '@type': 'GeoCircle', '@id': `${firma.url}/#obszar`, geoMidpoint: { '@type': 'GeoCoordinates', latitude: firma.srodekRegionu.lat, longitude: firma.srodekRegionu.lon }, geoRadius: firma.promienKm * 1000 },
       ...miejscowosci.map((m) => ({ '@type': 'City', name: m.nazwa })),
     ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Oferta Eventovni',
+      itemListElement: [...okazje.map((o) => [o.h1, `/oferta/${o.slug}/`]), ...atrakcje.map((a) => [a.h1, `/atrakcje/${a.slug}/`])]
+        .map(([name, url]) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name, url: abs(url) } })),
+    },
     knowsLanguage: ['pl', 'en', 'de', 'es'],
     award: ['Certyfikat Wesele z klasą 2026/2027', 'Mistrz opinii Wesele z klasą, do września 2027'],
     sameAs: [...Object.values(firma.social), firma.opinie.weselezklasa.url],

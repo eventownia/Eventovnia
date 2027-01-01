@@ -3,31 +3,44 @@ import { Image, getImage } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Wpis from '../../components/Wpis.astro';
+import Rolka from '../../components/Rolka.astro';
+import Okno from '../../components/Okno.astro';
+import { daneRolek } from '../../data/rolki';
 import { firma } from '../../config/firma';
 import { wpisy, dataPl, minuty, gdzie } from '../../lib/blog';
 export async function getStaticPaths() {
   const w = await wpisy();
-  return w.map((wpis) => ({ params: { slug: wpis.id }, props: { wpis, inne: w.filter((x) => x.id !== wpis.id).slice(0, 3) } }));
+  // „Czytaj dalej”: najpierw ta sama kategoria, potem kolejne wpisy. Każdy wpis wskazuje inne, więc żaden nie zostaje bez linków.
+  return w.map((wpis, i) => {
+    const reszta = [...w.slice(i + 1), ...w.slice(0, i)];
+    const taSama = (x: (typeof w)[number]) => x.data.kategoria === wpis.data.kategoria;
+    return { params: { slug: wpis.id }, props: { wpis, inne: [...reszta.filter(taSama), ...reszta.filter((x) => !taSama(x))].slice(0, 3) } };
+  });
 }
 const { wpis, inne } = Astro.props;
 const d = wpis.data;
 const { Content } = await render(wpis);
 const og = (await getImage({ src: d.zdjecie, width: 1200, height: 630, fit: 'cover', format: 'jpeg', quality: 80 })).src;
 const url = `/blog/${wpis.id}/`;
-const artykul = { '@type': 'BlogPosting', headline: d.tytul, description: d.seoOpis ?? d.zajawka, image: firma.url + og, datePublished: d.data.toISOString(), dateModified: (d.aktualizacja ?? d.data).toISOString(), inLanguage: 'pl', mainEntityOfPage: firma.url + url, author: { '@id': `${firma.url}/#firma` }, publisher: { '@id': `${firma.url}/#firma` } };
+const miejsce = gdzie(d);
+const artykul = { '@type': 'BlogPosting', headline: d.tytul, articleSection: d.kategoria, ...(miejsce && { contentLocation: { '@type': 'Place', name: miejsce } }), description: d.seoOpis ?? d.zajawka, image: firma.url + og, datePublished: d.data.toISOString(), dateModified: (d.aktualizacja ?? d.data).toISOString(), inLanguage: 'pl', mainEntityOfPage: firma.url + url, author: { '@id': `${firma.url}/#firma` }, publisher: { '@id': `${firma.url}/#firma` } };
 ---
-<Base tytul={d.seoTytul || d.tytul} opis={d.seoOpis || d.zajawka} obraz={og} typ="article" okruszki={[{ nazwa: 'Blog', url: '/blog/' }, { nazwa: d.tytul, url }]} jsonld={[artykul]} noindex={d.szkic}>
+<Base tytul={d.seoTytul || d.tytul} opis={d.seoOpis || d.zajawka} obraz={og} typ="article" okruszki={[{ nazwa: 'Blog', url: '/blog/' }, { nazwa: d.tytul, url }]} jsonld={[artykul, ...(d.rolka ? daneRolek([d.rolka]) : [])]} noindex={d.szkic}>
   <article class="szer" style="padding-bottom:var(--odstep)">
     <header class="czolo">
       <h1 style="font-size:clamp(2.3rem,5.2vw,4.4rem);max-width:16em">{d.tytul}</h1>
       <p class="wstep">{d.zajawka}</p>
-      <p class="meta" style="margin-top:1rem">{[d.kategoria, gdzie(d)].filter(Boolean).join(', ')}, <time datetime={d.data.toISOString().slice(0, 10)}>{dataPl(d.data)}</time>, {minuty(wpis.body ?? '')} min czytania{d.szkic && ', SZKIC'}</p>
+      <p class="meta" style="margin-top:1rem">{[d.kategoria, miejsce].filter(Boolean).join(', ')}, <time datetime={d.data.toISOString().slice(0, 10)}>{dataPl(d.data)}</time>, {minuty(wpis.body ?? '')} min czytania{d.szkic && ', SZKIC'}</p>
     </header>
     <div class="okladka" style="margin-bottom:3rem"><Image src={d.zdjecie} alt={d.zdjecieOpis} widths={[600, 1000, 1600]} sizes="(min-width: 1300px) 80rem, 100vw" loading="eager" fetchpriority="high" quality={65} /></div>
     <div class="artykul">
       <div class="proza"><Content /></div>
-      <aside><h3>Planujesz imprezę?</h3><p style="margin-top:.5rem">Podaj datę i miejsce, a sprawdzimy, czy mamy wolny termin.</p><a class="btn" href="#zapytanie">Zapytaj o termin</a></aside>
+      <div class="artykul-bok">
+        {d.rolka && <Rolka rolka={d.rolka} class="rolka" podpis />}
+        <aside><h3>Planujesz imprezę?</h3><p style="margin-top:.5rem">Podaj datę i miejsce, a sprawdzimy, czy mamy wolny termin.</p><a class="btn" href="#zapytanie">Zapytaj o termin</a></aside>
+      </div>
     </div>
   </article>
   {inne.length > 0 && <section class="sekcja piasek"><div class="szer"><h2 style="margin-bottom:2.5rem">Czytaj dalej</h2><div class="wpisy">{inne.map((w) => <Wpis wpis={w} />)}</div></div></section>}
+  {d.rolka && <Okno />}
 </Base>

@@ -219,6 +219,9 @@ input:disabled { opacity: 0.45; }
 
 /* karty atrakcji: kadr z filmem, tekst pod spodem na czystym tle */
 .karty { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2rem 1.1rem; }
+/* Równe rzędy: po trzy karty, a pod ofertą na szerokim ekranie wszystkie w jednym */
+@media (min-width: 900px) { .karty { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem 1.4rem; } }
+@media (min-width: 1200px) { .karty.w-bok { grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); gap: 2rem 1.1rem; } .karty.w-bok h3 { font-size: 1.18rem; } }
 .karta { display: block; color: inherit; text-decoration: none; }
 .kadr { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--r); background: var(--noc); isolation: isolate; }
 .kadr > picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
@@ -227,6 +230,7 @@ input:disabled { opacity: 0.45; }
 .karta:hover :is(h2, h3) { color: var(--malina-2); }
 .karta p { margin-top: 0.4rem; color: var(--cichy); }
 .wiecej { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1.8rem 2rem; margin-top: 2rem; list-style: none; }
+.wiecej.po-trzy { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
 .wiecej li { padding-top: 1.2rem; border-top: 1px solid var(--linia); }
 .wiecej p { margin-top: 0.5rem; color: var(--cichy); }
 @media (max-width: 700px) {
@@ -464,9 +468,13 @@ a:hover > .zdzwiekiem { background: var(--malina); color: #fff; transform: scale
 .proza ul, .proza ol { padding-left: 1.25em; }
 .proza li + li { margin-top: 0.4em; }
 .proza li::marker { color: var(--malina); font-weight: 700; }
-.proza img { border-radius: var(--r); }
+.proza img { border-radius: var(--r); width: 100%; max-height: 36rem; object-fit: cover; }
+.proza p:has(> img + img) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+.proza img:is(:first-child:not(:last-child), img + img) { aspect-ratio: 4 / 5; height: auto; }
 .proza a { color: var(--malina-2); }
 .artykul { display: grid; grid-template-columns: minmax(0, 43rem) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.artykul-bok { align-self: stretch; }
+.artykul-bok .rolka { max-width: 19rem; margin-bottom: 1.6rem; }
 .artykul aside { position: sticky; top: 6.5rem; padding: 1.6rem; border-radius: 20px; background: var(--mgla); }
 .artykul aside .btn { margin-top: 1.1rem; }
 .okladka { position: relative; }

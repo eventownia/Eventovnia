@@ -8,6 +8,8 @@ export const filmy = {
   dym: 'Ciężki dym i iskry na sali weselnej',
   napisy: 'Podświetlany napis LOVE na sali weselnej',
   swiatlo: 'Stanowisko DJ-a w świetle reflektorów',
+  sala: 'Goście tańczą w sali podświetlonej na niebiesko i fioletowo',
+  miny: 'Zielony i biały dym wystrzela za altaną, para młoda wychodzi wśród płatków',
 } as const;
 export type Film = keyof typeof filmy;
 

@@ -26,7 +26,7 @@ Podgląd na telefonie w tej samej sieci Wi-Fi: `npm run dev -- --host` i adres z
 | Film z dźwiękiem (przycisk „Zobacz film”) | `public/video/film.mp4` i `film.av1.mp4` |
 | Playlista Spotify | `src/data/playlista.ts` |
 | Pytania „Zanim zadzwonicie” | `src/data/watpliwosci.ts` |
-| Filmy w tle | `public/video/` (na telefon: pliki `.m`) |
+| Filmy w tle | `src/data/filmy.ts` i `public/video/` (na telefon: pliki `.m`) |
 | Powitanie Norberta | `src/components/Powitanie.astro` |
 | Rolki z dźwiękiem obok okienka Instagrama | `src/data/rolkiInstagram.ts` i `src/assets/instagram/` |
 | Krótkie, pionowe filmy | `src/data/rolki.ts` i `public/video/rolka-*` |
